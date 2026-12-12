@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitab al-Qiyas — Lubb al-Ushul &amp; Ghayat al-Wushul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #F5F7F6;
+      --surface: #FFFFFF;
+      --soft: #F0F4F2;
+      --ar-bg: #FCFBF5;
+      --accent: #0F6E56;
+      --accent-soft: #E6F4EF;
+      --extra: #2E4A8F;
+      --extra-soft: #EEF2FF;
+      --text: #1B2420;
+      --body: #33413B;
+      --muted: #64746E;
+      --shadow: 0 2px 12px rgba(15, 35, 28, 0.055);
+      --shadow-lg: 0 10px 30px rgba(15, 35, 28, 0.14);
+      --scale: 1;
+      --sb-w: 296px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: calc(15px * var(--scale)); line-height: 1.75; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border: 0; }
+    a { text-decoration: none; }
+
+    /* BACKDROP & SIDEBAR DRAWER */
+    #sidebarBackdrop {
+      display: none; pointer-events: none; position: fixed; inset: 0; z-index: 990;
+      background: rgba(15, 28, 24, 0.42);
+    }
+    #sidebarBackdrop.open { display: block; pointer-events: auto; }
+    #sidebarDrawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sb-w); max-width: 86vw; z-index: 1000;
+      background: var(--surface); box-shadow: var(--shadow-lg);
+      transform: translateX(-100%); pointer-events: none; visibility: hidden;
+      transition: transform 0.22s ease, visibility 0.22s ease;
+      display: flex; flex-direction: column;
+    }
+    #sidebarDrawer.open { transform: translateX(0); pointer-events: auto; visibility: visible; }
+    #mainWrap { min-height: 100vh; transition: margin-left 0.22s ease; }
+    @media (min-width: 1024px) {
+      body.desktop-pinned #sidebarDrawer {
+        transform: translateX(0); pointer-events: auto; visibility: visible;
+        box-shadow: 2px 0 16px rgba(15, 35, 28, 0.05);
+      }
+      body.desktop-pinned #sidebarBackdrop { display: none !important; pointer-events: none !important; }
+      body.desktop-pinned #mainWrap { margin-left: var(--sb-w); }
+    }
+
+    /* NAVIGASI SIDEBAR */
+    .nav-btn {
+      width: 100%; text-align: left; background: transparent; color: var(--body);
+      font-weight: 700; font-size: 13.5px; padding: 9px 11px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .nav-btn:hover { background: var(--soft); color: var(--text); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .nav-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-ic { width: 18px; height: 18px; flex-shrink: 0; }
+    .chev { font-size: 11px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+    .nav-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
+    .sub-list { display: none; flex-direction: column; gap: 2px; padding: 3px 0 6px 10px; }
+    .sub-list.open { display: flex; }
+    .sub-btn {
+      width: 100%; text-align: left; background: transparent; color: #475550;
+      font-weight: 600; font-size: 12.6px; padding: 7px 10px; border-radius: 10px;
+      line-height: 1.4; display: flex; align-items: center; gap: 8px;
+    }
+    .sub-btn:hover { background: var(--soft); color: var(--text); }
+    .sub-btn.active { background: #E0F2FE; color: #0369A1; font-weight: 700; }
+
+    /* AREA BACA LEGA (MOBILE 8px, SATU LAPIS KARTU) */
+    .content-wrap { max-width: 900px; margin: 0 auto; padding: 10px 8px 72px; }
+    @media (min-width: 640px) { .content-wrap { padding: 18px 20px 76px; } }
+    .card {
+      background: var(--surface); border-radius: 18px; box-shadow: var(--shadow);
+      padding: 16px 14px;
+    }
+    @media (min-width: 640px) { .card { padding: 24px 26px; } }
+    .sec-h { font-size: 1.04em; font-weight: 800; color: var(--accent); margin: 20px 0 10px; }
+    .sec-h-extra { color: var(--extra); }
+
+    /* BERANDA GRID & PETA KONSEP */
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 640px) { .menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+    .menu-tile {
+      background: var(--surface); border-radius: 16px; padding: 14px 12px; text-align: left;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.15s;
+    }
+    .menu-tile:hover { transform: translateY(-2px); }
+    .tile-ic { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .cmap-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 640px) { .cmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .cmap-node {
+      width: 100%; text-align: left; border-radius: 14px; padding: 13px 14px; background: #EFFAF6;
+      transition: transform 0.15s;
+    }
+    .cmap-node:hover { transform: translateY(-1px); }
+
+    /* IBARAT ARAB & SALIN */
+    .ar-box { background: var(--ar-bg); border-radius: 14px; padding: 14px; }
+    .ar-text {
+      font-family: 'Amiri', 'Scheherazade New', serif; direction: rtl; text-align: right;
+      font-size: calc(1.36rem * var(--scale)); line-height: 2.1; color: var(--text); margin: 0;
+    }
+    .ar-in {
+      font-family: 'Amiri', 'Scheherazade New', serif; direction: rtl; unicode-bidi: isolate;
+      font-size: 1.15em; color: var(--text); padding: 0 2px;
+    }
+    .tr-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.88); color: var(--body); font-size: 0.94em;
+    }
+    .copy-btn {
+      background: #FFFFFF; color: var(--accent); font-size: 12px; font-weight: 700;
+      padding: 5px 11px; border-radius: 8px; box-shadow: 0 1px 4px rgba(15, 35, 28, 0.08);
+    }
+    .copy-btn.copied { background: var(--accent); color: #FFFFFF; }
+
+    /* DAFTAR VERTIKAL (TANPA NOMOR & TANPA GARIS) */
+    .vlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .vlist > li { position: relative; padding-left: 14px; color: var(--body); }
+    .vlist > li::before {
+      content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px;
+      border-radius: 999px; background: #14B8A6;
+    }
+    .vsub { list-style: none; margin: 7px 0 2px; padding: 0 0 0 10px; display: flex; flex-direction: column; gap: 6px; }
+    .vsub > li { position: relative; padding-left: 12px; color: #475550; }
+    .vsub > li::before {
+      content: ""; position: absolute; left: 0; top: 0.68em; width: 5px; height: 5px;
+      border-radius: 2px; background: #94A39D;
+    }
+
+    /* CHIP RUJUKAN */
+    .chip-main {
+      display: inline-flex; align-items: center; gap: 4px; background: var(--accent-soft); color: #0B5542;
+      font-size: 11.8px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .chip-extra {
+      display: inline-flex; align-items: center; gap: 4px; background: var(--extra-soft); color: var(--extra);
+      font-size: 11.8px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* DIALOG DEBAT */
+    .d-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .d-row { border-radius: 12px; padding: 11px 13px; }
+    .d-m { background: #EFFAF6; }
+    .d-c { background: #FFF1F2; }
+    .d-j { background: #F0FDF4; }
+    .d-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .tm { background: #CCFBF1; color: #0F6E56; }
+    .tc { background: #FFE4E6; color: #BE123C; }
+    .tj { background: #DCFCE7; color: #166534; }
+
+    /* MODE MURAJA'AH */
+    .murajaah-box { position: relative; border-radius: 12px; }
+    body.murajaah-on .murajaah-box:not(.revealed) {
+      cursor: pointer; user-select: none; background: #E2E8E5 !important; overflow: hidden;
+    }
+    body.murajaah-on .murajaah-box:not(.revealed) > * { opacity: 0.05; filter: blur(5px); pointer-events: none; }
+    body.murajaah-on .murajaah-box:not(.revealed)::after {
+      content: "Ketuk untuk membuka jawaban"; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 8px; font-size: 13px; font-weight: 700; color: #33413B;
+      background: rgba(240, 244, 242, 0.88); border-radius: 12px;
+    }
+    body.murajaah-on .murajaah-box.revealed { cursor: pointer; }
+
+    /* PAGER & TABEL */
+    .pager-bar { display: flex; align-items: stretch; justify-content: space-between; gap: 8px; }
+    .pager-btn {
+      flex: 1 1 0; background: var(--surface); box-shadow: var(--shadow); border-radius: 14px;
+      padding: 11px 13px; text-align: left; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pager-btn.next { text-align: right; align-items: flex-end; }
+    .pager-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .cmp-table { width: 100%; border-collapse: separate; border-spacing: 0 7px; font-size: 0.9em; min-width: 520px; }
+    .cmp-table th { text-align: left; padding: 7px 10px; color: var(--accent); font-weight: 800; font-size: 0.88em; }
+    .cmp-table td { background: var(--soft); padding: 10px; vertical-align: top; color: var(--body); }
+    .cmp-table tr td:first-child { border-radius: 12px 0 0 12px; font-weight: 700; color: var(--text); }
+    .cmp-table tr td:last-child { border-radius: 0 12px 12px 0; }
+
+    /* TOAST */
+    #appToast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(18px);
+      z-index: 1200; background: rgba(27, 36, 32, 0.94); color: #FFFFFF;
+      font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 28, 24, 0.25); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; max-width: 90vw; text-align: center;
+    }
+    #appToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      #sidebarBackdrop, #sidebarDrawer, #topHeader, #crumbBar, #searchPanel, #appToast, .no-print, .copy-btn { display: none !important; }
+      #mainWrap { margin-left: 0 !important; }
+      body { background: #FFF !important; font-size: 11pt !important; }
+      .card { box-shadow: none !important; padding: 6px 0 !important; }
+      body.murajaah-on .murajaah-box > * { opacity: 1 !important; filter: none !important; }
+      body.murajaah-on .murajaah-box::after { display: none !important; }
+    }
+  </style>
+</head>
+<body class="desktop-pinned">
+
+  <!-- BACKDROP & BILAH SAMPING (LANGSUNG DI BAWAH BODY) -->
+  <div id="sidebarBackdrop" aria-hidden="true"></div>
+  <aside id="sidebarDrawer" aria-label="Menu Navigasi Kitab al-Qiyas">
+    <div class="flex items-center justify-between px-4 py-3 bg-[#F0F4F2]">
+      <span class="font-extrabold text-[#1B2420] text-base">Navigasi Kitab</span>
+      <button type="button" id="btnCloseSidebar" aria-label="Tutup Menu"
+        class="w-8 h-8 rounded-lg bg-white text-[#1B2420] font-bold shadow-sm flex items-center justify-center">✕</button>
+    </div>
+    <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1"></nav>
+    <div class="p-3 bg-[#F0F4F2] space-y-2 text-xs">
+      <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3 py-2 shadow-sm">
+        <span class="font-bold text-[#33413B]">Ukuran Huruf</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnFontDec" class="px-2 py-1 rounded-lg bg-[#F0F4F2] font-bold text-[#1B2420]">A-</button>
+          <span id="fontLabel" class="font-bold text-[#0F6E56] min-w-[38px] text-center">100%</span>
+          <button type="button" id="btnFontInc" class="px-2 py-1 rounded-lg bg-[#F0F4F2] font-bold text-[#1B2420]">A+</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btnMurajaah" class="px-2 py-2 rounded-xl bg-white shadow-sm font-bold text-[#33413B]">Muraja'ah: OFF</button>
+        <button type="button" id="btnAutoHide" class="px-2 py-2 rounded-xl bg-white shadow-sm font-bold text-[#33413B]">Auto-Hide: OFF</button>
+      </div>
+      <button type="button" id="btnPrint" class="w-full py-2 rounded-xl bg-[#0F6E56] text-white font-bold shadow-sm">Cetak / PDF</button>
+    </div>
+  </aside>
+
+  <div id="appToast" role="status" aria-live="polite"></div>
+
+  <!-- KONTEN UTAMA -->
+  <div id="mainWrap">
+    <header id="topHeader" class="sticky top-0 bg-white/95 backdrop-blur shadow-sm" style="z-index: 400;">
+      <div class="max-w-[900px] mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+        <button type="button" id="btnMenu"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F6E56] text-white font-bold text-sm shadow-sm">
+          <span>☰</span><span>Menu</span>
+        </button>
+        <h1 class="text-base sm:text-xl font-extrabold text-[#1B2420] m-0 whitespace-nowrap">Kitab al-Qiyas</h1>
+        <button type="button" id="btnSearchToggle" aria-label="Cari Materi"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F0F4F2] text-[#1B2420] font-bold text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Cari</span>
+        </button>
+      </div>
+      <div id="searchBarWrap" class="hidden bg-white px-3 pb-2.5">
+        <div class="max-w-[900px] mx-auto relative flex items-center">
+          <input type="text" id="searchInput" autocomplete="off"
+            placeholder="Cari istilah, matn Arab (tanpa harakat), syarat, atau contoh..."
+            class="w-full bg-[#F0F4F2] text-[#1B2420] placeholder-[#64746E] text-sm rounded-xl pl-3.5 pr-9 py-2 border-0 outline-none focus:bg-white focus:ring-2 focus:ring-[#0F6E56]">
+          <button type="button" id="btnSearchClear" aria-label="Hapus"
+            class="hidden absolute right-2 w-6 h-6 rounded-full bg-slate-300 text-[#1B2420] text-xs font-bold flex items-center justify-center">✕</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="crumbBar" class="bg-[#E6ECE9]">
+      <div class="max-w-[900px] mx-auto px-3 py-1.5 text-xs font-semibold text-[#33413B] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" id="btnBack" data-back="1"
+            class="hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-[#0F6E56] font-bold shadow-sm">
+            <span>←</span><span>Kembali</span>
+          </button>
+          <span id="crumbText" class="truncate text-[#475550]">Beranda &amp; Peta Konsep</span>
+        </div>
+        <span id="murajaahBadge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-[#0F6E56] text-white text-[11px] font-bold">Mode Muraja'ah Aktif</span>
+      </div>
+    </div>
+
+    <main class="content-wrap space-y-4">
+      <section id="searchPanel" class="hidden card space-y-3" aria-live="polite">
+        <div class="flex items-center justify-between gap-2">
+          <div id="searchSummary" class="font-extrabold text-[#1B2420] text-sm">Hasil Pencarian</div>
+          <button type="button" id="btnCloseSearch" class="text-xs font-bold text-[#0F6E56] bg-[#E6F4EF] px-2.5 py-1 rounded-lg">Tutup</button>
+        </div>
+        <div id="searchList" class="space-y-2"></div>
+      </section>
+
+      <div id="pageContainer" class="space-y-4"></div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== HELPERS ==================== */
+      const U = {
+        gw: (h) => `https://aljam3.com/ar/161/358/${h}`,
+        bm: (h) => `https://aljam3.com/ar/29929/59351/${h}`,
+        ha: (h) => `https://aljam3.com/ar/29869/59128/${h}`,
+        ab: (h, j = 59141) => `https://aljam3.com/ar/29877/${j}/${h}`,
+        sk: (h) => `https://aljam3.com/ar/8883/22195/${h}`
+      };
+
+      const ch = (label, url, main = false) =>
+        `<a href="${url}" target="_blank" rel="noopener" class="${main ? 'chip-main' : 'chip-extra'}">${label} ↗</a>`;
+      const gw = (h) => ch(`Ghayat al-Wushul Juz 1 Hal. ${h}`, U.gw(h), true);
+      const bm = (h) => ch(`Al-Bahr al-Muhith Juz 5 Hal. ${h}`, U.bm(h));
+      const ha = (h) => ch(`Hasyiyah al-'Aththar Juz 2 Hal. ${h}`, U.ha(h));
+      const ab = (h, j = 59141, jz = 3) => ch(`Al-Ayat al-Bayyinat Juz ${jz} Hal. ${h}`, U.ab(h, j));
+      const sk = (h) => ch(`Syarh al-Kaukab al-Sathi' Juz 2 Hal. ${h}`, U.sk(h));
+
+      const arBox = (id, ar, tr) => `
+        <div class="ar-box">
+          <div class="flex justify-end mb-2"><button type="button" class="copy-btn" data-copy="${id}">Salin</button></div>
+          <p class="ar-text" id="${id}">${ar}</p>
+          <div class="tr-box"><strong>Terjemahan:</strong> ${tr}</div>
+        </div>`;
+
+      const vList = (items) => `<ul class="vlist">${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+      const vSub = (items) => `<ul class="vsub">${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+
+      const dialog = (rows) => `<div class="d-stack">${rows.map(([role, cls, tagCls, txt]) =>
+        `<div class="d-row ${cls}"><span class="d-tag ${tagCls}">${role}</span><p class="m-0 text-sm text-[#33413B]">${txt}</p></div>`
+      ).join('')}</div>`;
+
+      const IC = {
+        home: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>`,
+        book: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        grid: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        compass: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+        shield: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+        scale: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg>`,
+        cols: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>`,
+        lib: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v15.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>`,
+        dot: `<svg class="w-3 h-3 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="4"/></svg>`
+      };
+
+      /* ==================== DATA: EMPAT RUKUN ==================== */
+      const RUKUN = [
+        {
+          id: 'rk-ashl',
+          title: `Asal (Al-Ashl)`,
+          chips: [gw(111), sk(179)],
+          body: () => `
+            ${arBox('ar-rk1', `«وَأَرْكَانُهُ أَرْبَعَةٌ. الْأَوَّلُ: الْأَصْلُ، وَالْأَصَحُّ أَنَّهُ مَحَلُّ الْحُكْمِ الْمُشَبَّهُ بِهِ، وَأَنَّهُ لَا يُشْتَرَطُ دَالٌّ عَلَى جَوَازِ الْقِيَاسِ عَلَيْهِ بِنَوْعِهِ أَوْ شَخْصِهِ، وَلَا الِاتِّفَاقُ عَلَى وُجُودِ الْعِلَّةِ فِيهِ.»`, `Rukun qiyas ada empat. Pertama ialah al-Ashl; menurut pendapat paling sahih ia adalah objek tempat hukum yang dijadikan pembanding, tidak disyaratkan adanya dalil khusus atas bolehnya qiyas kepadanya menurut jenis maupun individunya, dan tidak disyaratkan kesepakatan atas keberadaan illat di dalamnya.`)}
+            <h3 class="sec-h">Definisi &amp; Khilaf</h3>
+            ${vList([
+              `<strong>Definisi Terpilih (Al-Ashahh):</strong> Objek tempat hukum yang dijadikan pembanding (<em>mahall al-hukm al-musyabbah bih</em>), seperti khamr, gandum, atau ucapan “ah”.`,
+              `<strong>Pendapat Pembanding:</strong> Sebagian ushuliyyin mengartikannya sebagai hukum asal itu sendiri, dan sebagian lain mengartikannya sebagai dalil hukum asal (Al-Qur'an/Sunnah).`,
+              `<strong>Dua Hal yang Tidak Disyaratkan (Al-Ashahh):</strong> Tidak disyaratkan adanya dalil khusus yang mengizinkan qiyas pada jenisnya (<em>bi-nau'ihi</em>, seperti bab jual beli) maupun individunya (<em>bi-syakhshihi</em>, seperti hadis lima hewan fasik), dan tidak disyaratkan kesepakatan ulama atas keberadaan illat di asal ${bm(169)}.`
+            ])}
+            <div class="murajaah-box d-row d-j mt-3">
+              <strong class="text-sm text-[#166534]">Illat Penolakan Kedua Syarat:</strong>
+              <p class="m-0 text-sm text-[#33413B]">Tidak ada dalil syar'i yang mewajibkan kedua syarat tersebut (<span class="ar-in">لِأَنَّهُ لَا دَلِيلَ عَلَيْهِ</span>), dan dalil kehujjahan qiyas bersifat umum.</p>
+            </div>`
+        },
+        {
+          id: 'rk-hukm',
+          title: `Hukum Asal (Hukm al-Ashl) & Murakkab`,
+          chips: [gw(111), gw(112)],
+          body: () => `
+            ${arBox('ar-rk2', `«الثَّانِي: حُكْمُ الْأَصْلِ، وَشَرْطُهُ: ثُبُوتُهُ بِغَيْرِ قِيَاسٍ وَلَوْ إِجْمَاعًا؛ وَكَوْنُهُ غَيْرَ مُتَعَبَّدٍ بِهِ بِالْقَطْعِ فِي قَوْلٍ؛ وَكَوْنُهُ مِنْ جِنْسِ حُكْمِ الْفَرْعِ؛ وَأَنْ لَا يَعْدِلَ عَنْ سَنَنِ الْقِيَاسِ؛ وَلَا يَكُونَ دَلِيلُهُ شَامِلًا لِحُكْمِ الْفَرْعِ؛ وَكَوْنُهُ مُتَّفَقًا عَلَيْهِ جَزْمًا بَيْنَ الْخَصْمَيْنِ فَقَطْ فِي الْأَصَحِّ.»`, `Rukun kedua ialah Hukum Asal. Syaratnya: ditetapkan tanpa qiyas sekalipun dengan ijma'; bukan hukum yang dituntut keyakinan pasti menurut satu pendapat; sejenis dengan hukum cabang; tidak menyimpang dari jalur qiyas; dalilnya tidak mencakup hukum cabang; dan disepakati secara pasti antara dua pihak yang berdebat saja menurut pendapat paling sahih.`)}
+            <h3 class="sec-h">Seluruh Syarat Hukum Asal</h3>
+            ${vList([
+              `<strong>Tetap Tanpa Qiyas Walau dengan Ijma':</strong> ${vSub([
+                `<strong>Bila Illatnya Sama (Laghw / Sia-Sia):</strong> Mengqiyaskan buah <em>safarjal</em> ke apel lalu apel ke gandum dengan illat <em>thu'm</em>—cukup langsung ke gandum.`,
+                `<strong>Bila Illatnya Berbeda (Ghair Mun'aqid):</strong> Mengqiyaskan penyakit kusta (<em>judzam</em>) ke <em>rataq</em> (tersumbatnya kemaluan) yang diqiyaskan ke <em>jabb</em> (terpotongnya kemaluan) ${bm(84)}.`,
+                `<strong>Boleh Ditetapkan dengan Ijma':</strong> Seperti ijma' mendahulukan saudara sekandung atas seayah dalam waris, lalu diqiyaskan ke perwalian nikah dan salat jenazah.`
+              ])}`,
+              `<strong>Bukan Muta'abbad bil-Qath' fi Qaul:</strong> Tidak sah mengqiyaskan hal yang menuntut kepastian mutlak. Zakariyya menambahkan <em>fi qaul</em> agar selaras dengan kebolehan qiyas pada <em>'aqliyyat</em> bila premisnya pasti ${bm(92)}.`,
+              `<strong>Sejenis dengan Hukum Cabang:</strong> Hukum syar'i ke syar'i, aqli ke aqli, lughawi ke lughawi.`,
+              `<strong>Tidak Menyimpang dari Jalur Qiyas (La Ya'dil 'an Sanan al-Qiyas):</strong> Hukum pengecualian khusus tak boleh jadi asal, seperti <strong>kesaksian Khuzaimah bin Tsabit RA</strong> seorang diri yang disetarakan Nabi ﷺ dengan dua saksi saat perselisihan kuda dengan Arab Badui (ketika Khuzaimah bersaksi membenarkan Nabi berdasarkan keimanan atas wahyu), hukum <em>qasamah</em>, dan mengusap khuf ${bm(97)}.`,
+              `<strong>Dalilnya Tidak Mencakup Hukum Cabang:</strong> Seperti hadis <span class="ar-in">«الطَّعَامُ بِالطَّعَامِ»</span> untuk gandum lalu mengqiyaskan jagung, padahal jagung sudah masuk cakupan lafaz hadis ${bm(86)}.`,
+              `<strong>Disepakati Pasti Oleh Dua Pihak Berdebat (Al-Khashmain):</strong> Tidak disyaratkan ijma' seluruh umat agar qiyas tetap sah walau ada mazhab ketiga yang berbeda.`
+            ])}
+            <h3 class="sec-h">Bedah Mendalam: Murakkab al-Ashl &amp; Murakkab al-Washf</h3>
+            ${arBox('ar-mur', `«فَإِنِ اتَّفَقَا عَلَيْهِ مَعَ مَنْعِ الْخَصْمِ أَنَّ عِلَّتَهُ كَذَا فَمُرَكَّبُ الْأَصْلِ، أَوْ وُجُودَهَا فِي الْأَصْلِ فَمُرَكَّبُ الْوَصْفِ، وَلَا يُقْبَلَانِ فِي الْأَصَحِّ.»`, `Apabila kedua pihak sepakat atas hukum asal disertai penolakan lawan bahwa illatnya demikian, maka disebut Murakkab al-Ashl; atau disertai penolakan lawan atas keberadaan illat itu di dalam asal, maka disebut Murakkab al-Washf. Keduanya tidak diterima menurut pendapat paling sahih.`)}
+            <h4 class="sec-h">Murakkab al-Ashl (<span class="ar-in">مُرَكَّبُ الْأَصْلِ</span>)</h4>
+            ${vList([
+              `<strong>Hakikat &amp; Sebab Penamaan:</strong> Kedua pihak sepakat pada hukum asal, tetapi masing-masing membangunnya di atas illat berbeda (lawan menolak illat pendebat dan memakai illat lain yang tidak ada di cabang). Disebut <em>murakkab</em> karena dari gabungan kedua pihak, satu hukum asal terbangun di atas dua illat ${ha(430)}.`,
+              `<strong>Dialog Contoh Klasik (Zakat Perhiasan Wanita Baligh vs Anak Kecil):</strong> ${dialog([
+                ['Mustadill (Syafi\'i)', 'd-m', 'tm', `Perhiasan wanita baligh tidak wajib zakat, diqiyaskan ke perhiasan anak kecil—yang kita sepakati tak wajib zakat—dengan illat sama-sama <strong>perhiasan mubah (<span class="ar-in">حُلِيٌّ مُبَاحٌ</span>)</strong>.`],
+                ['Mu\'taridh (Hanafi)', 'd-c', 'tc', `Aku sepakat perhiasan anak kecil tak wajib zakat, tetapi illatnya bukan perhiasan mubah, melainkan <strong>harta anak kecil (<span class="ar-in">مَالُ صَبِيَّةٍ</span>)</strong>—yang jelas tidak ada pada wanita baligh! ${gw(112)}`]
+              ])}`,
+              `<strong>Analisis Jepitan Dua Sisi ('Ala Ihda al-Husnayain):</strong> Bila illat Hanafi benar, illat itu tiada di cabang sehingga qiyas gugur; bila Syafi'i membatalkan illat Hanafi, Hanafi mencabut kesepakatan atas hukum asal sehingga rukun kedua runtuh ${bm(87)}.`,
+              `<strong>Contoh Tambahan:</strong> Qishash Muslim membunuh kafir dzimmi dengan senjata tajam diqiyaskan ke benda tumpul (<em>mutsaqqal</em>) — Syafi'i mengillati beda agama, Hanafi mengillati alat tumpul ${bm(91)}; serta wanita dewasa menikahkan diri diqiyaskan ke gadis 15 tahun — Syafi'i mengillati kewanitaan, Hanafi mengillati belum baligh ${bm(88)}.`
+            ])}
+            <h4 class="sec-h">Murakkab al-Washf (<span class="ar-in">مُرَكَّبُ الْوَصْفِ</span>)</h4>
+            ${vList([
+              `<strong>Hakikat &amp; Sebab Penamaan:</strong> Kedua pihak sepakat pada hukum asal, tetapi lawan menolak keberadaan sifat/illat pendebat di dalam asal. Menurut al-Kamal ibn al-Humam, <em>al-washf</em> menunjuk sifat keberadaan illat di asal yang terbelah dua antara penetapan dan peniadaan ${ha(431)}.`,
+              `<strong>Dialog Contoh Klasik (Penggantungan Talak Sebelum Nikah):</strong> ${dialog([
+                ['Mustadill (Syafi\'i)', 'd-m', 'tm', `Ucapan <span class="ar-in">«إِنْ نَكَحْتُ فُلَانَةً فَهِيَ طَالِقٌ»</span> tidak menjatuhkan talak, diqiyaskan ke <span class="ar-in">«فُلَانَةُ الَّتِي أَنْكِحُهَا طَالِقٌ»</span> karena sama-sama <strong>menggantungkan talak sebelum nikah (<em>ta'liq</em>)</strong>.`],
+                ['Mu\'taridh (Hanafi)', 'd-c', 'tc', `Aku menolak adanya sifat <strong>ta'liq</strong> di asal! Redaksi asal tak memakai huruf syarat, sehingga ia <strong>tanjiz</strong> (talak tunai pada wanita asing). Wajar tak jatuh, beda dari kasusmu! ${gw(112)} ${ha(431)}`]
+              ])}`
+            ])}
+            <h4 class="sec-h sec-h-extra">Koreksi Redaksi Zakariyya &amp; Pembeda dari Qiyas Biasa</h4>
+            ${vList([
+              `<strong>Koreksi atas Jam'ul Jawami':</strong> Imam as-Subki memakai redaksi <em>li-'illatain / li-'illah</em>; Zakariyya memperbaikinya menjadi <em>ma'a man'il-khashm</em> agar tidak disalahpahami bahwa kesepakatan keduanya lahir dari dua illat itu ${gw(112)}.`,
+              `<strong>Pembeda Kritis dari Qiyas Biasa (Ibnu Burhan):</strong> Pada <strong>Qiyas Biasa</strong> (seperti riba gandum <em>thu'm</em> vs <em>kail</em>), <strong>illat adalah hasil galian dari hukum asal (<em>al-'illah natijat al-hukm</em>)</strong>—hukum asal sudah tegak oleh nash sehingga bila illat lawan gugur, hukum asal tetap kokoh. Pada <strong>Qiyas Murakkab</strong>, <strong>hukum asal justru lahir dari illat (<em>al-hukm natijat al-'illah</em>)</strong>—begitu illat gugur, hukum asal ikut runtuh ${bm(89)}.`
+            ])}
+            <h4 class="sec-h">Hukum Penerimaan &amp; Dua Jalan Keluar (Al-Makhraj)</h4>
+            <div class="murajaah-box d-row d-j">
+              ${vList([
+                `<strong>Hukum dalam Forum Debat (Al-Ashahh):</strong> Keduanya tidak diterima (<em>la yuqbalan</em>) untuk membungkam lawan, namun tetap sah bagi mujtahid untuk amal pribadinya bila dalil illatnya kuat ${ha(431)}. Sebagian <em>al-khilafiyyun</em> menerimanya.`,
+                `<strong>Jalan Keluar Pertama (Taslim al-'Illah):</strong> Bila lawan mengakui illatnya lalu pendebat membuktikan keberadaan sifat di tempat yang diperselisihkan, dalil bangkit.`,
+                `<strong>Jalan Keluar Kedua (Pembuktian Asal &amp; Illat Sejak Awal):</strong> Bila tak sepakat keduanya namun pendebat membuktikan hukum asal dengan nash/ijma' lalu membuktikan illatnya lewat maslak sah, maka diterima (<em>al-ashahh</em>) ${gw(112)} ${ha(432)}.`
+              ])}
+            </div>
+            <h4 class="sec-h">Tabel Ringkasan Perbandingan</h4>
+            <div class="cmp-wrap"><table class="cmp-table">
+              <thead><tr><th>Aspek</th><th>Murakkab al-Ashl</th><th>Murakkab al-Washf</th><th>Qiyas Biasa</th></tr></thead>
+              <tbody>
+                <tr><td>Status Hukum Asal</td><td>Sepakat lahiriah, lahir dari illat masing-masing</td><td>Sepakat lahiriah, lawan menafsirkan kasus asal berbeda</td><td>Ditetapkan lebih dulu oleh nash/ijma' independen</td></tr>
+                <tr><td>Titik Penolakan</td><td>Lawan menolak illat pendebat &amp; memakai illat lain yang tiada di cabang</td><td>Lawan menolak keberadaan sifat illat di dalam asal</td><td>Hanya beda pendapat saat menggali illat</td></tr>
+                <tr><td>Bila Illat Lawan Gugur</td><td>Hukum asal di sisi lawan ikut runtuh</td><td>Sifat <em>jami'</em> gagal menyatukan asal &amp; cabang</td><td>Hukum asal tetap kokoh disangga nash/ijma'</td></tr>
+                <tr><td>Contoh Utama</td><td>Perhiasan wanita baligh → anak kecil</td><td><span class="ar-in">«إِنْ نَكَحْتُ...»</span> → <span class="ar-in">«فُلَانَةُ الَّتِي أَنْكِحُهَا...»</span></td><td>Apel/jagung → gandum (<em>thu'm</em> vs <em>kail</em>)</td></tr>
+              </tbody>
+            </table></div>`
+        },
+        {
+          id: 'rk-far',
+          title: `Cabang (Al-Far')`,
+          chips: [gw(113), gw(114)],
+          body: () => `
+            ${arBox('ar-rk3', `«الثَّالِثُ: الْفَرْعُ، وَشَرْطُهُ: أَنْ لَا يُعَارَضَ بِرَاجِحٍ أَوْ مُسَاوٍ يَقْتَضِي نَقِيضَهُ أَوْ ضِدَّهُ، وَلَا يُكَلَّفُ الْمُسْتَدِلُّ الْإِيمَاءَ إِلَى نَفْيِهِ فِي الْأَصَحِّ؛ وَوُجُودُ تَمَامِ الْعِلَّةِ فِيهِ؛ وَأَنْ لَا يُخَالِفَ قَطْعِيًّا أَوْ خَبَرًا وَاحِدًا؛ وَاتِّحَادُ حُكْمِهِ وَحُكْمِ الْأَصْلِ؛ وَلَا يُشْتَرَطُ عَدَمُ دَلِيلٍ عَلَيْهِ فِي الْأَصَحِّ.»`, `Rukun ketiga ialah Cabang (al-Far'). Syaratnya: tidak dilawan faktor lebih kuat atau setara yang menuntut kebalikan atau lawannya (pendebat tidak wajib mengisyaratkan ketiadaannya di awal); wujud penuh illat padanya; tidak menyelisihi dalil pasti atau khabar wahid; kesatuan hukumnya dengan hukum asal; dan tidak disyaratkan ketiadaan dalil nash atasnya.`)}
+            <h3 class="sec-h">Rincian Syarat Cabang</h3>
+            ${vList([
+              `<strong>Mu'aradhah fil-Far':</strong> ${vSub([
+                `<strong>Naqidh (Kontradiksi):</strong> Mengusap kepala diqiyaskan ke basuh wajah agar diulang 3x (rukun wudhu), dilawan sifat <em>mash</em> seperti khuf yang tak diulang.`,
+                `<strong>Dhidd (Lawan):</strong> Witir diwajibkan, dilawan sifat sunnah.`,
+                `<strong>Khilaf (Berbeda namun Tak Bertabrakan):</strong> Sumpah <em>ghamus</em> tak berkafarat tetap bisa dikenai <em>ta'zir</em> — tidak mencederai qiyas.`
+              ])}`,
+              `<strong>Penolakan Mu'aradhah:</strong> Dijawab dengan <em>tarjih</em>; pendebat tak wajib memberi isyarat ketiadaan <em>mu'aridh</em> sejak awal argumen.`,
+              `<strong>Wujud Penuh Illat:</strong> Secara pasti (<em>qath'i</em>, mencakup <em>aula</em> seperti memukul orang tua &amp; <em>musawi</em> seperti membakar harta yatim) atau dugaan kuat (<em>zhanni/adwan</em>, seperti apel ke gandum dengan <em>thu'm</em>).`,
+              `<strong>Tidak Tertolak Qath'i atau Khabar Wahid:</strong> Kecuali sekadar melatih ketajaman nalar (<em>li-tajribatin-nazhar</em>).`,
+              `<strong>Kesatuan Hukum Asal &amp; Cabang:</strong> Seperti dialog zhihar kafir dzimmi (haram mendekati istri bukan hanya khusus talak Muslim).`,
+              `<strong>Tidak Disyaratkan Cabang Tanpa Dalil Nash (Al-Ashahh):</strong> Qiyas tetap sah menguatkan hukum cabang yang sudah punya nash.`
+            ])}`
+        },
+        {
+          id: 'rk-illah',
+          title: `Rasio Hukum (Al-'Illah)`,
+          chips: [gw(115), gw(116), gw(117), gw(118)],
+          body: () => `
+            ${arBox('ar-rk4', `«الرَّابِعُ: الْعِلَّةُ، وَالْأَصَحُّ أَنَّهَا الْمُعَرِّفُ؛ وَيَجُوزُ التَّعْلِيلُ بِالْحِكْمَةِ الْمُنْضَبِطَةِ، وَبِالْحُكْمِ الشَّرْعِيِّ، وَبِالْعَدَمِيِّ، وَبِالْمُرَكَّبِ، وَبِالِاسْمِ الْجَامِدِ إِنْ تَضَمَّنَ مَعْنًى، وَبِالْمُشْتَقِّ؛ وَيَجُوزُ تَعَدُّدُ الْعِلَلِ شَرْعًا وَعَقْلًا وَيَقَعُ، وَعَكْسُهُ؛ وَشَرْطُهَا: أَنْ لَا تَتَأَخَّرَ عَنْ حُكْمِ الْأَصْلِ، وَلَا تَعُودَ عَلَيْهِ بِالْإِبْطَالِ، بِخِلَافِ التَّخْصِيصِ؛ وَلَا يُشْتَرَطُ عَدَمُ كَوْنِهَا وَصْفًا مُقَدَّرًا، وَلَا عَدَمُ شُمُولِ دَلِيلِهَا لِلْفَرْعِ، وَلَا عَدَمُ الْمُعَارِضِ فِي الْأَصْلِ فِي الْأَصَحِّ.»`, `Rukun keempat ialah Al-'Illah; menurut pendapat paling sahih ia adalah tanda pengenal (al-mu'arrif). Boleh mengillati dengan hikmah terukur, hukum syar'i, sifat ketiadaan, sifat majemuk, isim jamid bermakna, dan isim musytaq. Boleh berbilangnya illat secara syara' dan akal serta terjadi, demikian pula kebalikannya. Syaratnya tidak terlambat dari hukum asal dan tidak membatalkan asal (berbeda dari takhshish). Tidak disyaratkan bukan sifat perkiraan, tidak disyaratkan dalil illat tak mencakup cabang, dan tidak disyaratkan bebas mu'aridh di asal.`)}
+            <h3 class="sec-h">Hakikat, Sifat yang Diperbolehkan, &amp; Syarat Illat</h3>
+            ${vList([
+              `<strong>Hakikat Illat:</strong> <strong>Al-Mu'arrif</strong> (tanda pengenal hukum — <em>al-ashahh</em>), bukan <em>al-ba'its</em> (pendorong) dan bukan <em>al-mu'atstsir</em> (pemberi efek hakiki, sebab pemberi efek hanyalah Allah).`,
+              `<strong>Sifat-Sifat yang Boleh Jadi Illat:</strong> Sifat jelas &amp; terukur; <strong>hikmah terukur</strong> (<em>hikmah mundhabithah</em>); <strong>hukum syar'i</strong> (haram jual beli khamr karena najis); <strong>sifat ketiadaan ('adami)</strong>; <strong>sifat majemuk (murakkab)</strong>; <strong>isim jamid/laqab</strong> jika mengandung makna; serta <strong>isim musytaq</strong> (seperti <em>sariq</em>).`,
+              `<strong>Ta'addud al-'Ilal &amp; Kebalikannya:</strong> Banyak illat untuk satu hukum (seperti kencing, tidur, sentuh kemaluan untuk hadats) boleh secara syara' &amp; akal serta terjadi—berbeda dari illat aqliyyah. Kebalikannya (1 illat untuk banyak hukum) juga terjadi, seperti pencurian (potong tangan &amp; ganti rugi) dan haid (larangan salat, puasa, jima').`,
+              `<strong>Syarat Pengqiyasan:</strong> ${vSub([
+                `<strong>Tidak Terlambat dari Hukum Asal:</strong> Seperti mengillati najisnya keringat anjing dengan najisnya dagingnya padahal hukum suci-najisnya sudah ada bersamaan.`,
+                `<strong>Tidak Membatalkan Hukum Asal:</strong> Seperti illat Hanafiyyah bahwa zakat kambing untuk menutup kebutuhan fakir sehingga boleh diganti uang—illat ini membatalkan hukum asal wajibnya kambing secara fisik.`,
+                `<strong>Boleh Men-takhshish Asal:</strong> Seperti qiyas pada <span class="ar-in">«أَوْ لَامَسْتُمُ النِّسَاءَ»</span>.`
+              ])}`,
+              `<strong>Tiga Hal Tidak Disyaratkan (Tarjih Lubb al-Ushul):</strong> Bukan sifat perkiraan (<em>washf muqaddar</em> seperti <em>al-milk</em>); dalil illat tidak mencakup cabang; dan bebas <em>mu'aridh</em> di asal.`
+            ])}`
+        }
+      ];
+
+      /* ==================== DATA: 11 MASALIK AL-'ILLAH ==================== */
+      const MASALIK = [
+        {
+          id: 'm1', title: `Konsensus Mujtahid (Al-Ijma')`, chips: [gw(118), gw(119)],
+          ar: `«مَسَالِكُ الْعِلَّةِ: الْأَوَّلُ: الْإِجْمَاعُ.»`,
+          tr: `Jalan-jalan untuk mengetahui rasio hukum yang pertama ialah Ijma' (kesepakatan para mujtahid).`,
+          uraian: vList([
+            `<strong>Kesepakatan atas Sifat Illat:</strong> Seperti ijma' bahwa <strong>usia kecil (shighar)</strong> adalah illat perwalian harta atas anak kecil, lalu diqiyaskan ke perwalian nikah.`,
+            `<strong>Kesepakatan atas Asal Ta'lil:</strong> Sepakat bahwa hukum asal berillat meski sifat spesifiknya masih digali lewat maslak lain.`,
+            `<strong>Contoh Klasik Lain:</strong> Ijma' illat larangan hakim marah adalah kacaunya pikiran, dan illat pendahuluan saudara sekandung adalah bercampurnya dua jalur nasab.`
+          ]),
+          hujjah: `Peringkat tertinggi di antara seluruh <em>masalik al-'illah</em> apabila bersifat <em>qath'i</em>.`,
+          langkah: `Pastikan ijma' tertuju langsung pada sifat illatnya (bukan sekadar hukumnya), lalu periksa wujud sifat tersebut di kasus cabang.`,
+          extra: `Dalam forum debat, lawan tidak berhak mengajukan sanggahan <em>al-muthalabah</em> maupun <em>'adam at-ta'tsir</em> terhadap illat yang ditetapkan ijma'.`
+        },
+        {
+          id: 'm2', title: `Teks Syariat Eksplisit & Zahir (An-Nashsh)`, chips: [gw(119), gw(120), bm(197)],
+          ar: `«الثَّانِي: النَّصُّ الصَّرِيحُ كَـ: لِعِلَّةِ كَذَا، فَلِسَبَبِ، فَمِنْ أَجْلِ، فَنَحْوُ كَيْ وَإِذَنْ. وَالظَّاهِرُ كَاللَّامِ ظَاهِرَةً، فَمُقَدَّرَةً، فَالْبَاءِ، فَالْفَاءِ فِي كَلَامِ الشَّارِعِ فَالرَّاوِي الْفَقِيهِ فَغَيْرِهِ، فَإِنَّ، وَإِذْ، وَمَا مَرَّ فِي الْحُرُوفِ.»`,
+          tr: `Kedua ialah An-Nashsh: yang eksplisit seperti li-'illati kadza, li-sababi, min ajli, kai, dan idzan; serta yang zahir seperti lam tampak, lam tersirat, ba', fa' pada ucapan Syari' lalu rawi fakih lalu non-fakih, inna, idz, dan huruf-huruf ta'lil lainnya.`,
+          uraian: vList([
+            `<strong>Nash Eksplisit (Sharih):</strong> <em>Li-'illati kadza</em>, <em>li-sababi</em>, <em>min ajli</em> (QS. al-Ma'idah: 32), <em>kai</em> (QS. al-Hasyr: 7), dan <em>idzan</em> (QS. al-Isra': 75).`,
+            `<strong>Nash Zahir (Zhahir):</strong> <em>Lam</em> zhahirah (QS. Ibrahim: 1), <em>lam</em> muqaddarah (QS. al-Qalam: 14), <em>ba'</em> (QS. Ali 'Imran: 159), <em>an</em>, <em>fa'</em> ucapan Syari' (QS. al-Ma'idah: 38), <em>fa'</em> ucapan rawi (<span class="ar-in">سَهَا رَسُولُ اللَّهِ ﷺ فَسَجَدَ</span>), <em>inna</em>, <em>idz</em>, serta <em>baida, hatta, 'ala, fi, min</em>.`
+          ]),
+          hujjah: `Nash <em>sharih</em> menetapkan illat secara pasti; nash <em>zhahir</em> menjadi hujjah kuat sepanjang tidak ada qarinah pemaling.`,
+          langkah: `Identifikasi partikel <em>ta'lil</em> dalam ayat atau hadis, tentukan tingkatannya (<em>sharih</em> atau <em>zhahir</em>), lalu pastikan konteksnya tidak mengarah pada makna lain.`,
+          extra: `<em>Al-Bahr al-Muhith</em> menegaskan perbedaan bobot <em>fa'</em>: tertinggi pada ucapan Syari' langsung, diikuti riwayat sahabat/rawi fakih, lalu rawi non-fakih ${bm(197)}.`
+        },
+        {
+          id: 'm3', title: `Indikasi Kontekstual (Al-Ima' wat-Tanbih)`, chips: [gw(120), gw(121), ha(492), bm(197), sk(232)],
+          ar: `«الثَّالِثُ: الْإِيمَاءُ، وَهُوَ اقْتِرَانُ وَصْفٍ مَلْفُوظٍ بِحُكْمٍ وَلَوْ مُسْتَنْبَطًا، لَوْ لَمْ يَكُنْ لِلتَّعْلِيلِ هُوَ أَوْ نَظِيرُهُ كَانَ بَعِيدًا... وَلَا تُشْتَرَطُ مُنَاسَبَةُ الْمُومَى إِلَيْهِ فِي الْأَصَحِّ.»`,
+          tr: `Ketiga ialah Al-Ima', yakni bergandengannya suatu sifat yang terucap dengan suatu hukum sekalipun hasil galian, yang seandainya bukan untuk ta'lil niscaya terasa janggal. Tidak disyaratkan munasabah pada sifatnya menurut pendapat paling sahih.`,
+          uraian: vList([
+            `<strong>Padanan Istilah Arab:</strong> <strong>Sifat</strong> = <span class="ar-in">الوَصْفُ</span> (<em>Al-Washf</em>); <strong>Hukum</strong> = <span class="ar-in">الحُكْمُ</span> (<em>Al-Hukm</em>); <strong>Terucap</strong> = <span class="ar-in">مَلْفُوظٌ</span> (<em>Malfuzh</em>); <strong>Galian/Inferensial</strong> = <span class="ar-in">مُسْتَنْبَطٌ</span> (<em>Mustanbath</em>).`,
+            `<strong>Empat Kombinasi Sifat &amp; Hukum Beserta Contoh:</strong> ${vSub([
+              `<strong>Sifat Malfuzh + Hukum Malfuzh (Sepakat Ima'):</strong> Hadis <span class="ar-in">«مَنْ أَحْيَا أَرْضًا مَيْتَةً فَهِيَ لَهُ»</span> dan hadis Arab Badui (<span class="ar-in">«وَاقَعْتُ أَهْلِي... أَعْتِقْ رَقَبَةً»</span>).`,
+              `<strong>Sifat Malfuzh + Hukum Mustanbath (Ima' — Al-Ashahh):</strong> QS. al-Baqarah: 275 <span class="ar-in">«وَأَحَلَّ اللَّهُ الْبَيْعَ»</span> — jual beli terucap, sedangkan hukum sahnya akad digali dari kehalalannya.`,
+              `<strong>Sifat Mustanbath + Hukum Malfuzh (Bukan Ima' — Al-Ashahh):</strong> Hadis riba gandum <span class="ar-in">«الْبُرُّ بِالْبُرِّ مِثْلًا بِمِثْلٍ»</span> — haram riba terucap, sedangkan sifat <em>thu'm/kail</em> digali secara inferensial.`,
+              `<strong>Sifat Mustanbath + Hukum Mustanbath (Bukan Ima' Pasti):</strong> Dari hadis riba gandum, menggali hukum batal (<em>fasad</em>) lalu mengaitkannya dengan <em>thu'm</em>.`
+            ])}`,
+            `<strong>Delapan Bentuk Al-Ima':</strong> ${vSub([
+              `<strong>Hukum Setelah Mendengar Sifat:</strong> Hadis Arab Badui bersetubuh di siang Ramadhan.`,
+              `<strong>Menyebut Sifat yang Sia-Sia Bila Bukan Illat:</strong> Larangan hakim memutus saat marah.`,
+              `<strong>Pembedaan Dua Hukum via Sifat:</strong> Bagian pasukan berkuda vs pejalan kaki, dan hadis <span class="ar-in">«الْقَاتِلُ لَا يَرِثُ»</span>.`,
+              `<strong>Pembedaan via Syarat:</strong> Hadis 6 komoditas riba (<span class="ar-in">«فَإِذَا اخْتَلَفَتْ هَذِهِ الْأَصْنَافُ فَبِيعُوا كَيْفَ شِئْتُمْ»</span>).`,
+              `<strong>Pembedaan via Ghayah:</strong> QS. al-Baqarah: 222 (<span class="ar-in">«حَتَّى يَطْهُرْنَ»</span>).`,
+              `<strong>Pembedaan via Istitsna' &amp; Istidrak:</strong> QS. al-Baqarah: 237 (<span class="ar-in">«إِلَّا أَنْ يَعْفُونَ»</span>) &amp; QS. al-Ma'idah: 89 (<span class="ar-in">«وَلَكِنْ يُؤَاخِذُكُمْ بِمَا عَقَّدْتُمُ الْأَيْمَانَ»</span>).`,
+              `<strong>Pengaitan Hukum atas Sifat (Tartib):</strong> <span class="ar-in">«أَكْرِمِ الْعُلَمَاءَ»</span>.`,
+              `<strong>Larangan Pemicu Luput Kewajiban:</strong> Larangan jual beli saat azan Jumat (QS. al-Jumu'ah: 9).`
+            ])}`
+          ]),
+          hujjah: `Berada tepat di bawah Nash <em>zhahir</em> dan tidak mensyaratkan <em>munasabah</em> pada sifatnya (<em>al-ashahh</em>).`,
+          langkah: `Uji konteks redaksi syara': apakah gandengan sifat dan hukum terasa janggal dari kefasihan Syari' bila bukan untuk <em>ta'lil</em>.`,
+          extra: `<em>Hasyiyah al-'Aththar</em> dan <em>Syarh al-Kaukab al-Sathi'</em> merinci bahwa pembedaan dua hukum dengan menyebut satu sifat saja tetap sah sebagai <em>ima'</em> apabila konteksnya menegaskan kontras ${ha(492)} ${sk(232)}.`
+        },
+        {
+          id: 'm4', title: `Pengujian & Seleksi Sifat (As-Sabr wat-Taqsim)`, chips: [gw(121), gw(122), ha(483)],
+          ar: `«الرَّابِعُ: السَّبْرُ وَالتَّقْسِيمُ، وَهُوَ حَصْرُ أَوْصَافِ الْأَصْلِ وَإِبْطَالُ مَا لَا يَصْلُحُ فَيَتَعَيَّنُ الْبَاقِي... فَإِنْ كَانَ الْحَصْرُ وَالْإِبْطَالُ قَطْعِيًّا فَقَطْعِيٌّ، وَإِلَّا فَظَنِّيٌّ وَهُوَ حُجَّةٌ فِي الْأَصَحِّ.»`,
+          tr: `Keempat ialah As-Sabr wat-Taqsim, yakni membatasi seluruh sifat pada objek asal lalu menggugurkan yang tidak layak sehingga sifat sisanya menjadi tertentu. Jika pasti maka qath'i, jika tidak maka zhanni dan tetap hujjah menurut pendapat paling sahih.`,
+          uraian: vList([
+            `<strong>Pengertian:</strong> <em>Taqsim</em> adalah inventarisasi sifat-sifat di objek asal; <em>Sabr</em> adalah pengujian dan seleksi satu per satu.`,
+            `<strong>Hashir (Qath'i) vs Muntasyir (Zhanni):</strong> <em>Hashir</em> membatasi kemungkinan secara pasti; <em>muntasyir</em> berdasar penelitian dugaan kuat dan tetap hujjah.`,
+            `<strong>Metode Ibthal (Pengguguran):</strong> Menunjukkan sifat itu <strong>thardi</strong>, <strong>tidak tampak munasabah</strong>, atau <strong>diabaikan syara' (ilgha')</strong>—seperti menggugurkan <em>kail</em> dan <em>qut</em> dalam riba gandum sehingga tersisa <em>thu'm</em>.`
+          ]),
+          hujjah: `Hujjah kuat bagi mujtahid mandiri maupun pendebat, mengungguli <em>Munasabah</em> dalam <em>tarjih</em>.`,
+          langkah: `Daftar semua sifat di asal, gugurkan sifat tak layak satu per satu, lalu tetapkan sifat yang bertahan sebagai illat.`,
+          extra: `<em>Hasyiyah al-'Aththar</em> mencatat kasus <em>ta'addud al-wadh'</em> pada pemberian jaminan keamanan (<em>aman</em>) budak bagi kafir harbi ${ha(483)}.`
+        },
+        {
+          id: 'm5', title: `Keserasian Rasional & Maslahat (Al-Munasabah / Al-Ikhalah)`, chips: [gw(122), gw(123), gw(124), bm(213), bm(216)],
+          ar: `«الْخَامِسُ: الْمُنَاسَبَةُ، وَيُسَمَّى اسْتِخْرَاجُهَا تَخْرِيجَ الْمَنَاطِ... وَالْمُنَاسِبُ: وَصْفٌ ظَاهِرٌ مُنْضَبِطٌ يَحْصُلُ عَقْلًا مِنْ تَرْتِيبِ الْحُكْمِ عَلَيْهِ مَا يَصْلُحُ كَوْنُهُ مَقْصُودًا لِلشَّارِعِ مِنْ حُصُولِ مَصْلَحَةٍ أَوْ دَفْعِ مَفْسَدَةٍ.»`,
+          tr: `Kelima ialah Al-Munasabah (penggaliannya disebut Takhrij al-Manath). Al-Munasib ialah sifat jelas dan terukur yang secara akal menghasilkan tujuan Syari' berupa meraih maslahat atau menolak mafsadah.`,
+          uraian: vList([
+            `<strong>Al-Munasib &amp; Al-Mazhinnah:</strong> Jika sifatnya samar (terisinya rahim) atau tidak terukur (<em>masyaqqah</em>), hukum dikaitkan pada <em>mazhinnah</em>-nya (<em>wathi'</em> dan <em>safar</em>).`,
+            `<strong>Empat Tingkat Ketercapaian Tujuan:</strong> ${vSub([
+              `<strong>Yaqinan (Pasti):</strong> Kepemilikan dalam jual beli.`,
+              `<strong>Zhannan (Dugaan Kuat):</strong> Efek jera dalam qishash.`,
+              `<strong>Muhtamalan Sawa'an (Seimbang):</strong> Efek jera dalam had khamr — boleh diillati (<em>al-ashahh</em>).`,
+              `<strong>Marjuhan (Lemah):</strong> Keturunan pada nikah budak wanita — boleh diillati (<em>al-ashahh</em>).`,
+              `<strong>Fawat Qath'an (Luput Pasti):</strong> <em>Istibra'</em> budak yang dibeli kembali di satu majelis; nasab anak wanita Maghrib ke suami di Masyriq — tidak dianggap (<em>al-ashahh</em>, beda dari Hanafiyyah).`
+            ])}`,
+            `<strong>Tiga Tingkat Kebutuhan:</strong> <strong>Dharuri</strong> (6 Maqashid berurutan: agama, jiwa, akal, nasab, harta, kehormatan + sanksinya); <strong>Haji</strong> (jual beli, ijarah, perwalian nikah); <strong>Tahsini</strong> (larangan benda kotor, syarat wali nikah demi kehormatan).`,
+            `<strong>Pembagian Menurut Pengakuan Syara':</strong> <strong>Mu'atstsir</strong> (diakui nash/ijma'); <strong>Mula'im</strong> (jenis sifat pada jenis hukum tanpa nash spesifik, seperti jamak saat hujan/safar); <strong>Gharib</strong> (tambahan Zakariyya mengikuti Ibn al-Hajib: waris wanita <em>mabtutah fi maradhil maut</em>); <strong>Mursal</strong> (<em>mashlahah mursalah</em>); dan <strong>Mulgha</strong> (fatwa puasa 2 bulan berturut bagi raja kaya — pasti ditolak).`
+          ]),
+          hujjah: `Pilar utama qiyas <em>ma'na</em>; kemandirian sifatnya dibuktikan lewat <em>as-sabr</em>.`,
+          langkah: `Temukan maslahat hukum, pastikan sifat jelas terukur (atau pakai <em>mazhinnah</em>), uji tingkat pengakuan syara', dan pastikan tak memicu mafsadah lebih besar.`,
+          extra: `<em>Al-Bahr al-Muhith</em> menambahkan jenis <strong>Munasib Iqna'i</strong> (yang awalnya tampak serasi padahal bila diteliti gugur, seperti jual beli anjing karena najis) ${bm(213)}.`
+        },
+        {
+          id: 'm6', title: `Kemiripan Hukum & Sifat (Asy-Syabah)`, chips: [gw(124), gw(125), bm(232), bm(238)],
+          ar: `«السَّادِسُ: الشَّبَهُ، وَهُوَ مُشَابَهَةُ وَصْفٍ الْمُنَاسِبَ وَالطَّرْدِيَّ... وَلَا يُصَارُ إِلَيْهِ إِنْ أَمْكَنَ قِيَاسُ الْعِلَّةِ؛ وَإِلَّا فَهُوَ حُجَّةٌ فِي غَيْرِ الصُّورِيِّ فِي الْأَصَحِّ.»`,
+          tr: `Keenam ialah Asy-Syabah, yakni kemiripan sifat terhadap munasib sekaligus thardi. Tidak ditempuh selama qiyas 'illah masih mungkin; jika tidak mungkin, ia hujjah pada selain kemiripan fisik semata menurut pendapat paling sahih.`,
+          uraian: vList([
+            `<strong>Kedudukan:</strong> Di antara <em>munasib</em> dan <em>thardi</em>. Ibn as-Sam'ani berkata: <em>“Qiyas ma'na adalah tahqiq, syabah adalah taqrib, dan thard adalah tahakkum.”</em>`,
+            `<strong>Urutan Tingkatan Ghalabat al-Asybah:</strong> Terkuat ialah <strong>satu asal</strong> (niat wudhu); lalu <strong>hukum &amp; sifat</strong> (budak terbunuh di antara manusia merdeka vs harta); lalu <strong>hukum saja</strong>; lalu <strong>sifat saja</strong>; sedangkan <strong>syabah shuri</strong> (kemiripan fisik semata) ditolak (<em>al-ashahh</em>).`
+          ]),
+          hujjah: `Alternatif sah apabila qiyas <em>'illah</em> tidak memungkinkan.`,
+          langkah: `Pastikan tidak ada illat <em>munasib</em> langsung, lalu bandingkan dominasi kemiripan hukum dan sifat cabang terhadap dua asal pembanding.`,
+          extra: `<em>Al-Bahr al-Muhith</em> menambahkan contoh biji <em>sult</em> (antara gandum &amp; jelai), <em>himar al-bahr</em>, dan denda buruan ihram (<em>jaza' ash-shaid</em>) ${bm(232)} ${bm(238)}.`
+        },
+        {
+          id: 'm7', title: `Korelasi Ada-Tiada (Ad-Dawaran)`, chips: [gw(125), gw(126), bm(243)],
+          ar: `«السَّابِعُ: الدَّوَرَانُ، بِأَنْ يُوجَدَ الْحُكْمُ عِنْدَ وُجُودِ وَصْفٍ وَيُعْدَمَ عِنْدَ عَدَمِهِ؛ وَهُوَ يُفِيدُ ظَنًّا فِي الْأَصَحِّ.»`,
+          tr: `Ketujuh ialah Ad-Dawaran, yakni terwujudnya hukum saat sifat ada dan tiadanya hukum saat sifat tiada; menghasilkan dugaan kuat menurut pendapat paling sahih.`,
+          uraian: vList([
+            `<strong>Wujudan wa 'Adaman dalam Satu Kasus:</strong> Perasan anggur (halal) → menjadi khamr memabukkan (haram) → menjadi cuka tak memabukkan (halal lagi).`,
+            `<strong>Dalam Dua Kasus:</strong> Zakat pada emas/perak (<em>naqdiyyah</em>) vs pakaian harian (tak wajib).`,
+            `<strong>Dalil Sunnah:</strong> Teguran Nabi ﷺ kepada Ibn al-Lutbiyyah terkait hadiah pejabat (hadiah ada karena jabatan, tiada bila duduk di rumah orang tua).`
+          ]),
+          hujjah: `Membuahkan <em>zhann</em> yang sah menjadi hujjah menurut pendapat paling sahih.`,
+          langkah: `Lacak keterkaitan ada-tiada (<em>thard wal-'aks</em>) pada satu objek atau dua objek, lalu pastikan tidak ada faktor lain yang lebih kuat.`,
+          extra: `<em>Al-Bahr al-Muhith</em> mencatat bahwa <em>dawaran</em> tidak menuntut <em>tarjih</em> bila sifat lain sama konsekuensinya, selaras dengan kebolehan <em>ta'addud al-'ilal</em> ${bm(243)}.`
+        },
+        {
+          id: 'm8', title: `Konsistensi Tanpa Keserasian (Ath-Thard)`, chips: [gw(126), bm(248)],
+          ar: `«الثَّامِنُ: الطَّرْدُ، بِأَنْ يُقَارِنَ الْحُكْمُ الْوَصْفَ بِلَا مُنَاسَبَةٍ، وَرَدَّهُ الْأَكْثَرُ.»`,
+          tr: `Kedelapan ialah Ath-Thard, yakni bergandengannya hukum dengan sifat tanpa keserasian sama sekali; mayoritas ulama menolaknya.`,
+          uraian: vList([
+            `<strong>Hakikat:</strong> Hanya menyertai dalam wujud tanpa <em>munasabah</em> dan tanpa <em>'aks</em>.`,
+            `<strong>Contoh Klasik:</strong> Cuka tak menyucikan seperti minyak karena “tidak dibangun jembatan di atas jenisnya”; serta sindiran Qadhi Husain tentang analogi <em>dabus/qalam</em> pada menyentuh kemaluan dan <em>yusyathar bil-safar</em> pada wudhu, serta <em>mash</em> kepala vs khuf.`
+          ]),
+          hujjah: `Bukan hujjah menurut mayoritas ulama (<em>al-ashahh</em>).`,
+          langkah: `Gunakan pengenalan <em>thard</em> untuk mendeteksi dan menggugurkan klaim sifat palsu dari lawan debat.`,
+          extra: `<em>Al-Bahr al-Muhith</em> memaparkan panjang lebar sindiran ulama terhadap penganut <em>thard</em> karena sifat kebetulan tak mungkin menjadi tanda hukum Syari' ${bm(248)}.`
+        },
+        {
+          id: 'm9', title: `Penyaringan Illat dalam Nash (Tanqih al-Manath)`, chips: [gw(126)],
+          ar: `«التَّاسِعُ: تَنْقِيحُ الْمَنَاطِ، بِأَنْ يَدُلَّ نَصٌّ ظَاهِرٌ عَلَى التَّعْلِيلِ بِوَصْفٍ فَيُحْذَفَ خُصُوصُهُ عَنِ الِاعْتِبَارِ بِالِاجْتِهَادِ وَيُنَاطَ بِالْأَعَمِّ؛ أَوْ تَكُونَ أَوْصَافٌ فَيُحْذَفَ بَعْضُهَا وَيُنَاطَ بِبَاقِيهَا. وَتَحْقِيقُ الْمَنَاطِ: إِثْبَاتُ الْعِلَّةِ فِي صُورَةٍ كَإِثْبَاتِ أَنَّ النَّبَّاشَ سَارِقٌ؛ وَتَخْرِيجُهُ مَرَّ.»`,
+          tr: `Kesembilan ialah Tanqih al-Manath, yakni menyaring sifat yang disebut dalam nash dengan membuang yang tidak berpengaruh. Adapun Tahqiq al-Manath ialah membuktikan keberadaan illat pada kasus nyata seperti nabbasy adalah pencuri.`,
+          uraian: vList([
+            `<strong>Contoh Hadis Arab Badui:</strong> Membuang status Arab Badui, istri tertentu, dan Ramadhan tertentu sehingga tersisa <strong>jima' sengaja di siang Ramadhan</strong> (Syafi'i), atau menghapus kekhususan jima' menjadi <strong>batal puasa mutlak</strong> (Hanafi &amp; Malik).`,
+            `<strong>Pembeda Tiga Al-Manath:</strong> ${vSub([
+              `<strong>Takhrij al-Manath:</strong> Menggali illat baru yang sama sekali tidak disebut nash.`,
+              `<strong>Tanqih al-Manath:</strong> Menyaring sifat-sifat yang sudah disebut nash dengan membuang yang tak berpengaruh.`,
+              `<strong>Tahqiq al-Manath:</strong> Membuktikan illat yang sudah disepakati benar-benar wujud pada kasus nyata (seperti <em>nabbasy</em> adalah pencuri, atau arah kiblat).`
+            ])}`
+          ]),
+          hujjah: `<em>Tahqiq al-Manath</em> disepakati seluruh ulama bahkan pengingkar qiyas; <em>Tanqih</em> diterima luas.`,
+          langkah: `Kumpulkan semua unsur situasi dalam nash, buang faktor kebetulan yang tak memengaruhi hukum, lalu tetapkan intinya.`,
+          extra: `Perbedaan mazhab pada hadis Arab Badui menunjukkan betapa krusialnya batas penyaringan sifat dalam <em>Tanqih al-Manath</em>.`
+        },
+        {
+          id: 'm10', title: `Peniadaan Faktor Pembeda (Ilgha' al-Fariq)`, chips: [gw(126), gw(127)],
+          ar: `«الْعَاشِرُ: إِلْغَاءُ الْفَارِقِ كَإِلْحَاقِ الْأَمَةِ بِالْعَبْدِ فِي السِّرَايَةِ. وَهُوَ وَالدَّوَرَانُ وَالطَّرْدُ تَرْجِعُ إِلَى ضَرْبِ شَبَهٍ.»`,
+          tr: `Kesepuluh ialah Ilgha' al-Fariq, seperti mengikutkan budak perempuan kepada budak laki-laki dalam hukum sirayah. Maslak ini bersama Dawaran dan Thard kembali kepada sejenis syabah.`,
+          uraian: vList([
+            `<strong>Contoh Qath'i:</strong> Menuang kencing dari wadah ke air diam disamakan dengan kencing langsung ke air diam (perbedaan cara tak berpengaruh).`,
+            `<strong>Contoh Zhanni:</strong> Budak perempuan (<em>amah</em>) disamakan dengan budak laki-laki (<em>'abd</em>) dalam hukum <em>sirayah al-'itq</em> (pembebasan sebagian merembet ke seluruh tubuh).`,
+            `<strong>Catatan Akhir:</strong> <em>Ilgha' al-Fariq</em>, <em>Dawaran</em>, dan <em>Thard</em> seluruhnya bermuara pada sejenis <em>syabah</em>.`
+          ]),
+          hujjah: `Hujjah kuat karena lebih luas dari <em>Tanqih al-Manath</em> (mencakup yang <em>qath'i</em> maupun <em>zhanni</em>).`,
+          langkah: `Inventarisasi setiap perbedaan antara asal dan cabang, lalu buktikan tak satu pun perbedaan itu mengubah tujuan hukum.`,
+          extra: `Dalam praktik fikih, <em>Ilgha' al-Fariq</em> sering menjadi jembatan paling natural untuk menyamakan kasus baru yang sangat dekat dengan nash.`
+        },
+        {
+          id: 'm11', title: `Khatimah Masalik: Dua Jalur Lemah`, chips: [gw(127)],
+          ar: `«خَاتِمَةٌ: لَيْسَ تَأَتِّي الْقِيَاسِ بِعِلِّيَّةِ وَصْفٍ، وَلَا الْعَجْزُ عَنْ إِفْسَادِهِ دَلِيلَهَا فِي الْأَصَحِّ.»`,
+          tr: `Penutup: Mudahnya melakukan qiyas dengan suatu sifat, maupun ketidakmampuan lawan merusaknya, bukanlah dalil ke-illat-an sifat tersebut menurut pendapat paling sahih.`,
+          uraian: vList([
+            `<strong>Ta'atti al-Qiyas:</strong> Sekadar mudahnya mengqiyaskan tidak membuktikan sifat itu diakui Syari' sebagai illat.`,
+            `<strong>Al-'Ajz 'an Ifsadih:</strong> Ketidakmampuan satu lawan debat merusak illat tak setara dengan mukjizat Nabi yang ketidakmampuannya datang dari seluruh makhluk.`
+          ]),
+          hujjah: `Keduanya ditolak menurut pendapat paling sahih.`,
+          langkah: `Setiap klaim illat wajib ditopang minimal satu dari sepuluh <em>masalik</em> yang muktabar.`,
+          extra: `Penolakan ini menjaga disiplin akademik agar debat fikih tidak jatuh pada klaim sepihak tanpa dalil.`
+        }
+      ];
+
+      /* ==================== DATA: 14 AL-QAWADIH ==================== */
+      const QAWADIH = [
+        {
+          id: 'q1', title: `An-Naqdh (Takhalluf al-Hukm)`, chips: [gw(127), gw(128), bm(271), bm(273), bm(274)],
+          ar: `«الْقَوَادِحُ: مِنْهَا تَخَلُّفُ الْحُكْمِ عَنِ الْعِلَّةِ الْمُسْتَنْبَطَةِ بِلَا مَانِعٍ أَوْ فَقْدِ شَرْطٍ فِي الْأَصَحِّ... وَجَوَابُهُ: مَنْعُ وُجُودِ الْعِلَّةِ، أَوِ انْتِفَاءِ الْحُكْمِ إِنْ لَمْ يَكُنِ انْتِفَاؤُهُ مَذْهَبَ الْمُسْتَدِلِّ، أَوْ بَيَانُ الْمَانِعِ، أَوْ فَقْدِ الشَّرْطِ.»`,
+          tr: `Di antara perusak dalil ialah tidak terwujudnya hukum padahal illat istinbath ada tanpa penghalang atau hilangnya syarat menurut pendapat paling sahih. Jawabannya ialah menolak wujud illat, menolak ketiadaan hukum (bila bukan mazhab pendebat), menjelaskan penghalang, atau menjelaskan hilangnya syarat.`,
+          uraian: vList([
+            `<strong>Definisi &amp; Khilaf Ma'nawi:</strong> Terwujudnya illat istinbath tanpa hukumnya tanpa <em>mani'</em> atau <em>faqd syarth</em>. Khilafnya bersifat substantif (<em>ma'nawi</em>) yang berdampak pada terbungkamnya pendebat dan gugurnya <em>munasabah</em>. Penyanggah boleh berdalil (<em>istidlal mu'taridh</em>) menetapkan kasus <em>naqdh</em>.`
+          ]) + dialog([
+            ['Mustadill', 'd-m', 'tm', `Wajib qishash pada pembunuhan benda tumpul (<em>mutsaqqal</em>) karena ia pembunuhan sengaja aniaya.`],
+            ['Mu\'taridh (An-Naqdh)', 'd-c', 'tc', `Illatmu rusak oleh <strong>ayah membunuh anaknya</strong>: pembunuhan sengaja aniaya ada, tapi tak wajib qishash!`]
+          ]),
+          jawab: vList([
+            `<strong>Menolak Wujud Illat Utuh (Man' Wujud al-'Illah):</strong> Pada pembunuhan ayah, disyaratkan pelaku bukan orang tua; pada niat wudhu di-<em>naqdh</em> najis (illat kami bersuci dari <em>hadats</em>); pada <em>tabyit</em> Ramadhan di-<em>naqdh</em> puasa sunnah (illat kami <em>puasa wajib</em>) ${gw(127)} ${bm(271)}.`,
+            `<strong>Menolak Gugurnya Hukum (Tahqiqi &amp; Taqdiri):</strong> <em>Tahqiqi:</em> Tempo di <em>ijarah</em> hanya penentu ukuran manfaat, bukan syarat sah (saat akad <em>salam</em> di-<em>naqdh</em> <em>ijarah</em>). <em>Taqdiri:</em> Anak pria tertipu (<em>maghrur</em>) menikahi budak dianggap terlahir budak secara perkiraan lalu langsung merdeka dengan ganti rugi ${bm(273)}.`,
+            `<strong>Menjelaskan Penghalang (Bayan al-Mani'):</strong> Ayah adalah sebab adanya anak sehingga anak tak boleh jadi sebab hilangnya nyawa ayah ${gw(127)}.`,
+            `<strong>Menjelaskan Hilangnya Syarat (Bayan Faqd asy-Syarth):</strong> Pezina <em>ghair muhshan</em> tak dirajam karena hilang syarat <em>ihshan</em> ${gw(127)}.`,
+            `<strong>Menjelaskan Pengecualian Nash (Mustatsna):</strong> Jual beli <em>'araya</em> ialah rukhshah khusus dari nash sehingga tak merusak illat riba <em>thu'm</em> ${bm(271)}.`,
+            `<strong>Tafsir Lafaz &amp; Bayan at-Taswiyah:</strong> Serban vs khuf saat junub — tujuan qiyas menyamakan <em>far'</em> dengan <em>ashl</em>, dan keduanya sepakat tak boleh diusap saat junub ${bm(274)}.`
+          ])
+        },
+        {
+          id: 'q2', title: `Al-Kasr (Naqdh al-Ma'na)`, chips: [gw(128), bm(278), bm(283)],
+          ar: `«وَمِنْهَا الْكَسْرُ فِي الْأَصَحِّ، وَهُوَ إِلْغَاءُ بَعْضِ الْعِلَّةِ مَعَ إِبْدَالِهِ أَوْ لَا وَنَقْضُ بَاقِيهَا.»`,
+          tr: `Di antaranya ialah Al-Kasr (mencederai menurut pendapat paling sahih), yakni menggugurkan sebagian unsur illat dengan menggantinya atau tidak lalu men-naqdh unsur sisanya.`,
+          uraian: dialog([
+            ['Mustadill', 'd-m', 'tm', `Salat Khauf ialah <strong>salat</strong> yang <strong>wajib diqadha</strong>, maka wajib ditunaikan (<em>ada'</em>) seperti salat aman.`],
+            ['Mu\'taridh (Al-Kasr)', 'd-c', 'tc', `Unsur “salat” gugur oleh haji! Sisa illatmu (“ibadah wajib qadha”) di-<em>naqdh</em> oleh <strong>puasa wanita haid</strong>!`]
+          ]),
+          jawab: vList([
+            `<strong>Al-Farq min Thariqil-Ma'na (Syaikh Abu Ishaq):</strong> Unsur “salat” tak bisa dibuang karena salat memiliki karakter khusus tak gugur penunaiannya bagi orang sadar yang suci ${bm(283)}.`,
+            `<strong>Man' Wujudil-'Illah / Tafawut al-Hikmah:</strong> Saat hibah kepada anak dipatahkan dengan cucu (<em>walad al-walad</em>), dijawab kadar hikmah kedekatan anak kandung berbeda jauh dari cucu ${bm(278)}.`,
+            `<strong>Bayan al-Mani':</strong> Tidak wajibnya menunaikan puasa wanita haid disebabkan <em>mani' syar'i</em> berupa darah haid ${gw(128)}.`,
+            `<strong>Man' Intifa' al-Hukm / Farq Hakiki:</strong> Hadis rumah beranjing vs berkucing — Nabi ﷺ menjawab dengan <em>farq</em> hakiki bahwa kucing tidak najis (<span class="ar-in">«السِّنَّوْرُ سَبُعٌ»</span>) ${bm(278)}.`
+          ])
+        },
+        {
+          id: 'q3', title: `'Adam al-'Aks`, chips: [gw(128), bm(283), bm(285), bm(288)],
+          ar: `«وَمِنْهَا عَدَمُ الْعَكْسِ عِنْدَ مَانِعِ تَعَدُّدِ الْعِلَلِ. وَالْعَكْسُ: انْتِفَاءُ الْحُكْمِ بِمَعْنَى انْتِفَاءِ الْعِلْمِ أَوِ الظَّنِّ بِهِ لِانْتِفَاءِ الْعِلَّةِ.»`,
+          tr: `Di antaranya ialah 'Adam al-'Aks menurut pihak yang melarang berbilangnya illat. Al-'Aks ialah tiadanya ilmu/dugaan hukum karena tiadanya illat.`,
+          uraian: dialog([
+            ['Mustadill (Hanafi)', 'd-m', 'tm', `Salat Subuh <strong>tidak diqashar</strong>, maka azannya tak didahulukan sebelum waktu seperti Maghrib.`],
+            ['Mu\'taridh (\'Adam al-\'Aks)', 'd-c', 'tc', `Larangan mendahulukan azan tetap ada di Zhuhur, Ashar, dan Isya yang diqashar!`]
+          ]),
+          jawab: vList([
+            `<strong>Ta'addud al-'Ilal (Tarjih Lubb al-Ushul):</strong> Satu jenis hukum boleh punya banyak illat; larangan di Zhuhur/Ashar/Isya ditetapkan oleh illat lain ${gw(128)}.`,
+            `<strong>Man' Isytirathil-'Aks:</strong> Menyentuh kemaluan mewajibkan wudhu meski wudhu juga wajib sebab kencing/tidur; illat syar'i hanyalah tanda pengenal (<em>mu'arrif</em>) ${bm(285)}.`,
+            `<strong>Tauqif &amp; Mazhinnah:</strong> Tetap haramnya penggadai menggauli budak gadaian yang sudah menopause (<em>ayisah</em>) karena <em>mazhinnah</em> ${bm(288)}.`,
+            `<strong>Man' Intifa' al-'Illah / Wujud al-Hukm:</strong> Membuktikan illat masih ada atau hukum tak berlaku di kasus sanggahan.`
+          ])
+        },
+        {
+          id: 'q4', title: `'Adam at-Ta'tsir`, chips: [gw(129), gw(130), bm(285), bm(287)],
+          ar: `«وَمِنْهَا عَدَمُ التَّأْثِيرِ، أَيْ نَفْيُ مُنَاسَبَةِ الْوَصْفِ، فَيَخْتَصُّ بِقِيَاسِ مَعْنًى عِلَّتُهُ مُسْتَنْبَطَةٌ مُخْتَلَفٌ فِيهَا. وَهُوَ أَرْبَعَةٌ: فِي الْوَصْفِ، وَفِي الْأَصْلِ، وَفِي الْحُكْمِ، وَفِي الْفَرْعِ.»`,
+          tr: `Di antaranya ialah 'Adam at-Ta'tsir, yakni penolakan keserasian sifat, khusus pada qiyas ma'na berillat istinbath yang diperselisihkan. Terbagi empat: pada sifat, asal, hukum, dan cabang.`,
+          uraian: dialog([
+            ['Mustadill', 'd-m', 'tm', `Jual beli barang gaib batal karena <strong>tidak terlihat</strong> seperti burung di udara.`],
+            ['Mu\'taridh (\'Adam at-Ta\'tsir fil-Ashl)', 'd-c', 'tc', `Di asal, <strong>ketidakmampuan menyerahkan</strong> sudah cukup membatalkan jual beli burung di udara!`]
+          ]),
+          jawab: vList([
+            `<strong>Menjawab Fil-Washf:</strong> Buktikan <em>munasabah</em> ibadah wudhu (butuh niat pembeda dari adat), atau tegaskan jalur dalil memakai <em>syabah</em>/nash ${gw(129)}.`,
+            `<strong>Menjawab Fil-Ashl:</strong> Berpegang pada bolehnya <em>ta'addud al-'ilal</em> pada jual beli barang gaib vs burung di udara, atau ganti <em>ashl</em> ke barang tertutup dalam karung ${gw(129)}.`,
+            `<strong>Menjawab Fil-Hukm:</strong> Faedah <em>dharuriyyah</em> tolak <em>naqdh</em> (3 batu <em>istijmar</em> “tak didahului maksiat” menolak <em>naqdh</em> rajam); faedah <em>ghair dharuriyyah</em> mendekatkan <em>far'</em> (kata “fardhu” mendekatkan salat Jumat ke Zhuhur) ${gw(130)}.`,
+            `<strong>Menjawab Fil-Far':</strong> Kebolehan <em>al-fardh</em> pada sebagian kasus sengketa (nikah tak sekufu' &amp; pembebasan budak penggadai miskin) lalu menarik sisa kasus lewat <em>la qa'ila bil-farq</em> ${bm(287)}.`
+          ])
+        },
+        {
+          id: 'q5', title: `Al-Qalb`, chips: [gw(130), gw(131), bm(289), bm(294), bm(297)],
+          ar: `«وَمِنْهَا الْقَلْبُ، وَهُوَ فِي الْأَصَحِّ دَعْوَى أَنَّ مَا اسْتَدَلَّ بِهِ وَصَحَّ عَلَيْهِ فِي الْمَسْأَلَةِ، فَيُمْكِنُ مَعَهُ تَسْلِيمُ صِحَّتِهِ. فَهُوَ مَقْبُولٌ فِي الْأَصَحِّ: مُعَارَضَةٌ عِنْدَ التَّسْلِيمِ، قَادِحٌ عِنْدَ عَدَمِهِ.»`,
+          tr: `Di antaranya ialah Al-Qalb, yakni klaim lawan bahwa dalil sahih pendebat justru menjadi hujjah atasnya sendiri. Ia menjadi mu'aradhah bila dalil diakui, dan menjadi qadih bila tidak diakui.`,
+          uraian: vList([
+            `<strong>Empat Pola Qalb:</strong> <em>Tash-hih sharihan</em> (<em>bai' fudhuli</em>); <em>tash-hih dhimnan</em> (i'tikaf vs Arafah); <em>ibthal sharihan</em> (usap kepala 1/4); <em>ibthal iltizaman</em> (jual beli barang gaib vs nikah gaib). Ditambah <strong>Qalb al-Musawah</strong> (wudhu vs najis; talak <em>mukrah</em>), <strong>Qalb dalam Nash</strong> (waris <em>khal</em>), dan <strong>Qalb ad-Daur</strong> (zhihar dzimmi).`
+          ]) + dialog([
+            ['Mustadill (Hanafi)', 'd-m', 'tm', `Wudhu ialah bersuci dengan <strong>benda cair</strong>, maka tak wajib niat seperti najis.`],
+            ['Mu\'taridh (Qalb al-Musawah)', 'd-c', 'tc', `Samakan benda padat (tayammum) &amp; cair (wudhu) seperti najis! Karena tayammum wajib niat, wudhu juga wajib niat!`]
+          ]),
+          jawab: vList([
+            `<strong>At-Tarjih (Bila Status Mu'aradhah):</strong> Mengunggulkan dalil dengan <em>murajjih</em> eksternal pada kasus i'tikaf vs Arafah ${gw(130)}.`,
+            `<strong>Serang Balik dengan 'Adam at-Ta'tsir &amp; Fasad al-Wadh':</strong> Pada <em>bai' fudhuli</em>, ketiadaan kewenangan tak mungkin jadi sebab sahnya akad ${bm(294)}.`,
+            `<strong>Man', Naqdh, atau Farq di Ashl:</strong> Pembelian <em>fudhuli</em> tetap batal bagi yang disebut namanya, beda dari penjualan barang orang lain ${gw(130)}.`,
+            `<strong>Tolak Qalb al-Musawah (Ibnu Kajj):</strong> Qiyas menetapkan hukum syar'i yang sama bukan “penyamaan abstrak” ${bm(295)}.`,
+            `<strong>Jawab Qalb ad-Daur dengan Hakikat Amarah:</strong> Pada zhihar dzimmi, illat syar'i hanyalah tanda pengenal sehingga dua hukum boleh saling menjadi tanda ${bm(297)}.`
+          ])
+        },
+        {
+          id: 'q6', title: `Al-Qaul bil-Mujab`, chips: [gw(131), gw(132), bm(301), bm(302)],
+          ar: `«وَمِنْهَا الْقَوْلُ بِالْمُوجَبِ، وَهُوَ تَسْلِيمُ الدَّلِيلِ مَعَ بَقَاءِ النِّزَاعِ... وَرُبَّمَا سَكَتَ الْمُسْتَدِلُّ عَنْ مُقَدِّمَةٍ غَيْرِ مَشْهُورَةٍ مَخَافَةَ الْمَنْعِ فَيَرِدُ الْقَوْلُ بِالْمُوجَبِ.»`,
+          tr: `Di antaranya ialah Al-Qaul bil-Mujab, yakni mengakui konsekuensi dalil sambil mempertahankan titik sengketa. Kadang pendebat diam dari premis minor tak masyhur sehingga terkena sanggahan ini.`,
+          uraian: vList([
+            `<strong>Tiga Pola:</strong> Membatalkan sangkaan pijakan lawan (qishash <em>mutsaqqal</em>); redaksi umum (zakat kuda lomba); dan mendiamkan premis minor (wudhu/ghusl <em>qurbah</em>).`
+          ]) + dialog([
+            ['Mustadill', 'd-m', 'tm', `Pembunuhan <em>mutsaqqal</em> tak menafikan qishash seperti membakar.`],
+            ['Mu\'taridh (Qaul bil-Mujab)', 'd-c', 'tc', `Kami terima tak menafikan, tapi belum tentu <strong>mewajibkan</strong> qishash!`]
+          ]),
+          jawab: vList([
+            `<strong>Bayan Luzum Mahall an-Niza':</strong> Gugurnya penghalang alat otomatis melazimkan qishash karena faktor penuntutnya (<em>muqtadhi</em>: pembunuhan sengaja aniaya) sudah tegak ${bm(302)}.`,
+            `<strong>Bayan anna an-Niza' fima Abthalahu:</strong> Membuktikan sengketa jual beli barang gaib memang pada sahnya akad, dan illat kuda menuntut zakat <em>'ain</em> (bukan perdagangan) ${bm(301)}.`,
+            `<strong>Menegaskan &amp; Membuktikan Premis Minor:</strong> Menegaskan bahwa wudhu dan mandi wajib adalah <em>qurbah</em>, sehingga wajib niat ${gw(132)}.`
+          ])
+        },
+        {
+          id: 'q7', title: `Celaan Munasabah, Ifdha', Indhibath, & Zhuhur`, chips: [gw(132)],
+          ar: `«وَمِنْهَا الْقَدْحُ فِي الْمُنَاسَبَةِ، وَفِي صَلَاحِيَةِ إِفْضَاءِ الْحُكْمِ إِلَى الْمَقْصُودِ، وَفِي الِانْضِبَاطِ، وَفِي الظُّهُورِ؛ وَجَوَابُهُ بِالْبَيَانِ.»`,
+          tr: `Di antaranya ialah celaan pada keserasian, daya antar hukum ke tujuan, keterukuran, dan kejelasan sifat; seluruhnya dijawab dengan al-bayan (pembuktian).`,
+          uraian: dialog([
+            ['Mu\'taridh (Empat Celaan)', 'd-c', 'tc', `Menyendiri ibadah meluputkan maslahat nikah; haram permanen mertua memicu syahwat; <em>masyaqqah</em> tak terukur; ridha akad bersifat batin.`]
+          ]),
+          jawab: vList([
+            `<strong>Bayan Rujhan al-Mashlahah (Munasabah):</strong> <em>Takhalli lil-'ibadah</em> menjaga agama (<em>hifzh ad-din</em>), yang lebih unggul dari <em>hifzh an-nasl</em> dalam nikah ${gw(132)}.`,
+            `<strong>Bayan al-Ifdha' (Daya Antar):</strong> Pengharaman permanen mahram <em>mushaharah</em> menutup total pintu harapan (<em>sadd bab ath-thama'</em>) sebagaimana ibu kandung ${gw(132)}.`,
+            `<strong>Ar-Rabth bidh-Dhabith (Indhibath):</strong> Mengikat <em>masyaqqah</em> yang relatif dengan patokan terukur syar'i, yaitu <strong>safar</strong> ${gw(132)}.`,
+            `<strong>Bayan azh-Zhuhur (Kejelasan):</strong> Menampakkan kerelaan batin (<em>ridha</em>) melalui indikator lahiriah, yaitu <strong>shighah</strong> ijab-qabul ${gw(132)}.`
+          ])
+        },
+        {
+          id: 'q8', title: `Al-Farq (Pembedaan Asal & Cabang)`, chips: [gw(132), bm(316), bm(317), bm(339)],
+          ar: `«وَمِنْهَا الْفَرْقُ، وَالْأَصَحُّ أَنَّهُ مُعَارَضَةٌ بِإِبْدَاءِ قَيْدٍ فِي عِلِّيَّةِ الْأَصْلِ، أَوْ مَانِعٍ فِي الْفَرْعِ، أَوْ بِهِمَا؛ وَأَنَّهُ قَادِحٌ وَجَوَابُهُ بِالْمَنْعِ.»`,
+          tr: `Di antaranya ialah Al-Farq, yakni mu'aradhah dengan memunculkan batasan pada illat asal, penghalang pada cabang, atau keduanya sekaligus. Ia mencederai dan dijawab dengan al-man'.`,
+          uraian: dialog([
+            ['Mu\'taridh (Al-Farq)', 'd-c', 'tc', `Illat tayammum ialah bersuci <strong>dengan debu</strong> (qayd asal); dan pada qishash dzimmi, <strong>keislaman</strong> ialah <em>mani'</em> cabang!`]
+          ]),
+          jawab: vList([
+            `<strong>Al-Man' atas Qayd Asal / Mani' Far':</strong> Menolak “debu” sebagai bagian illat tayammum &amp; menolak “keislaman” sebagai penghalang qishash ${gw(132)}.`,
+            `<strong>Man' Wujud al-Fariq:</strong> Menolak keberadaan sifat <em>makil</em> pada kacang <em>jauz</em> ${gw(118)}.`,
+            `<strong>Ilgha' al-Fariq via Ima' Nash atau Ashl Ketiga:</strong> Menggugurkan kelaki-lakian pada wanita murtad lewat <span class="ar-in">«مَنْ بَدَّلَ دِينَهُ فَاقْتُلُوهُ»</span>, atau ganti <em>ashl</em> ketiga pada semangka ${bm(339)}.`,
+            `<strong>Mencacat Furuq Fasidah:</strong> Membedakan budak Habasyi vs Turki dengan warna kulit, Ma'iz, atau alasan asal disepakati vs cabang diperselisihkan ${bm(316)}.`,
+            `<strong>At-Tarjih Maslak Jami':</strong> Mengunggulkan <em>jami'</em> dengan <em>maslak</em> lebih kuat ${bm(317)}.`,
+            `<strong>Hukum Ta'addud al-Ushul:</strong> Jika lawan membedakan semua <em>ashl</em>, pendebat wajib membela seluruh <em>ashl</em> (<em>al-aujah</em>) ${gw(132)}.`
+          ])
+        },
+        {
+          id: 'q9', title: `Fasad al-Wadh'`, chips: [gw(133), bm(321)],
+          ar: `«وَمِنْهَا فَسَادُ الْوَضْعِ، بِأَنْ لَا يَكُونَ الدَّلِيلُ صَالِحًا لِتَرْتِيبِ الْحُكْمِ، كَتَلَقِّي التَّخْفِيفِ مِنَ التَّغْلِيظِ، وَالتَّوْسِيعِ مِنَ التَّضْيِيقِ، وَالْإِثْبَاتِ مِنَ النَّفْيِ، وَثُبُوتِ اعْتِبَارِ الْجَامِعِ بِنَصٍّ أَوْ إِجْمَاعٍ فِي نَقِيضِ الْحُكْمِ؛ وَجَوَابُهُ بِتَقْرِيرِ نَفْيِهِ.»`,
+          tr: `Di antaranya ialah Fasad al-Wadh', yakni tidak layaknya dalil menyangga hukum klaim (keringanan dari pemberatan, kelonggaran dari penyempitan, penetapan dari peniadaan, dan pengakuan nash/ijma' pada kebalikan hukum); dijawab dengan menetapkan penafiannya.`,
+          uraian: dialog([
+            ['Mu\'taridh (Fasad al-Wadh\')', 'd-c', 'tc', `Pembunuhan sengaja itu kejahatan berat, tak cocok diringankan tanpa kafarat! Dan usap khuf disepakati tak diulang 3x!`]
+          ]),
+          jawab: vList([
+            `<strong>Bayan al-Jihatain:</strong> Pada penundaan zakat, dalil mengandung sisi keringanan (<em>irtifaq</em>) yang selaras dengan kelonggaran ${gw(133)}.`,
+            `<strong>Kifayat at-Taghlizh bil-Qishash:</strong> Pembunuhan sengaja sudah diberatkan secara maksimal dengan qishash ${gw(133)}.`,
+            `<strong>Bayan Mahall at-Tartib:</strong> Pada <em>mu'athah</em>, sahnya disandarkan pada adanya <strong>ridha</strong>; batalnya disandarkan pada <strong>ketiadaan shighah</strong> ${gw(133)}.`,
+            `<strong>Membuktikan Istijmar &amp; Mani' Khuf:</strong> Usap kepala 3x diakui seperti <em>istijmar</em>; khuf tak diulang karena <em>mani'</em> rusaknya kulit ${gw(133)}.`,
+            `<strong>Dalil Khusus &amp; Arah Nash:</strong> Membuktikan dalil khusus pengaruh illat dan meninjau arah makna nash lawan ${bm(321)}.`
+          ])
+        },
+        {
+          id: 'q10', title: `Fasad al-I'tibar`, chips: [gw(133), bm(319)],
+          ar: `«وَمِنْهَا فَسَادُ الِاعْتِبَارِ، بِأَنْ يُخَالِفَ نَصًّا أَوْ إِجْمَاعًا؛ وَلَهُ تَقْدِيمُهُ عَلَى الْمُنُوعِ وَتَأْخِيرُهُ عَنْهَا؛ وَجَوَابُهُ كَالطَّعْنِ فِي سَنَدِهِ، وَالْمُعَارَضَةِ، وَمَنْعِ الظُّهُورِ، وَالتَّأْوِيلِ.»`,
+          tr: `Di antaranya ialah Fasad al-I'tibar, yakni dalil menyelisihi nash atau ijma'. Dijawab dengan mencela sanad, mu'aradhah nash, menolak zhuhur, dan ta'wil.`,
+          uraian: dialog([
+            ['Mu\'taridh (Fasad al-I\'tibar)', 'd-c', 'tc', `Qiyas larangan pinjam hewan menabrak hadis Abu Rafi' bahwa Nabi ﷺ meminjam unta muda (<em>bakr</em>)!`]
+          ]),
+          jawab: vList([
+            `<strong>Ath-Tha'n fis-Sanad / Tolak Klaim Ijma':</strong> Menunjukkan hadis <em>mursal/dha'if</em> atau khilaf pada klaim ijma' Ali RA memandikan Fatimah RA ${gw(133)}.`,
+            `<strong>Mu'aradhah bi-Nashsh Akhar:</strong> Melawan QS. al-Ahzab: 35 dengan hadis <span class="ar-in">«لَا صِيَامَ لِمَنْ لَمْ يُبَيِّتِ الصِّيَامَ»</span> ${gw(133)}.`,
+            `<strong>Man' azh-Zhuhur:</strong> Menolak kejelasan dalalah nash lawan (QS. al-Ahzab: 35 hanya pujian global) ${gw(133)}.`,
+            `<strong>At-Ta'wil bi-Dalil:</strong> Hanafiyyah men-<em>ta'wil</em> hadis unta muda Abu Rafi' sebagai jual beli/kompensasi nilai ${gw(133)}.`,
+            `<strong>Al-Qaul bil-Mujab:</strong> Menerima kesahihan nash namun membuktikan ia tak menyentuh titik sengketa ${bm(319)}.`,
+            `<strong>Tarjih Qiyas 'alan-Nashsh (Sebagian Mazhab):</strong> Sebagian Hanafiyyah/Malikiyyah mengunggulkan qiyas kaidah atas <em>khabar wahid</em> (meski <em>al-ashahh</em> Syafi'iyyah mendahulukan <em>khabar wahid</em> sahih) ${bm(319)}.`
+          ])
+        },
+        {
+          id: 'q11', title: `Al-Man' & Tujuh Munu' Murattabah`, chips: [gw(134), bm(329), bm(330)],
+          ar: `«وَمِنْهَا مَنْعُ عِلِّيَّةِ الْوَصْفِ، وَتُسَمَّى الْمُطَالَبَةَ... وَمِنَ الْمَنْعِ: مَنْعُ وَصْفِ الْعِلَّةِ... وَمَنْعُ حُكْمِ الْأَصْلِ، وَالْأَصَحُّ أَنَّهُ مَسْمُوعٌ، وَأَنَّ الْمُسْتَدِلَّ لَا يَنْقَطِعُ بِهِ.»`,
+          tr: `Di antaranya ialah penolakan ke-illat-an sifat (al-Muthalabah), penolakan sifat illat, dan penolakan hukum asal (didengar dan tidak langsung membungkam pendebat).`,
+          uraian: dialog([
+            ['Mustadill (Hanafi)', 'd-m', 'tm', `Ijarah ialah akad atas manfaat maka <strong>batal</strong> sebab kematian seperti nikah.`],
+            ['Mu\'taridh (Man\' Hukm al-Ashl)', 'd-c', 'tc', `Nikah tidak batal sebab kematian, melainkan <strong>berakhir (yantahi)</strong>!`]
+          ]),
+          jawab: vList([
+            `<strong>Man' 'Illiyyah (Al-Muthalabah):</strong> Membuktikan ke-illat-an lewat salah satu dari 10 <em>masalik</em> ${gw(134)}.`,
+            `<strong>Man' Washf al-'Illah:</strong> Membuktikan pengakuan syara' atas kekhususan sifat (jima' Arab Badui) ${gw(134)}.`,
+            `<strong>Man' Hukm al-Ashl (Tiga Cara Ibnu Burhan):</strong> <strong>Tafsir kalam</strong> (“batal” bermakna berakhir pada <em>ijarah</em> vs nikah) ${bm(329)}; <strong>titik sepakat</strong> (tertib rukuk-sujud di salat); dan <strong>naql al-kalam</strong> (membuktikan hadis 7 basuhan &amp; tanah pada anjing sebelum babi) ${bm(330)}.`,
+            `<strong>Tujuh Munu' Murattabah:</strong> Menangkis ketujuhnya berurutan, atau cukup menangkis penolakan terakhir karena enam sebelumnya sudah diberi <em>taslim taqdiri</em> ${gw(134)}.`
+          ])
+        },
+        {
+          id: 'q12', title: `Ikhtilaf Dhabithai al-Ashl wal-Far'`, chips: [gw(135)],
+          ar: `«وَمِنْهَا اخْتِلَافُ ضَابِطَيِ الْأَصْلِ وَالْفَرْعِ؛ وَجَوَابُهُ بِأَنَّهُ الْقَدْرُ الْمُشْتَرَكُ، أَوْ بِأَنَّ الْإِفْضَاءَ سَوَاءٌ، لَا بِإِلْغَاءِ التَّفَاوُتِ.»`,
+          tr: `Di antaranya ialah perbedaan patokan asal dan cabang; dijawab dengan unsur bersama atau kesetaraan daya antar, bukan sekadar mengabaikan perbedaan.`,
+          uraian: dialog([
+            ['Mustadill', 'd-m', 'tm', `Saksi palsu pembunuhan (<em>syuhud az-zur</em>) wajib diqishash seperti pemaksa (<em>mukrih</em>).`],
+            ['Mu\'taridh', 'd-c', 'tc', `Patokan asal adalah <strong>paksaan</strong> sedangkan cabang adalah <strong>kesaksian</strong>—berbeda!`]
+          ]),
+          jawab: vList([
+            `<strong>Bayan al-Qadr al-Musytarak:</strong> <em>Jami'</em>-nya ialah unsur bersama terukur secara <em>'urf</em>, yakni <strong>menjadi sebab pembunuhan (at-tasabbub fil-qatl)</strong> ${gw(135)}.`,
+            `<strong>Musawat / Rujhan al-Ifdha':</strong> Daya antar kesaksian palsu terhadap hilangnya nyawa setara—bahkan lebih kuat—dibanding paksaan ${gw(135)}.`,
+            `<strong>Jawaban yang Tidak Sah:</strong> Sekadar mengklaim <em>ilgha' at-tafawut</em> (beda alim-jahil diabaikan, tapi merdeka-budak diperhitungkan).`
+          ])
+        },
+        {
+          id: 'q13', title: `At-Taqsim`, chips: [gw(135), ha(585)],
+          ar: `«وَمِنْهَا التَّقْسِيمُ، وَهُوَ تَرْدِيدُ اللَّفْظِ بَيْنَ أَمْرَيْنِ أَحَدُهُمَا مَمْنُوعٌ، وَالْمُخْتَارُ قَبُولُهُ؛ وَجَوَابُهُ أَنَّ اللَّفْظَ مَوْضُوعٌ وَلَوْ عُرْفًا أَوْ ظَاهِرٌ فِي الْمُرَادِ.»`,
+          tr: `Di antaranya ialah At-Taqsim, yakni memaparkan lafaz di antara dua makna yang salah satunya ditolak; dijawab dengan penetapan makna (bahasa/adat) atau kejelasan zahirnya.`,
+          uraian: dialog([
+            ['Mu\'taridh (At-Taqsim 2 & 3 Makna)', 'd-c', 'tc', `Wudhu bermakna <strong>kebersihan</strong> (ditolak) atau <strong>perbuatan khusus</strong>? Dan wanita <em>'aqilah</em> bermakna berpengalaman, matang, atau akal bawaan?`]
+          ]),
+          jawab: vList([
+            `<strong>Al-Wadh' (Bahasa / 'Urf):</strong> Secara <em>'urf syar'i</em>, “wudhu” ditetapkan khusus untuk perbuatan bersuci yang disyariatkan ${gw(135)}.`,
+            `<strong>Azh-Zhuhur (Dengan/Tanpa Qarinah):</strong> Dengan qarinah konteks <em>taklif</em> akad, <em>'aqilah</em> bermakna akal matang mukallaf ${ha(585)}.`,
+            `<strong>Membuktikan Makna yang Ditolak Lawan:</strong> Pada <em>khiyar syarat</em>, membuktikan sebab hakiki kepemilikan ialah “jual beli mutlak” ${ha(585)}.`
+          ])
+        },
+        {
+          id: 'q14', title: `Penutup: Istifsar, Ghashb, Munaqadhah, & Mu'aradhah`, chips: [gw(135), gw(136), ha(582), ha(587), bm(318), bm(337)],
+          ar: `«وَالِاعْتِرَاضَاتُ رَاجِعَةٌ إِلَى الْمَنْعِ. وَمُقَدَّمُهَا الِاسْتِفْسَارُ، وَهُوَ طَلَبُ ذِكْرِ مَعْنَى اللَّفْظِ لِغَرَابَةٍ أَوْ إِجْمَالٍ... ثُمَّ الْمَنْعُ لَا يَأْتِي فِي الْحِكَايَةِ بَلْ فِي الدَّلِيلِ قَبْلَ تَمَامِهِ أَوْ بَعْدَهُ... وَهَكَذَا إِلَى إِفْحَامِهِ أَوْ إِلْزَامِ الْمَانِعِ.»`,
+          tr: `Seluruh sanggahan bermuara pada al-man'. Garda depannya ialah Al-Istifsar (meminta penjelasan kata asing atau ambigu). Al-Man' masuk pada dalil sebelum/sesudah sempurna, terus berlanjut hingga ifham pendebat atau ilzam penolak.`,
+          uraian: vList([
+            `<strong>Al-Istifsar:</strong> Contoh <em>gharabah</em> <span class="ar-in">«لَا يَحِلُّ السِّيدُ»</span> &amp; <em>ijmal</em> <span class="ar-in">«الْأَقْرَاءُ»</span>. Tarjih Zakariyya menolak klaim <em>zhuhur</em> tanpa <em>naql</em>/qarinah ${gw(135)} ${ha(582)}.`,
+            `<strong>Al-Ghashb &amp; Al-Munaqadhah:</strong> Beda <em>man' mujarrad</em> vs <em>ma'as-sanad</em>; <em>ghashb</em> (berdalil meniadakan premis sebelum dalil selesai) ditolak <em>muhaqqiqun</em>; <em>naqdh tafshili</em> vs <em>ijmali</em> (contoh <em>al-bursim</em>) &amp; <em>mukabarah</em> ${ha(587)}.`
+          ]),
+          jawab: vList([
+            `<strong>Empat Cara Menjawab Al-Istifsar:</strong> <em>Bayan 'adamihima</em> via <em>'urf syar'i</em>; <em>tafsir bi-muhtamal</em> (<em>as-sid</em> = serigala, <em>al-aqra'</em> = suci); menolak bila lawan gagal membuktikan; dan <em>jawab mujmal</em> bagi <em>muta'annit</em> seperti <span class="ar-in">«قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي»</span> ${gw(135)} ${bm(318)}.`,
+            `<strong>Menjawab Al-Ghashb:</strong> Ditolak langsung tanpa perlu dijawab ${gw(136)}.`,
+            `<strong>Enam Cara Menjawab Al-Mu'aradhah:</strong> <em>Man' wujud al-washf</em> (tolak <em>makil</em> pada <em>jauz</em>); <em>man' munasabah/syabah</em>; mencacat <em>khafa'/indhibath/'adamiyyah</em>; <em>al-ilgha'</em> lewat <em>ima'</em> atau ganti <em>ashl</em>; <em>at-tarjih</em>; dan <em>ad-daf' bi-dalil</em> hingga <em>ifham</em> atau <em>ilzam</em> pada premis <em>dharuri/yaqini masyhur</em> ${gw(136)} ${bm(337)}.`
+          ])
+        }
+      ];
+
+      /* ==================== RENDER HALAMAN ==================== */
+      const HOME_TILES = [
+        ['pendahuluan', '', 'Pendahuluan & Dalil', 'Ta\'rif, 4 pilar dalil, & naskh', '#E6F4EF', '#0F6E56', IC.book],
+        ['rukun', 'rk-ashl', 'Empat Rukun Qiyas', 'Asal, Hukum Asal & Murakkab, Far\', Illat', '#FEF3C7', '#B45309', IC.grid],
+        ['masalik', 'm1', 'Masalik al-\'Illah', 'Sepuluh jalan penetapan illat & penutup', '#E0F2FE', '#0369A1', IC.compass],
+        ['qawadih', 'q1', 'Al-Qawadih', 'Tiga belas perusak dalil & seluruh jawabnya', '#FFE4E6', '#BE123C', IC.shield],
+        ['khatimah', '', 'Khatimah & Mantiq', 'Qiyas Jali/Khafi, \'Aks, & Burhan', '#EEF2FF', '#2E4A8F', IC.scale],
+        ['tarjih', '', 'Tarjih & Beda Lubb', '18 kaidah tarjih & 12 beda Jam\'ul Jawami\'', '#F3E8FF', '#6B21A8', IC.cols],
+        ['pustaka', '', 'Glosarium & Pustaka', 'Kamus istilah & 8 kitab induk Aljam3', '#FFEDD5', '#C2410C', IC.lib]
+      ];
+
+      function renderHome() {
+        return `
+          <article class="card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">Beranda &amp; Peta Konsep</h2>
+                <p class="text-sm text-[#475550] m-0 mt-1">Referensi belajar &amp; <em>bahtsul masail</em> untuk <strong>Kitab al-Qiyas</strong> dari <em>Lubb al-Ushul</em> &amp; <em>Ghayat al-Wushul</em> beserta pengayaan tujuh kitab induk Aljam3.</p>
+              </div>
+              ${gw(110)}
+            </div>
+            <div class="menu-grid">
+              ${HOME_TILES.map(([sec, it, t, s, bg, fg, ic], idx) => `
+                <button type="button" class="menu-tile ${idx === 6 ? 'col-span-2' : ''}" data-nav="${sec}" data-item="${it}">
+                  <div class="tile-ic" style="background:${bg};color:${fg};">${ic}</div>
+                  <div class="font-extrabold text-[13.5px] text-[#1B2420] leading-snug">${t}</div>
+                  <div class="text-[11.8px] text-[#64746E] leading-snug">${s}</div>
+                </button>`).join('')}
+            </div>
+          </article>
+
+          <article class="card space-y-3">
+            <h3 class="sec-h" style="margin-top:0;">Peta Konsep: Alur Empat Rukun Qiyas</h3>
+            <p class="text-xs sm:text-sm text-[#64746E] m-0">Ketuk salah satu simpul untuk langsung membuka uraian lengkap rukun terkait.</p>
+            <div class="cmap-grid">
+              <button type="button" class="cmap-node" data-nav="rukun" data-item="rk-ashl">
+                <div class="font-extrabold text-[#0F6E56] text-sm">Asal (Al-Ashl) →</div>
+                <p class="m-0 mt-1 text-xs text-[#33413B]">Objek pembanding tempat hukum; tanpa syarat dalil khusus jenis/individu maupun kesepakatan wujud illat.</p>
+              </button>
+              <button type="button" class="cmap-node" style="background:#FEFCE8;" data-nav="rukun" data-item="rk-hukm">
+                <div class="font-extrabold text-[#854D0E] text-sm">Hukum Asal (Hukm al-Ashl) + Murakkab →</div>
+                <p class="m-0 mt-1 text-xs text-[#33413B]">Tetap tanpa qiyas (boleh ijma'), sejenis, tak menyimpang jalur qiyas, disepakati dua pihak, serta bedah Murakkab al-Ashl &amp; al-Washf.</p>
+              </button>
+              <button type="button" class="cmap-node" style="background:#EEF2FF;" data-nav="rukun" data-item="rk-illah">
+                <div class="font-extrabold text-[#2E4A8F] text-sm">Rasio Hukum (Al-'Illah) →</div>
+                <p class="m-0 mt-1 text-xs text-[#33413B]">Tanda pengenal (<em>al-mu'arrif</em>) yang jelas, terukur, boleh <em>ta'addud al-'ilal</em>, tak terlambat, dan tak membatalkan asal.</p>
+              </button>
+              <button type="button" class="cmap-node" style="background:#F0FDF4;" data-nav="rukun" data-item="rk-far">
+                <div class="font-extrabold text-[#166534] text-sm">Cabang (Al-Far') ✓</div>
+                <p class="m-0 mt-1 text-xs text-[#33413B]">Memuat wujud penuh illat, bebas <em>mu'aradhah</em> lebih kuat, tak menabrak <em>qath'i/khabar wahid</em>, dan hukumnya sama.</p>
+              </button>
+            </div>
+          </article>`;
+      }
+
+      function renderPendahuluan() {
+        return `
+          <article class="card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">Pendahuluan &amp; Empat Pilar Dalil Qiyas</h2>
+              <div class="flex flex-wrap gap-1.5">${gw(110)} ${gw(111)}</div>
+            </div>
+            ${arBox('ar-pend', `«الْقِيَاسُ حَمْلُ مَعْلُومٍ عَلَى مَعْلُومٍ لِمُسَاوَاتِهِ فِي عِلَّةِ حُكْمِهِ عِنْدَ الْحَامِلِ، وَإِنْ خُصَّ بِالصَّحِيحِ حُذِفَ الْأَخِيرُ. وَهُوَ حُجَّةٌ فِي الْأُمُورِ الدُّنْيَوِيَّةِ، وَكَذَا فِي غَيْرِهَا فِي الْأَصَحِّ؛ إِلَّا فِي الْعَادِيَّةِ وَالْخَلْقِيَّةِ، وَإِلَّا فِي كُلِّ الْأَحْكَامِ، وَإِلَّا الْقِيَاسَ عَلَى مَنْسُوخٍ فَيَمْتَنِعُ فِي الْأَصَحِّ. وَلَيْسَ النَّصُّ عَلَى الْعِلَّةِ أَمْرًا بِالْقِيَاسِ فِي الْأَصَحِّ.»`, `Qiyas adalah mengikutkan sesuatu yang diketahui kepada sesuatu yang diketahui lainnya karena kesamaannya dalam rasio hukumnya menurut mujtahid; bila khusus qiyas sahih, batasan terakhir dibuang. Ia hujjah dalam urusan duniawi dan syar'i (al-ashahh), kecuali perkara kebiasaan alam & tabiat fisik, tidak di seluruh hukum, dan terlarang berqiyas atas hukum mansukh. Penyebutan illat oleh nash bukan perintah qiyas (al-ashahh).`)}
+            <h3 class="sec-h">Definisi Bahasa &amp; Istilah</h3>
+            ${vList([
+              `<strong>Makna Bahasa:</strong> Mengukur (<em>at-taqdir</em>) dan menyamakan (<em>al-musawah</em>).`,
+              `<strong>Qayd 'Indal-Hamil:</strong> Mencakup qiyas sahih dan fasid; bila khusus qiyas sahih maka qayd ini dibuang.`,
+              `<strong>Definisi al-Kamal ibn al-Humam:</strong> Kesamaan suatu objek dengan objek lain dalam rasio hukum syar'i baginya (<em>musawat mahall li-akhar fi 'illat hukm syar'i lahu</em>).`
+            ])}
+            <h3 class="sec-h">Kehujjahan, Pengecualian, &amp; Status Nash atas Illat</h3>
+            ${vList([
+              `<strong>Ranah Hujjah:</strong> Urusan duniawi (makanan/obat) dan syar'i (hudud, kafarat, rukhshah, taqdirat) menurut <em>al-ashahh</em>.`,
+              `<strong>Tiga Pengecualian:</strong> Perkara <em>'adiyyah &amp; khilqiyyah</em> (batas haid/nifas/hamil); tidak berlaku pada semua hukum (seperti diyat <em>'aqilah</em>, meski sebagian memaknainya bantuan pada pelaku khilaf seperti <em>gharim</em>); dan larangan <em>qiyas 'ala mansukh</em> ${ab(14, 59142, 4)}.`,
+              `<strong>Status Nash 'alal-'Illah:</strong> Penyebutan illat oleh syara' (seperti <span class="ar-in">«أَكْرِمْ زَيْدًا لِعِلْمِهِ»</span> atau khamr haram karena memabukkan) bukan perintah qiyas otomatis (<em>al-ashahh</em>).`
+            ])}
+            <h3 class="sec-h sec-h-extra">Pengayaan: Empat Pilar Dalil Qiyas &amp; Hukum Naskh</h3>
+            ${vList([
+              `<strong>Pilar Al-Qur'an:</strong> QS. al-Hasyr: 2 (penjelasan Tsa'lab tentang <em>i'tibar</em>; bantahan Ibn Hazm &amp; al-'Izz; jawaban <em>Hasyiyah al-'Aththar</em> bahwa <em>'ubur</em> mencakup <em>itti'azh</em> dan <em>qiyas</em>) serta QS. an-Nahl: 90 (Ibn Taimiyah) ${bm(22)}.`,
+              `<strong>Pilar Sunnah (Lima Praktik Nabi ﷺ):</strong> Hadis Mu'adz; qiyas utang manusia ke puasa nazar ibu; qiyas <em>'aks</em> syahwat halal vs haram; qiyas biologis (<em>thabi'iyyat</em>) pria Bani Fazarah (unta merah beranak <em>awraq</em>); dan qiyas ciuman Umar saat puasa ke berkumur ${bm(24)}.`,
+              `<strong>Pilar Ijma' Sahabat:</strong> Mencapai <em>tawatur ma'nawi</em> (<em>qath'i</em>), surat Umar ke Abu Musa al-Asy'ari, dan diskusi sahabat soal keledai jinak di Khaibar ${bm(25)}.`,
+              `<strong>Pilar Akal &amp; Realitas:</strong> Nash terbatas sedangkan kasus tak terbatas; al-Muzani dalam <em>Itsbat al-Qiyas</em> menegaskan celaan salaf tertuju pada <em>ra'yu</em> liar ahli bid'ah.`,
+              `<strong>Hukum Naskh Terkait Qiyas:</strong> Di zaman Nabi ﷺ qiyas bisa dinasakh nash atau qiyas lebih jelas (<em>ajla</em>); setelah beliau wafat, qiyas tidak menasakh nash ${ab(198)}.`
+            ])}
+          </article>
+          ${pager({ sec: 'home', label: 'Beranda & Peta Konsep' }, { sec: 'rukun', item: 'rk-ashl', label: 'Empat Rukun: Asal (Al-Ashl)' })}`;
+      }
+
+      function renderKhatimah() {
+        return `
+          <article class="card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">Khatimah Qiyas &amp; Kaitan Mantiq</h2>
+              <div class="flex flex-wrap gap-1.5">${gw(136)} ${bm(46)} ${bm(49)}</div>
+            </div>
+            ${arBox('ar-kh', `«خَاتِمَةٌ: الْقِيَاسُ مِنَ الدِّينِ، وَالْأَصَحُّ أَنَّهُ مِنْ أُصُولِ الْفِقْهِ، وَيُسَمَّى حُكْمُ الْفَرْعِ دِينَ اللَّهِ لَا قَالَهُ اللَّهُ وَلَا نَبِيُّهُ؛ وَهُوَ فَرْضُ كِفَايَةٍ وَقَدْ يَتَعَيَّنُ. وَيَنْقَسِمُ إِلَى جَلِيٍّ وَخَفِيٍّ، وَإِلَى قِيَاسِ عِلَّةٍ وَدَلَالَةٍ وَفِي الْمَعْنَى.»`, `Penutup: Qiyas termasuk bagian agama dan ushul fikih; hukum cabang disebut agama Allah bukan “Allah atau Nabi-Nya berfirman demikian”; hukumnya fardhu kifayah dan kadang fardhu 'ain. Terbagi menjadi jali & khafi, serta qiyas 'illah, dalalah, dan fil-ma'na.`)}
+            <h3 class="sec-h">Klasifikasi Qiyas</h3>
+            ${vList([
+              `<strong>Qiyas Jali vs Khafi:</strong> <strong>Jali</strong> (jelas, seperti budak perempuan pada <em>sirayah</em> &amp; kambing buta total atas buta sebelah); <strong>Khafi</strong> (samar, seperti pembunuhan <em>mutsaqqal</em> atas <em>muhaddad</em>).`,
+              `<strong>Qiyas 'Illah, Dalalah, &amp; fil-Ma'na:</strong> <em>'Illah</em> menyebut illat langsung; <em>Dalalah</em> memakai tanda/kelaziman illat; <em>fil-Ma'na</em> meniadakan pembeda.`,
+              `<strong>Qiyas 'Aks:</strong> Bantahan Imam asy-Syafi'i atas Abu Hanifah soal akad salam perak dengan besi—andaikan satu illat riba (<em>wazn</em>), tentu salam keduanya haram seperti gandum &amp; jelai ${bm(46)}.`
+            ])}
+            <h3 class="sec-h sec-h-extra">Kaitan Qiyas Fikih dengan Ilmu Mantiq (Al-Ghazali)</h3>
+            ${vList([
+              `<strong>Qiyas al-'Illah = Burhan al-Limmi:</strong> Menjelaskan sebab langsung (“Orang ini kenyang karena baru makan”; “Benda ini najis maka salat dengannya tak sah”) ${bm(49)}.`,
+              `<strong>Qiyas ad-Dalalah = Burhan al-Inni:</strong> Menarik kesimpulan dari akibat/tanda ke sebab (“Orang ini kenyang maka pasti baru makan”; “Benda ini tak sah dibawa salat maka pasti najis”) ${bm(49)}.`
+            ])}
+          </article>
+          ${pager({ sec: 'qawadih', item: 'q14', label: 'Al-Qawadih: Penutup' }, { sec: 'tarjih', label: 'Tarjih & Beda Tarjih Lubb' })}`;
+      }
+
+      function renderTarjih() {
+        const beda = [
+          ['Hukum asal bukan muta\'abbad bil-qath\'', 'Disyaratkan mutlak', 'Ditambah fi qaul agar selaras qiyas \'aqliyyat'],
+          ['Ta\'addud al-\'ilal (banyak illat)', 'Dilarang akal', 'Boleh syara\' & akal serta terjadi'],
+          ['Syarat bukan washf muqaddar', 'Disyaratkan (ar-Razi)', 'Tidak disyaratkan (al-ashahh)'],
+          ['Dalil illat mencakup cabang', 'Disyaratkan tidak mencakup', 'Tidak disyaratkan (al-ashahh)'],
+          ['Bebas mu\'aridh di asal & rujhan Dawaran', 'Dituntut ilgha\' / tarjih', 'Tidak disyaratkan (ikut bolehnya ta\'addud)'],
+          ['Mengillati dengan hikmah', 'Cenderung melarang mutlak', 'Boleh jika mundhabith'],
+          ['Definisi Al-Munasib', 'Al-mula\'im li-af\'al al-\'uqala\'', 'Sifat jelas terukur meraih maslahat/tolak mafsadah'],
+          ['Pembagian Munasib: Al-Gharib', 'Tidak dipisah khusus', 'Ditambahkan Al-Gharib (waris mabtutah)'],
+          ['Tingkatan Qiyas asy-Syabah', 'Hukm & shifah lalu shuri', 'Ditambah 1 ashl di puncak; shuri ditolak'],
+          ['Hukum An-Naqdh', 'Mencederai mutlak', 'Hanya pada illat mustanbathah tanpa mani\'/faqd syarth'],
+          ['Ta\'addud al-Ushul', 'Dilarang', 'Boleh (al-ashahh) menguatkan zhann'],
+          ['Klaim zhuhur di Al-Istifsar tanpa bukti', 'Cenderung diterima', 'Tidak diterima (al-mukhtar)']
+        ];
+        return `
+          <article class="card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">Tarjih al-Aqyisah &amp; Beda Tarjih Lubb</h2>
+              <div class="flex flex-wrap gap-1.5">${gw(145)} ${gw(146)} ${gw(147)} ${gw(4)}</div>
+            </div>
+            <h3 class="sec-h">Delapan Belas Kaidah Tarjih al-Aqyisah wal-'Ilal</h3>
+            ${vList([
+              `<strong>Sisi Asal &amp; Cabang:</strong> Kekuatan dalil (<em>manthuq/qath'i</em>); <em>'ala sanan al-qiyas</em> (<em>arsy mudhihah</em> atas ganti rugi harta); <em>dzat ashlain</em> (jaminan <em>musta'am</em> ke <em>ghashib</em> &amp; <em>musta'ir</em>); <em>muttafaq 'ala ta'lil</em>; serta <em>muwafiqah li-ushul</em> &amp; illat lain.`,
+              `<strong>Sisi Struktur Illat:</strong> <em>Dzatiyyah</em> atas <em>hukmiyyah</em>; <em>aqall awshafan</em>; <em>ihthiyath fi fardh</em>; <em>'ammat al-ashl</em> (<em>thu'm</em> atas <em>qut</em> segenggam gandum); <em>haqiqi → 'urfi → syar'i</em>; <em>wujudi → 'adami</em>; <em>basith → murakkab</em>; <em>ba'itsah → amarah</em>; <em>muththaridah mun'akisah → muththaridah → mun'akisah</em>; serta <em>muta'addiyah → qashirah</em> &amp; lebih banyak cabang.`,
+              `<strong>Sisi Masalik &amp; Jenis Qiyas:</strong> Urutan 9 <em>maslak</em> (Ijma' qath'i → Nash qath'i → Ijma' zhanni → Nash zhanni → Ima' → Sabr → Munasabah → Syabah → Dawaran); <em>Qiyas Ma'na → Dalalah</em>; serta <em>Ghair Murakkab → Murakkab</em>.`
+            ])}
+            <h3 class="sec-h sec-h-extra">Dua Belas Beda Tarjih Lubb al-Ushul vs Jam'ul Jawami'</h3>
+            <p class="m-0 text-sm text-[#475550]">Dalam mukadimah <em>Ghayat al-Wushul</em>, Zakariyya menandai khilaf Mu'tazilah dengan <strong>'indana</strong> dan khilaf selain Mu'tazilah dengan <strong>fil-ashahh</strong>.</p>
+            <div class="cmp-wrap"><table class="cmp-table">
+              <thead><tr><th>Masalah</th><th>Jam'ul Jawami'</th><th>Tarjih Lubb al-Ushul</th></tr></thead>
+              <tbody>${beda.map(([m, j, l]) => `<tr><td>${m}</td><td>${j}</td><td>${l}</td></tr>`).join('')}</tbody>
+            </table></div>
+          </article>
+          ${pager({ sec: 'khatimah', label: 'Khatimah & Kaitan Mantiq' }, { sec: 'pustaka', label: 'Glosarium & Pustaka' })}`;
+      }
+
+      function renderPustaka() {
+        const books = [
+          [`Ghayat al-Wushul Syarh Lubb al-Ushul`, `Zakariyya al-Anshari`, `https://aljam3.com/ar/161`, true],
+          [`Al-Bahr al-Muhith fi Ushul al-Fiqh`, `Badruddin az-Zarkasyi`, `https://aljam3.com/ar/29929`, false],
+          [`Hasyiyah al-'Aththar 'ala Syarh al-Mahalli`, `Hasan al-'Aththar`, `https://aljam3.com/ar/29869`, false],
+          [`Al-Ayat al-Bayyinat 'ala Syarh Jam' al-Jawami'`, `Ahmad bin Qasim al-'Abbadi`, `https://aljam3.com/ar/29877`, false],
+          [`Tasyif al-Masami' bi-Jam' al-Jawami'`, `Badruddin az-Zarkasyi`, `https://aljam3.com/ar/29764`, false],
+          [`Syarh al-Kaukab al-Sathi'`, `Jalaluddin as-Suyuthi`, `https://aljam3.com/ar/8883`, false],
+          [`Al-Ihkam fi Ushul al-Ahkam`, `Saifuddin al-Amidi`, `https://aljam3.com/ar/29868`, false],
+          [`Jam' al-Jawami' (via Hasyiyah al-'Aththar)`, `Tajuddin as-Subki`, `https://aljam3.com/ar/29869/59128/430`, false]
+        ];
+        return `
+          <article class="card space-y-5">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0 mb-2">Glosarium Istilah Kunci</h2>
+              ${vList([
+                `<strong>Sifat (Al-Washf — <span class="ar-in">الوَصْفُ</span>):</strong> Karakteristik atau kondisi pada objek hukum yang diuji menjadi illat.`,
+                `<strong>Hukum (Al-Hukm — <span class="ar-in">الحُكْمُ</span>):</strong> Ketetapan syara' seperti wajib, haram, sah, batal, atau kepemilikan.`,
+                `<strong>Rasio Hukum (Al-'Illah / Al-Mu'arrif):</strong> Tanda pengenal yang menularkan hukum asal ke cabang.`,
+                `<strong>An-Nazhir vs Al-Munazhir:</strong> Mujtahid mandiri untuk diri sendiri vs pendebat di forum <em>munazharah</em>.`,
+                `<strong>Al-Mustadill vs Al-Mu'taridh:</strong> Pengaju dalil vs penyanggah dalil.`,
+                `<strong>Al-Ashahh vs Al-Mukhtar vs 'Indana:</strong> Kode tarjih <em>Lubb al-Ushul</em>.`,
+                `<strong>Takhrij, Tanqih, &amp; Tahqiq al-Manath:</strong> Menggali illat baru, menyaring sifat dalam nash, &amp; membuktikan illat di kasus nyata.`,
+                `<strong>Qath'i vs Zhanni:</strong> Pasti tanpa peluang salah vs dugaan kuat yang sah jadi dasar amal.`,
+                `<strong>Intiqal &amp; Intisyar:</strong> Berpindah topik sebelum tuntas &amp; melebarnya debat tak terkendali.`,
+                `<strong>Al-Ghashb vs Al-Mukabarah:</strong> Merampas peran pendebat vs menolak dalil secara keras kepala.`,
+                `<strong>Al-Ifham vs Al-Ilzam:</strong> Terbungkamnya pendebat vs terbungkamnya penyanggah.`
+              ])}
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-[#1B2420] m-0 mb-3">Daftar Pustaka Delapan Kitab Induk Aljam3</h2>
+              <ul class="vlist">${books.map(([t, a, u, m]) =>
+                `<li class="flex flex-wrap items-center justify-between gap-2"><span><strong>${t}</strong> — ${a}</span>${ch('Buka di Aljam3', u, m)}</li>`
+              ).join('')}</ul>
+            </div>
+          </article>
+          ${pager({ sec: 'tarjih', label: 'Tarjih & Beda Tarjih Lubb' }, { sec: 'home', label: 'Beranda & Peta Konsep' })}`;
+      }
+
+      function pager(prev, next) {
+        return `<div class="pager-bar no-print">
+          <button type="button" class="pager-btn" ${prev ? `data-nav="${prev.sec}" data-item="${prev.item || ''}"` : 'disabled'}>
+            <span class="text-[11px] font-extrabold text-[#0F6E56] uppercase">← Sebelumnya</span>
+            <span class="text-[12.8px] font-bold text-[#1B2420]">${prev ? prev.label : 'Awal'}</span>
+          </button>
+          <button type="button" class="pager-btn next" ${next ? `data-nav="${next.sec}" data-item="${next.item || ''}"` : 'disabled'}>
+            <span class="text-[11px] font-extrabold text-[#0F6E56] uppercase">Berikutnya →</span>
+            <span class="text-[12.8px] font-bold text-[#1B2420]">${next ? next.label : 'Akhir'}</span>
+          </button>
+        </div>`;
+      }
+
+      /* ==================== STATE & APP ENGINE ==================== */
+      function init() {
+        const state = { sec: 'home', rkId: 'rk-ashl', mId: 'm1', qId: 'q1', scale: 1, murajaah: false, autoHide: false, drawerOpen: false, desktopCollapsed: false };
+        const navHistory = [{ sec: 'home', item: '' }];
+        let guardArmed = false, isExiting = false, exitArmedUntil = 0, ignoreNextPop = false, toastTimer = null;
+
+        const body = document.body;
+        const drawer = document.getElementById('sidebarDrawer');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const sidebarNav = document.getElementById('sidebarNav');
+        const pageContainer = document.getElementById('pageContainer');
+        const btnBack = document.getElementById('btnBack');
+        const crumbText = document.getElementById('crumbText');
+        const murajaahBadge = document.getElementById('murajaahBadge');
+        const searchBarWrap = document.getElementById('searchBarWrap');
+        const searchInput = document.getElementById('searchInput');
+        const btnSearchClear = document.getElementById('btnSearchClear');
+        const searchPanel = document.getElementById('searchPanel');
+        const searchList = document.getElementById('searchList');
+        const searchSummary = document.getElementById('searchSummary');
+        const fontLabel = document.getElementById('fontLabel');
+        const btnMurajaah = document.getElementById('btnMurajaah');
+        const btnAutoHide = document.getElementById('btnAutoHide');
+        const appToast = document.getElementById('appToast');
+
+        const isDesktop = () => window.innerWidth >= 1024;
+        const isMouseDesktop = () => { try { return isDesktop() && window.matchMedia('(hover: hover)').matches; } catch (e) { return isDesktop(); } };
+        const isSearchOpen = () => !searchBarWrap.classList.contains('hidden') || !searchPanel.classList.contains('hidden');
+        const norm = (s) => (s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
+
+        function showToast(msg, ms = 1800) {
+          appToast.textContent = msg;
+          appToast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => appToast.classList.remove('show'), ms);
+        }
+
+        function armGuard() {
+          if (guardArmed) return;
+          guardArmed = true;
+          try { window.history.replaceState({ kq: 'base' }, ''); window.history.pushState({ kq: 'guard' }, ''); } catch (e) {}
+        }
+        function pushStep() {
+          armGuard();
+          try { window.history.pushState({ kq: 'step' }, ''); } catch (e) {}
+        }
+
+        function buildSidebar() {
+          const acc = (id, label, ic, list, sec) => `
+            <div>
+              <button type="button" class="nav-btn" id="acc-${id}" data-acc="${id}" aria-expanded="false">
+                <span class="nav-l">${ic}<span>${label}</span></span><span class="chev">▸</span>
+              </button>
+              <div id="sub-${id}" class="sub-list">
+                ${list.map((x) => `<button type="button" class="sub-btn" data-nav="${sec}" data-item="${x.id}">${IC.dot}<span>${x.title}</span></button>`).join('')}
+              </div>
+            </div>`;
+          sidebarNav.innerHTML = `
+            <button type="button" class="nav-btn" data-nav="home"><span class="nav-l">${IC.home}<span>Beranda &amp; Peta Konsep</span></span></button>
+            <button type="button" class="nav-btn" data-nav="pendahuluan"><span class="nav-l">${IC.book}<span>Pendahuluan &amp; Dalil Qiyas</span></span></button>
+            ${acc('rukun', 'Empat Rukun Qiyas', IC.grid, RUKUN, 'rukun')}
+            ${acc('masalik', `Masalik al-'Illah`, IC.compass, MASALIK, 'masalik')}
+            ${acc('qawadih', 'Al-Qawadih', IC.shield, QAWADIH, 'qawadih')}
+            <button type="button" class="nav-btn" data-nav="khatimah"><span class="nav-l">${IC.scale}<span>Khatimah &amp; Kaitan Mantiq</span></span></button>
+            <button type="button" class="nav-btn" data-nav="tarjih"><span class="nav-l">${IC.cols}<span>Tarjih &amp; Beda Tarjih</span></span></button>
+            <button type="button" class="nav-btn" data-nav="pustaka"><span class="nav-l">${IC.lib}<span>Glosarium &amp; Pustaka</span></span></button>`;
+        }
+
+        function setAcc(name, force) {
+          const btn = document.getElementById(`acc-${name}`);
+          const list = document.getElementById(`sub-${name}`);
+          if (!btn || !list) return;
+          const open = typeof force === 'boolean' ? force : !list.classList.contains('open');
+          list.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        function syncDrawer() {
+          if (isDesktop() && !state.autoHide) {
+            body.classList.toggle('desktop-pinned', !state.desktopCollapsed);
+            drawer.classList.remove('open');
+            backdrop.classList.remove('open');
+            state.drawerOpen = false;
+          } else {
+            body.classList.remove('desktop-pinned');
+            drawer.classList.toggle('open', state.drawerOpen);
+            backdrop.classList.toggle('open', state.drawerOpen);
+          }
+        }
+
+        function renderCurrent() {
+          let html = '';
+          let crumb = 'Beranda & Peta Konsep';
+          if (state.sec === 'home') html = renderHome();
+          else if (state.sec === 'pendahuluan') { html = renderPendahuluan(); crumb = 'Pendahuluan & Dalil Qiyas'; }
+          else if (state.sec === 'khatimah') { html = renderKhatimah(); crumb = 'Khatimah & Kaitan Mantiq'; }
+          else if (state.sec === 'tarjih') { html = renderTarjih(); crumb = 'Tarjih & Beda Tarjih Lubb'; }
+          else if (state.sec === 'pustaka') { html = renderPustaka(); crumb = 'Glosarium & Pustaka'; }
+          else if (state.sec === 'rukun') {
+            const idx = Math.max(0, RUKUN.findIndex((x) => x.id === state.rkId));
+            const it = RUKUN[idx];
+            state.rkId = it.id;
+            crumb = `Empat Rukun › ${it.title}`;
+            const prev = idx > 0 ? { sec: 'rukun', item: RUKUN[idx - 1].id, label: RUKUN[idx - 1].title } : { sec: 'pendahuluan', label: 'Pendahuluan & Dalil' };
+            const next = idx < RUKUN.length - 1 ? { sec: 'rukun', item: RUKUN[idx + 1].id, label: RUKUN[idx + 1].title } : { sec: 'masalik', item: 'm1', label: `Masalik: ${MASALIK[0].title}` };
+            html = `<article class="card space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
+                <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
+              </div>
+              ${it.body()}
+            </article>${pager(prev, next)}`;
+          } else if (state.sec === 'masalik') {
+            const idx = Math.max(0, MASALIK.findIndex((x) => x.id === state.mId));
+            const it = MASALIK[idx];
+            state.mId = it.id;
+            crumb = `Masalik al-'Illah › ${it.title}`;
+            const prev = idx > 0 ? { sec: 'masalik', item: MASALIK[idx - 1].id, label: MASALIK[idx - 1].title } : { sec: 'rukun', item: 'rk-illah', label: `Empat Rukun: Rasio Hukum` };
+            const next = idx < MASALIK.length - 1 ? { sec: 'masalik', item: MASALIK[idx + 1].id, label: MASALIK[idx + 1].title } : { sec: 'qawadih', item: 'q1', label: `Al-Qawadih: ${QAWADIH[0].title}` };
+            html = `<article class="card space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
+                <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
+              </div>
+              <h3 class="sec-h" style="margin-top:4px;">Ibarat Arab &amp; Terjemahan</h3>${arBox(`ar-${it.id}`, it.ar, it.tr)}
+              <h3 class="sec-h">Definisi (Ta'rif), Klasifikasi, &amp; Uraian</h3>${it.uraian}
+              <h3 class="sec-h">Kedudukan Hujjah &amp; Ranah Penerapan</h3><p class="m-0 text-sm text-[#33413B]">${it.hujjah}</p>
+              <h3 class="sec-h">Langkah Istinbath &amp; Metode Penerapan</h3><p class="m-0 text-sm text-[#33413B]">${it.langkah}</p>
+              <h3 class="sec-h sec-h-extra">Pengayaan Kitab Ushul Lain</h3><p class="m-0 text-sm text-[#33413B]">${it.extra}</p>
+            </article>${pager(prev, next)}`;
+          } else if (state.sec === 'qawadih') {
+            const idx = Math.max(0, QAWADIH.findIndex((x) => x.id === state.qId));
+            const it = QAWADIH[idx];
+            state.qId = it.id;
+            crumb = `Al-Qawadih › ${it.title}`;
+            const prev = idx > 0 ? { sec: 'qawadih', item: QAWADIH[idx - 1].id, label: QAWADIH[idx - 1].title } : { sec: 'masalik', item: 'm11', label: `Khatimah Masalik` };
+            const next = idx < QAWADIH.length - 1 ? { sec: 'qawadih', item: QAWADIH[idx + 1].id, label: QAWADIH[idx + 1].title } : { sec: 'khatimah', label: 'Khatimah & Kaitan Mantiq' };
+            html = `<article class="card space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
+                <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
+              </div>
+              <h3 class="sec-h" style="margin-top:4px;">Ibarat Arab &amp; Terjemahan</h3>${arBox(`ar-${it.id}`, it.ar, it.tr)}
+              <h3 class="sec-h">Uraian, Khilaf, &amp; Dialog Debat</h3>${it.uraian}
+              <h3 class="sec-h">Seluruh Cara Menjawab (Thuruq al-Jawab) &amp; Contohnya</h3>
+              <div class="murajaah-box d-row d-j">${it.jawab}</div>
+            </article>${pager(prev, next)}`;
+          }
+
+          pageContainer.innerHTML = html;
+          crumbText.textContent = crumb;
+          btnBack.classList.toggle('hidden', state.sec === 'home' && navHistory.length <= 1);
+
+          sidebarNav.querySelectorAll('.nav-btn').forEach((b) => {
+            b.classList.toggle('active', b.getAttribute('data-nav') === state.sec || b.getAttribute('data-acc') === state.sec);
+          });
+          sidebarNav.querySelectorAll('.sub-btn').forEach((b) => {
+            const activeItem = state.sec === 'rukun' ? state.rkId : (state.sec === 'masalik' ? state.mId : state.qId);
+            b.classList.toggle('active', b.getAttribute('data-nav') === state.sec && b.getAttribute('data-item') === activeItem);
+          });
+        }
+
+        function navigate(sec, item = '', skipHist = false) {
+          const targetItem = sec === 'rukun' ? (item || state.rkId) : (sec === 'masalik' ? (item || state.mId) : (sec === 'qawadih' ? (item || state.qId) : ''));
+          const cur = navHistory[navHistory.length - 1];
+          if (!skipHist && (!cur || cur.sec !== sec || cur.item !== targetItem)) {
+            navHistory.push({ sec, item: targetItem });
+            if (navHistory.length > 50) navHistory.shift();
+            pushStep();
+          }
+          state.sec = sec;
+          if (sec === 'rukun') { state.rkId = targetItem; setAcc('rukun', true); }
+          if (sec === 'masalik') { state.mId = targetItem; setAcc('masalik', true); }
+          if (sec === 'qawadih') { state.qId = targetItem; setAcc('qawadih', true); }
+          renderCurrent();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* LIVE SEARCH INDEX */
+        const SEARCH_DOCS = [];
+        function buildIndex() {
+          const strip = (h) => { const d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+          SEARCH_DOCS.push({ sec: 'pendahuluan', item: '', title: 'Pendahuluan & Empat Pilar Dalil Qiyas', text: strip(renderPendahuluan()) });
+          RUKUN.forEach((r) => SEARCH_DOCS.push({ sec: 'rukun', item: r.id, title: `Empat Rukun — ${r.title}`, text: strip(r.body()) }));
+          MASALIK.forEach((m) => SEARCH_DOCS.push({ sec: 'masalik', item: m.id, title: `Masalik — ${m.title}`, text: strip(`${m.ar} ${m.tr} ${m.uraian} ${m.hujjah} ${m.langkah} ${m.extra}`) }));
+          QAWADIH.forEach((q) => SEARCH_DOCS.push({ sec: 'qawadih', item: q.id, title: `Al-Qawadih — ${q.title}`, text: strip(`${q.ar} ${q.tr} ${q.uraian} ${q.jawab}`) }));
+          SEARCH_DOCS.push({ sec: 'khatimah', item: '', title: 'Khatimah Qiyas & Kaitan Mantiq', text: strip(renderKhatimah()) });
+          SEARCH_DOCS.push({ sec: 'tarjih', item: '', title: 'Tarjih al-Aqyisah & Beda Tarjih Lubb', text: strip(renderTarjih()) });
+          SEARCH_DOCS.push({ sec: 'pustaka', item: '', title: 'Glosarium & Daftar Pustaka', text: strip(renderPustaka()) });
+        }
+
+        function runSearch(q) {
+          const nq = norm(q);
+          btnSearchClear.classList.toggle('hidden', !nq);
+          if (nq.length < 2) { searchPanel.classList.add('hidden'); searchList.innerHTML = ''; return; }
+          const hits = [];
+          SEARCH_DOCS.forEach((doc) => {
+            const nt = norm(doc.text);
+            const pos = nt.indexOf(nq);
+            if (pos !== -1) {
+              const s = Math.max(0, pos - 40), e = Math.min(doc.text.length, pos + 120);
+              hits.push({ ...doc, snippet: (s > 0 ? '…' : '') + doc.text.slice(s, e) + (e < doc.text.length ? '…' : '') });
+            }
+          });
+          searchPanel.classList.remove('hidden');
+          searchSummary.textContent = hits.length ? `Ditemukan ${hits.length} bagian cocok` : `Tidak ada hasil untuk "${q}"`;
+          searchList.innerHTML = hits.length ? hits.slice(0, 18).map((h) => `
+            <div class="bg-[#F0F4F2] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-[#1B2420]">${h.title}</div>
+                <div class="text-xs text-[#475550] mt-0.5">${h.snippet}</div>
+              </div>
+              <button type="button" class="shrink-0 px-3 py-1.5 rounded-full bg-[#0F6E56] text-white text-xs font-bold" data-jump="${h.sec}" data-jitem="${h.item}">Buka →</button>
+            </div>`).join('') : `<p class="text-sm text-[#64746E] m-0">Coba kata kunci lain (Latin atau Arab tanpa harakat).</p>`;
+        }
+
+        function closeSearch() {
+          searchInput.value = '';
+          btnSearchClear.classList.add('hidden');
+          searchPanel.classList.add('hidden');
+          searchBarWrap.classList.add('hidden');
+          searchList.innerHTML = '';
+        }
+
+        /* STEP-BY-STEP BACK HANDLER */
+        function handleBack(fromPop = false) {
+          if (state.drawerOpen) { state.drawerOpen = false; syncDrawer(); return; }
+          if (isSearchOpen()) { closeSearch(); return; }
+          if (navHistory.length > 1) {
+            navHistory.pop();
+            const prev = navHistory[navHistory.length - 1];
+            navigate(prev.sec, prev.item, true);
+            return;
+          }
+          if (state.sec !== 'home') {
+            navHistory[0] = { sec: 'home', item: '' };
+            navigate('home', '', true);
+            if (fromPop) pushStep();
+            return;
+          }
+          const now = Date.now();
+          if (now < exitArmedUntil) {
+            isExiting = true;
+            try { window.history.back(); } catch (e) {}
+            return;
+          }
+          exitArmedUntil = now + 2200;
+          showToast('Tekan tombol kembali sekali lagi untuk keluar', 2200);
+          if (fromPop) pushStep();
+        }
+
+        function copyArabic(id, btn) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const txt = el.textContent || '';
+          const ok = () => {
+            btn.textContent = 'Tersalin ✓'; btn.classList.add('copied'); showToast('Ibarat disalin');
+            setTimeout(() => { btn.textContent = 'Salin'; btn.classList.remove('copied'); }, 1500);
+          };
+          const fb = () => {
+            try {
+              const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta);
+              ta.select(); document.execCommand('copy'); document.body.removeChild(ta); ok();
+            } catch (e) {}
+          };
+          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(fb); else fb(); } catch (e) { fb(); }
+        }
+
+        /* SINGLE EVENT DELEGATION */
+        document.addEventListener('pointerdown', armGuard, { once: true, passive: true });
+        document.addEventListener('click', (e) => {
+          const t = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+          if (!t) return;
+
+          const mb = t.closest('.murajaah-box');
+          if (mb && body.classList.contains('murajaah-on') && !t.closest('a')) { mb.classList.toggle('revealed'); return; }
+
+          if (t === backdrop) { state.drawerOpen = false; syncDrawer(); return; }
+
+          const btn = t.closest('button');
+          if (!btn) return;
+          const id = btn.id;
+
+          if (id === 'btnMenu') {
+            armGuard();
+            if (isDesktop() && !state.autoHide) { state.desktopCollapsed = !state.desktopCollapsed; syncDrawer(); }
+            else { state.drawerOpen = !state.drawerOpen; if (state.drawerOpen) pushStep(); syncDrawer(); }
+            return;
+          }
+          if (id === 'btnCloseSidebar') {
+            if (isDesktop() && !state.autoHide) state.desktopCollapsed = true; else state.drawerOpen = false;
+            syncDrawer(); return;
+          }
+          if (id === 'btnSearchToggle') {
+            armGuard();
+            const show = searchBarWrap.classList.contains('hidden');
+            if (show) { searchBarWrap.classList.remove('hidden'); pushStep(); searchInput.focus(); } else closeSearch();
+            return;
+          }
+          if (id === 'btnSearchClear') { searchInput.value = ''; btnSearchClear.classList.add('hidden'); searchPanel.classList.add('hidden'); searchInput.focus(); return; }
+          if (id === 'btnCloseSearch') { closeSearch(); return; }
+          if (id === 'btnFontInc') { state.scale = Math.min(1.25, +(state.scale + 0.05).toFixed(2)); document.documentElement.style.setProperty('--scale', state.scale); fontLabel.textContent = Math.round(state.scale * 100) + '%'; return; }
+          if (id === 'btnFontDec') { state.scale = Math.max(0.85, +(state.scale - 0.05).toFixed(2)); document.documentElement.style.setProperty('--scale', state.scale); fontLabel.textContent = Math.round(state.scale * 100) + '%'; return; }
+          if (id === 'btnMurajaah') {
+            state.murajaah = !state.murajaah;
+            body.classList.toggle('murajaah-on', state.murajaah);
+            murajaahBadge.classList.toggle('hidden', !state.murajaah);
+            btnMurajaah.textContent = state.murajaah ? "Muraja'ah: ON" : "Muraja'ah: OFF";
+            btnMurajaah.style.background = state.murajaah ? '#0F6E56' : '#FFFFFF';
+            btnMurajaah.style.color = state.murajaah ? '#FFFFFF' : '#33413B';
+            return;
+          }
+          if (id === 'btnAutoHide') {
+            state.autoHide = !state.autoHide;
+            btnAutoHide.textContent = state.autoHide ? 'Auto-Hide: ON' : 'Auto-Hide: OFF';
+            btnAutoHide.style.background = state.autoHide ? '#0F6E56' : '#FFFFFF';
+            btnAutoHide.style.color = state.autoHide ? '#FFFFFF' : '#33413B';
+            if (state.autoHide) state.drawerOpen = true; else state.desktopCollapsed = false;
+            syncDrawer(); return;
+          }
+          if (id === 'btnPrint') { window.print(); return; }
+          if (btn.getAttribute('data-back')) { handleBack(false); return; }
+
+          const cp = btn.getAttribute('data-copy');
+          if (cp) { copyArabic(cp, btn); return; }
+
+          const acc = btn.getAttribute('data-acc');
+          if (acc) { setAcc(acc); return; }
+
+          const nav = btn.getAttribute('data-nav');
+          if (nav) {
+            navigate(nav, btn.getAttribute('data-item') || '');
+            if (!isDesktop() || state.autoHide) { state.drawerOpen = false; syncDrawer(); }
+            return;
+          }
+
+          const jmp = btn.getAttribute('data-jump');
+          if (jmp) {
+            closeSearch();
+            navigate(jmp, btn.getAttribute('data-jitem') || '');
+          }
+        });
+
+        searchInput.addEventListener('input', () => runSearch(searchInput.value));
+        drawer.addEventListener('mouseleave', () => {
+          if (state.autoHide && isMouseDesktop() && state.drawerOpen) { state.drawerOpen = false; syncDrawer(); }
+        });
+        window.addEventListener('resize', syncDrawer);
+        window.addEventListener('popstate', () => { if (!isExiting && !ignoreNextPop) handleBack(true); });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (state.drawerOpen) { state.drawerOpen = false; syncDrawer(); }
+            else if (isSearchOpen()) closeSearch();
+          }
+        });
+
+        buildSidebar();
+        buildIndex();
+        syncDrawer();
+        renderCurrent();
+      }
+
+      if (document.readyState !== 'loading') init();
+      else document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
