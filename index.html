@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -170,6 +171,23 @@
     .tc { background: #FFE4E6; color: #BE123C; }
     .tj { background: #DCFCE7; color: #166534; }
 
+    /* BLOK METODE MENJAWAB QAWADIH & CHIP LOMPAT CEPAT */
+    .method-list { display: flex; flex-direction: column; gap: 14px; }
+    .method-card { background: #F7FAF8; border-radius: 14px; padding: 13px; }
+    .method-title { font-size: 0.98em; font-weight: 800; color: #1B2420; margin: 0 0 4px; }
+    .method-desc { font-size: 0.9em; color: #475550; margin: 0 0 8px; }
+    .qjump-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .qjump-bar::-webkit-scrollbar { display: none; }
+    .qjump-chip {
+      shrink: 0; white-space: nowrap; background: var(--surface); color: #475550;
+      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      box-shadow: 0 1px 5px rgba(15, 35, 28, 0.06);
+    }
+    .qjump-chip.active { background: var(--accent); color: #FFFFFF; }
+
     /* MODE MURAJA'AH */
     .murajaah-box { position: relative; border-radius: 12px; }
     body.murajaah-on .murajaah-box:not(.revealed) {
@@ -335,6 +353,27 @@
       const dialog = (rows) => `<div class="d-stack">${rows.map(([role, cls, tagCls, txt]) =>
         `<div class="d-row ${cls}"><span class="d-tag ${tagCls}">${role}</span><p class="m-0 text-sm text-[#33413B]">${txt}</p></div>`
       ).join('')}</div>`;
+
+      const methodBlock = (name, desc, mustadill, mutaridh, jawab, chips = []) => `
+        <div class="method-card">
+          <h4 class="method-title">${name}</h4>
+          <p class="method-desc">${desc}</p>
+          <div class="d-stack">
+            <div class="d-row d-m">
+              <span class="d-tag tm">Mustadill</span>
+              <p class="m-0 text-sm text-[#33413B]">${mustadill}</p>
+            </div>
+            <div class="d-row d-c">
+              <span class="d-tag tc">Mu'taridh</span>
+              <p class="m-0 text-sm text-[#33413B]">${mutaridh}</p>
+            </div>
+            <div class="murajaah-box d-row d-j">
+              <span class="d-tag tj">Jawab Mustadill</span>
+              <p class="m-0 text-sm text-[#33413B]">${jawab}</p>
+              ${chips.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${chips.join('')}</div>` : ''}
+            </div>
+          </div>
+        </div>`;
 
       const IC = {
         home: `<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>`,
@@ -641,219 +680,647 @@
       /* ==================== DATA: 14 AL-QAWADIH ==================== */
       const QAWADIH = [
         {
-          id: 'q1', title: `An-Naqdh (Takhalluf al-Hukm)`, chips: [gw(127), gw(128), bm(271), bm(273), bm(274)],
-          ar: `«الْقَوَادِحُ: مِنْهَا تَخَلُّفُ الْحُكْمِ عَنِ الْعِلَّةِ الْمُسْتَنْبَطَةِ بِلَا مَانِعٍ أَوْ فَقْدِ شَرْطٍ فِي الْأَصَحِّ... وَجَوَابُهُ: مَنْعُ وُجُودِ الْعِلَّةِ، أَوِ انْتِفَاءِ الْحُكْمِ إِنْ لَمْ يَكُنِ انْتِفَاؤُهُ مَذْهَبَ الْمُسْتَدِلِّ، أَوْ بَيَانُ الْمَانِعِ، أَوْ فَقْدِ الشَّرْطِ.»`,
-          tr: `Di antara perusak dalil ialah tidak terwujudnya hukum padahal illat istinbath ada tanpa penghalang atau hilangnya syarat menurut pendapat paling sahih. Jawabannya ialah menolak wujud illat, menolak ketiadaan hukum (bila bukan mazhab pendebat), menjelaskan penghalang, atau menjelaskan hilangnya syarat.`,
+          id: 'q1', short: `An-Naqdh`, title: `An-Naqdh (Takhalluf al-Hukm)`, chips: [gw(127), gw(128), bm(271), bm(273), bm(274)],
+          ar: `«وَمِنْهَا تَخَلُّفُ الْحُكْمِ عَنِ الْعِلَّةِ الْمُسْتَنْبَطَةِ بِلَا مَانِعٍ أَوْ فَقْدِ شَرْطٍ فِي الْأَصَحِّ، وَالْخُلْفُ مَعْنَوِيٌّ... وَجَوَابُهُ: مَنْعُ وُجُودِ الْعِلَّةِ، أَوِ انْتِفَاءِ الْحُكْمِ إِنْ لَمْ يَكُنِ انْتِفَاؤُهُ مَذْهَبَ الْمُسْتَدِلِّ، أَوْ بَيَانُ الْمَانِعِ، أَوْ فَقْدِ الشَّرْطِ.»`,
+          tr: `Di antara perusak dalil ialah tidak terwujudnya hukum padahal illat istinbath ada tanpa penghalang atau hilangnya syarat menurut pendapat paling sahih, dan khilafnya bersifat maknawi. Jawabannya ialah menolak wujud illat, menolak ketiadaan hukum (bila bukan mazhab pendebat), menjelaskan penghalang, atau menjelaskan hilangnya syarat.`,
           uraian: vList([
-            `<strong>Definisi &amp; Khilaf Ma'nawi:</strong> Terwujudnya illat istinbath tanpa hukumnya tanpa <em>mani'</em> atau <em>faqd syarth</em>. Khilafnya bersifat substantif (<em>ma'nawi</em>) yang berdampak pada terbungkamnya pendebat dan gugurnya <em>munasabah</em>. Penyanggah boleh berdalil (<em>istidlal mu'taridh</em>) menetapkan kasus <em>naqdh</em>.`
-          ]) + dialog([
-            ['Mustadill', 'd-m', 'tm', `Wajib qishash pada pembunuhan benda tumpul (<em>mutsaqqal</em>) karena ia pembunuhan sengaja aniaya.`],
-            ['Mu\'taridh (An-Naqdh)', 'd-c', 'tc', `Illatmu rusak oleh <strong>ayah membunuh anaknya</strong>: pembunuhan sengaja aniaya ada, tapi tak wajib qishash!`]
+            `<strong>Definisi:</strong> Wujudnya illat <em>mustanbathah</em> pada suatu kasus, namun hukum yang semestinya menyertainya tidak terwujud tanpa adanya <em>mani'</em> atau hilangnya syarat.`,
+            `<strong>Khilaf Ma'nawi:</strong> Menurut <em>al-ashahh</em>, <em>naqdh</em> mencederai qiyas secara substantif (membungkam pendebat dan menggugurkan <em>munasabah</em>). Penyanggah diperbolehkan berdalil (<em>istidlal al-mu'taridh</em>) untuk membuktikan kasus <em>naqdh</em>-nya.`
           ]),
-          jawab: vList([
-            `<strong>Menolak Wujud Illat Utuh (Man' Wujud al-'Illah):</strong> Pada pembunuhan ayah, disyaratkan pelaku bukan orang tua; pada niat wudhu di-<em>naqdh</em> najis (illat kami bersuci dari <em>hadats</em>); pada <em>tabyit</em> Ramadhan di-<em>naqdh</em> puasa sunnah (illat kami <em>puasa wajib</em>) ${gw(127)} ${bm(271)}.`,
-            `<strong>Menolak Gugurnya Hukum (Tahqiqi &amp; Taqdiri):</strong> <em>Tahqiqi:</em> Tempo di <em>ijarah</em> hanya penentu ukuran manfaat, bukan syarat sah (saat akad <em>salam</em> di-<em>naqdh</em> <em>ijarah</em>). <em>Taqdiri:</em> Anak pria tertipu (<em>maghrur</em>) menikahi budak dianggap terlahir budak secara perkiraan lalu langsung merdeka dengan ganti rugi ${bm(273)}.`,
-            `<strong>Menjelaskan Penghalang (Bayan al-Mani'):</strong> Ayah adalah sebab adanya anak sehingga anak tak boleh jadi sebab hilangnya nyawa ayah ${gw(127)}.`,
-            `<strong>Menjelaskan Hilangnya Syarat (Bayan Faqd asy-Syarth):</strong> Pezina <em>ghair muhshan</em> tak dirajam karena hilang syarat <em>ihshan</em> ${gw(127)}.`,
-            `<strong>Menjelaskan Pengecualian Nash (Mustatsna):</strong> Jual beli <em>'araya</em> ialah rukhshah khusus dari nash sehingga tak merusak illat riba <em>thu'm</em> ${bm(271)}.`,
-            `<strong>Tafsir Lafaz &amp; Bayan at-Taswiyah:</strong> Serban vs khuf saat junub — tujuan qiyas menyamakan <em>far'</em> dengan <em>ashl</em>, dan keduanya sepakat tak boleh diusap saat junub ${bm(274)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Man' Wujud al-'Illah bi-Tamamiha (Menolak Wujud Penuh Illat)`,
+              `Membuktikan bahwa unsur/batasan (<em>qayd</em>) illat yang diajukan sebenarnya tidak terwujud secara utuh di kasus sanggahan lawan.`,
+              `Wudhu adalah <strong>bersuci dari hadats</strong>, maka wajib niat seperti tayammum.`,
+              `Illatmu terkena <em>naqdh</em> oleh <strong>menghilangkan najis</strong>: sama-sama bersuci, tetapi tidak wajib niat!`,
+              `Aku menolak wujud penuh illat di kasus najis. Illat kami bukan sekadar bersuci mutlak, melainkan <strong>bersuci dari hadats</strong>—yang tidak ada pada najis. Demikian pula saat <em>tabyit</em> niat Ramadhan di-<em>naqdh</em> puasa sunnah, dijawab illatnya adalah <strong>puasa wajib</strong>.`,
+              [gw(127), bm(271)]
+            ),
+            methodBlock(
+              `Man' Intifa' al-Hukm Tahqiqan (Menolak Ketiadaan Hukum Secara Nyata)`,
+              `Menolak klaim lawan bahwa hukum gugur di kasus sanggahan secara nyata (sah selama ketiadaan hukum itu bukan mazhab <em>mustadill</em> sendiri).`,
+              `Akad <em>salam</em> adalah akad tukar-menukar (<em>mu'awadhah</em>), maka tidak wajib memakai tempo (<em>ta'jil</em>) seperti jual beli.`,
+              `Illatmu terkena <em>naqdh</em> oleh akad sewa (<em>ijarah</em>): sama-sama <em>mu'awadhah</em>, tetapi wajib menyebut tempo!`,
+              `Aku menolak ketiadaan hukum di <em>ijarah</em>. Penyebutan tempo dalam <em>ijarah</em> hakikatnya bukan syarat tempo akad, melainkan sekadar penentu kadar ukuran manfaat yang disewakan—jadi hukumnya tetap ada.`,
+              [bm(273)]
+            ),
+            methodBlock(
+              `Man' Intifa' al-Hukm Taqdiran (Menolak Ketiadaan Hukum Secara Perkiraan Syar'i)`,
+              `Membuktikan bahwa hukum asal tetap berlaku secara perkiraan syar'i (<em>taqdiri</em>) di kasus sanggahan, lalu langsung berpindah karena sebab lain.`,
+              `Status budak sang ibu adalah illat bagi status budak anak yang dilahirkannya.`,
+              `Illatmu terkena <em>naqdh</em> oleh anak pria yang tertipu (<em>maghrur</em>) menikahi budak yang dikiranya wanita merdeka: ibunya budak, tetapi anaknya lahir merdeka!`,
+              `Status budak tetap berlaku secara <strong>taqdiri</strong> (anak dianggap terlahir budak lebih dulu lalu langsung dimerdekakan dengan kewajiban ganti rugi atas ayah yang tertipu, sebab orang merdeka murni tidak memiliki nilai ganti rugi).`,
+              [bm(273)]
+            ),
+            methodBlock(
+              `Bayan al-Mani' (Menjelaskan Adanya Penghalang Hukum)`,
+              `Mengakui wujud illat di kasus sanggahan, namun menunjukkan adanya penghalang syar'i (<em>mani'</em>) yang mencegah hukumnya turun.`,
+              `Pembunuhan sengaja aniaya dengan benda tumpul (<em>mutsaqqal</em>) mewajibkan qishash seperti benda tajam.`,
+              `Illatmu terkena <em>naqdh</em> oleh <strong>orang tua membunuh anaknya</strong>: pembunuhan sengaja aniaya ada, tetapi tidak wajib qishash!`,
+              `Illat qishash tetap sah dan utuh, tetapi hukumnya terhalang oleh <strong>mani' syar'i</strong>, yakni orang tua adalah sebab lahirnya anak sehingga anak tidak boleh menjadi sebab hilangnya nyawa orang tua.`,
+              [gw(127)]
+            ),
+            methodBlock(
+              `Bayan Faqd asy-Syarth (Menjelaskan Hilangnya Syarat)`,
+              `Menjelaskan bahwa hukum tidak muncul di kasus sanggahan semata-mata karena salah satu syarat hukumnya tidak terpenuhi.`,
+              `Perbuatan zina merusak nasab sehingga mewajibkan hukuman rajam.`,
+              `Illatmu terkena <em>naqdh</em> oleh pezina yang belum menikah (<em>ghair muhshan</em>): zina ada, tetapi tidak dirajam!`,
+              `Illat zina tidak batal; tidak jatuhnya rajam disebabkan hilangnya <strong>syarat <em>ihshan</em></strong>. Sama halnya pencurian di bawah nishab 1/4 dinar atau di luar tempat simpanan (<em>hirz</em>) tidak merusak illat potong tangan.`,
+              [gw(127)]
+            ),
+            methodBlock(
+              `Bayan al-Istitsna' an-Nashshi (Pengecualian Khusus Nash)`,
+              `Menunjukkan bahwa kasus sanggahan adalah rukhshah atau pengecualian langsung dari nash yang keluar dari jalur qiyas.`,
+              `Makanan sejenis haram ditukar secara taksiran karena illat riba <em>ath-thu'm</em>.`,
+              `Illatmu terkena <em>naqdh</em> oleh jual beli <strong>'araya</strong> (menukar kurma basah di pohon dengan kurma kering secara taksiran)!`,
+              `<em>'Araya</em> adalah <strong>pengecualian khusus (<em>mustatsna</em>)</strong> dari nash hadis yang keluar dari jalur qiyas demi kebutuhan, sehingga tidak membatalkan illat <em>thu'm</em>.`,
+              [bm(271)]
+            ),
+            methodBlock(
+              `Bayan at-Taswiyah bainal-Ashl wal-Far' (Batas Penyamaan Asal & Far')`,
+              `Menjelaskan bahwa tujuan qiyas adalah menyamakan cabang dengan asal dalam seluruh batas hukumnya, bukan melampaui asal.`,
+              `Kepala adalah anggota yang gugur saat tayammum, maka boleh mengusap serban seperti mengusap khuf di kaki.`,
+              `Illatmu terkena <em>naqdh</em> oleh <strong>mandi junub</strong>: kepala gugur di tayammum, tetapi tidak boleh mengusap serban saat junub!`,
+              `Tujuan qiyas ialah menyamakan <em>far'</em> (serban/kepala) dengan <em>ashl</em> (khuf/kaki), dan keduanya memang sepakat sama-sama tidak boleh diusap saat junub.`,
+              [bm(274)]
+            )
+          ]
         },
         {
-          id: 'q2', title: `Al-Kasr (Naqdh al-Ma'na)`, chips: [gw(128), bm(278), bm(283)],
+          id: 'q2', short: `Al-Kasr`, title: `Al-Kasr (Naqdh al-Ma'na)`, chips: [gw(128), bm(278), bm(279), bm(283)],
           ar: `«وَمِنْهَا الْكَسْرُ فِي الْأَصَحِّ، وَهُوَ إِلْغَاءُ بَعْضِ الْعِلَّةِ مَعَ إِبْدَالِهِ أَوْ لَا وَنَقْضُ بَاقِيهَا.»`,
           tr: `Di antaranya ialah Al-Kasr (mencederai menurut pendapat paling sahih), yakni menggugurkan sebagian unsur illat dengan menggantinya atau tidak lalu men-naqdh unsur sisanya.`,
-          uraian: dialog([
-            ['Mustadill', 'd-m', 'tm', `Salat Khauf ialah <strong>salat</strong> yang <strong>wajib diqadha</strong>, maka wajib ditunaikan (<em>ada'</em>) seperti salat aman.`],
-            ['Mu\'taridh (Al-Kasr)', 'd-c', 'tc', `Unsur “salat” gugur oleh haji! Sisa illatmu (“ibadah wajib qadha”) di-<em>naqdh</em> oleh <strong>puasa wanita haid</strong>!`]
+          uraian: vList([
+            `<strong>Definisi:</strong> Lawan membuang satu unsur dari illat majemuk (dengan atau tanpa menggantinya dengan makna lebih umum) karena dianggap tak berpengaruh, lalu men-<em>naqdh</em> unsur sisanya.`,
+            `<strong>Status:</strong> Menurut <em>al-ashahh</em>, <em>al-kasr</em> mencederai qiyas sebagaimana <em>an-naqdh</em>.`
           ]),
-          jawab: vList([
-            `<strong>Al-Farq min Thariqil-Ma'na (Syaikh Abu Ishaq):</strong> Unsur “salat” tak bisa dibuang karena salat memiliki karakter khusus tak gugur penunaiannya bagi orang sadar yang suci ${bm(283)}.`,
-            `<strong>Man' Wujudil-'Illah / Tafawut al-Hikmah:</strong> Saat hibah kepada anak dipatahkan dengan cucu (<em>walad al-walad</em>), dijawab kadar hikmah kedekatan anak kandung berbeda jauh dari cucu ${bm(278)}.`,
-            `<strong>Bayan al-Mani':</strong> Tidak wajibnya menunaikan puasa wanita haid disebabkan <em>mani' syar'i</em> berupa darah haid ${gw(128)}.`,
-            `<strong>Man' Intifa' al-Hukm / Farq Hakiki:</strong> Hadis rumah beranjing vs berkucing — Nabi ﷺ menjawab dengan <em>farq</em> hakiki bahwa kucing tidak najis (<span class="ar-in">«السِّنَّوْرُ سَبُعٌ»</span>) ${bm(278)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Al-Farq min Thariq al-Ma'na (Mempertahankan Unsur Lewat Makna Khusus)`,
+              `Jawaban pokok Syaikh Abu Ishaq asy-Syirazi: membuktikan bahwa unsur yang dibuang lawan memiliki peran makna khusus sehingga tak boleh digugurkan.`,
+              `Salat Khauf adalah <strong>salat</strong> yang wajib diqadha, maka wajib ditunaikan (<em>ada'</em>) seperti salat dalam keadaan aman.`,
+              `Unsur “salat” gugur karena haji juga wajib diqadha &amp; ditunaikan; maka sisa illatmu (“ibadah wajib qadha”) terkena <em>naqdh</em> oleh <strong>puasa wanita haid</strong>!`,
+              `Unsur “salat” tidak dapat dibuang karena salat memiliki karakter khusus dalam syariat, yakni kewajiban penunaiannya tidak gugur bagi orang sadar yang suci, berbeda dari ibadah lain.`,
+              [gw(128), bm(283)]
+            ),
+            methodBlock(
+              `Bayan Tafawut al-Hikmah (Menolak Kesamaan Kadar Hikmah)`,
+              `Menunjukkan bahwa kadar hikmah di kasus asal jauh lebih kuat daripada kasus yang dipakai lawan untuk mematahkan makna.`,
+              `Aku menghibahkan harta kepada anakku karena ia adalah <strong>keturunanku</strong>.`,
+              `Makna “keturunan” patah oleh <strong>cucu (<em>walad al-walad</em>)</strong> yang juga keturunanmu tetapi tidak kau beri hibah!`,
+              `Kadar hikmah kedekatan nasab langsung dan tanggung jawab terhadap anak kandung berbeda jauh dan tidak setara dengan cucu.`,
+              [bm(278)]
+            ),
+            methodBlock(
+              `Bayan al-Farq al-Haqiqi / al-Mani' (Pembeda Hakiki atau Penghalang Syar'i)`,
+              `Mengakui arah sanggahan lawan, lalu menangkisnya dengan pembeda hakiki yang diakui syariat.`,
+              `Nabi ﷺ menolak undangan ke rumah yang ada anjingnya karena keberadaan hewan tersebut di dalam rumah.`,
+              `Sahabat menanyakan rumah lain yang ada <strong>kucingnya</strong> (sama-sama hewan peliharaan rumah) namun tetap didatangi Nabi ﷺ!`,
+              `Nabi ﷺ menjawab dengan <em>farq</em> hakiki bahwa kucing tidak najis (<span class="ar-in">«السِّنَّوْرُ سَبُعٌ»</span> / hewan yang sering berkeliling di rumah), berbeda secara hakiki dengan anjing.`,
+              [bm(278)]
+            ),
+            methodBlock(
+              `Man' Qadh al-Kasr fil-Hikmah (Mengembalikan ke Mazhinnah Terukur)`,
+              `Menegaskan bahwa hukum syara' diikat pada patokan terukur (<em>mazhinnah</em>), sehingga mematahkan hikmah mentahnya tidak merusak illat.`,
+              `Musafir yang menempuh jarak qashar mendapat keringanan demi hikmah meringankan <em>masyaqqah</em> (kesulitan).`,
+              `Hikmah <em>masyaqqah</em> patah oleh <strong>pekerja berat/kuli angkut di dalam kota</strong> yang lebih lelah tetapi tidak mendapat qashar!`,
+              `Hukum syara' diikat pada <strong>mazhinnah terukur yaitu safar</strong>, bukan <em>masyaqqah</em> mentah; maka <em>kasr</em> terhadap hikmah tidak merusak illat safar.`,
+              [bm(279)]
+            )
+          ]
         },
         {
-          id: 'q3', title: `'Adam al-'Aks`, chips: [gw(128), bm(283), bm(285), bm(288)],
+          id: 'q3', short: `'Adam al-'Aks`, title: `'Adam al-'Aks (Ketiadaan Pembalikan)`, chips: [gw(128), bm(283), bm(285), bm(288)],
           ar: `«وَمِنْهَا عَدَمُ الْعَكْسِ عِنْدَ مَانِعِ تَعَدُّدِ الْعِلَلِ. وَالْعَكْسُ: انْتِفَاءُ الْحُكْمِ بِمَعْنَى انْتِفَاءِ الْعِلْمِ أَوِ الظَّنِّ بِهِ لِانْتِفَاءِ الْعِلَّةِ.»`,
-          tr: `Di antaranya ialah 'Adam al-'Aks menurut pihak yang melarang berbilangnya illat. Al-'Aks ialah tiadanya ilmu/dugaan hukum karena tiadanya illat.`,
-          uraian: dialog([
-            ['Mustadill (Hanafi)', 'd-m', 'tm', `Salat Subuh <strong>tidak diqashar</strong>, maka azannya tak didahulukan sebelum waktu seperti Maghrib.`],
-            ['Mu\'taridh (\'Adam al-\'Aks)', 'd-c', 'tc', `Larangan mendahulukan azan tetap ada di Zhuhur, Ashar, dan Isya yang diqashar!`]
+          tr: `Di antaranya ialah 'Adam al-'Aks menurut pihak yang melarang berbilangnya illat. Al-'Aks ialah tiadanya hukum—dalam arti tiadanya ilmu atau dugaan kuat atasnya—karena tiadanya illat.`,
+          uraian: vList([
+            `<strong>Definisi:</strong> Hukum tetap wujud pada kasus lain padahal illat yang diajukan pendebat tidak ada di sana.`,
+            `<strong>Status:</strong> Hanya mencederai menurut pihak yang melarang <em>ta'addud al-'ilal</em>; adapun menurut tarjih <em>Lubb al-Ushul</em>, satu hukum boleh memiliki banyak illat.`
           ]),
-          jawab: vList([
-            `<strong>Ta'addud al-'Ilal (Tarjih Lubb al-Ushul):</strong> Satu jenis hukum boleh punya banyak illat; larangan di Zhuhur/Ashar/Isya ditetapkan oleh illat lain ${gw(128)}.`,
-            `<strong>Man' Isytirathil-'Aks:</strong> Menyentuh kemaluan mewajibkan wudhu meski wudhu juga wajib sebab kencing/tidur; illat syar'i hanyalah tanda pengenal (<em>mu'arrif</em>) ${bm(285)}.`,
-            `<strong>Tauqif &amp; Mazhinnah:</strong> Tetap haramnya penggadai menggauli budak gadaian yang sudah menopause (<em>ayisah</em>) karena <em>mazhinnah</em> ${bm(288)}.`,
-            `<strong>Man' Intifa' al-'Illah / Wujud al-Hukm:</strong> Membuktikan illat masih ada atau hukum tak berlaku di kasus sanggahan.`
-          ])
+          methods: [
+            methodBlock(
+              `Ta'addud al-'Ilal (Berbilangnya Illat — Tarjih Lubb al-Ushul)`,
+              `Menegaskan bahwa satu jenis hukum syar'i boleh ditetapkan oleh lebih dari satu illat secara bergantian.`,
+              `(Hanafi) Salat Subuh <strong>tidak diqashar</strong>, maka azannya tidak boleh didahulukan sebelum waktu seperti Maghrib.`,
+              `(Syafi'i) Terkena <em>'adam al-'aks</em>! Larangan mendahulukan azan tetap ada di Zhuhur, Ashar, dan Isya padahal ketiganya diqashar!`,
+              `Satu jenis hukum boleh memiliki lebih dari satu illat syar'i; larangan mendahulukan azan di Zhuhur, Ashar, dan Isya ditetapkan oleh illat lain tanpa merusak illat di Subuh.`,
+              [gw(128), bm(283)]
+            ),
+            methodBlock(
+              `Man' Isytirath al-'Aks (Menolak Syarat Pembalikan bagi Illat Syar'i)`,
+              `Membuktikan bahwa illat syar'i hanyalah tanda pengenal (<em>mu'arrif</em>) yang cukup konsisten saat ada (<em>iththirad</em>), tidak wajib berbalik saat tiada.`,
+              `(Syafi'i) <strong>Menyentuh kemaluan (<em>mass adz-dzakar</em>)</strong> membatalkan wudhu sehingga mewajibkan wudhu ulang.`,
+              `(Hanafi) Terkena <em>'adam al-'aks</em>, karena orang yang kencing atau tidur lelap tetap wajib berwudhu meski tidak menyentuh kemaluan!`,
+              `Illat syar'i hanyalah tanda pengenal (<em>mu'arrif</em>); syaratnya cukup konsisten saat ada (<em>iththirad</em>), tidak disyaratkan hukum lenyap setiap kali satu tanda tiada.`,
+              [bm(285)]
+            ),
+            methodBlock(
+              `Bayan at-Tauqif aw Qiyam al-Mazhinnah (Nash Khusus atau Prinsip Mazhinnah)`,
+              `Menunjukkan bahwa syariat menempatkan patokan lahiriah (<em>mazhinnah</em>) di posisi tujuannya demi kepastian hukum.`,
+              `(Syafi'i) Penggadai (<em>rahin</em>) haram menggauli budak wanita gadaian karena berpotensi hamil (<em>ihbal</em>) yang merusak nilai jaminan.`,
+              `Terkena <em>'adam al-'aks</em>, sebab menggauli budak gadaian yang sudah menopause (<em>ayisah</em>) tetap haram padahal tidak mungkin hamil!`,
+              `Syariat menempatkan <strong>mazhinnah</strong> (persetubuhan) di posisi <em>mazhnun</em> demi kepastian hukum dan kehati-hatian (<em>tauqif</em>), sehingga hukum tetap berlaku.`,
+              [bm(288)]
+            ),
+            methodBlock(
+              `Man' Intifa' al-'Illah aw Man' Ittihad al-Hukm (Membedakan Jenis Hukum)`,
+              `Menolak ketiadaan illat atau membuktikan bahwa hukum pada kasus sanggahan sebenarnya jenis hukum yang berbeda.`,
+              `(Syafi'i) <strong>Ath-thu'm (makanan)</strong> adalah illat riba pada komoditas pangan seperti gandum.`,
+              `(Hanafi) Terkena <em>'adam al-'aks</em> oleh emas dan perak yang bukan makanan tetapi tetap ribawi!`,
+              `Riba emas dan perak bukan jenis hukum riba makanan yang sedang dibahas, melainkan jenis tersendiri yang berillat <em>tsamaniyyah</em> (nilai mata uang).`,
+              [gw(128)]
+            )
+          ]
         },
         {
-          id: 'q4', title: `'Adam at-Ta'tsir`, chips: [gw(129), gw(130), bm(285), bm(287)],
+          id: 'q4', short: `'Adam at-Ta'tsir`, title: `'Adam at-Ta'tsir (Ketiadaan Pengaruh Sifat)`, chips: [gw(129), gw(130), bm(285), bm(287)],
           ar: `«وَمِنْهَا عَدَمُ التَّأْثِيرِ، أَيْ نَفْيُ مُنَاسَبَةِ الْوَصْفِ، فَيَخْتَصُّ بِقِيَاسِ مَعْنًى عِلَّتُهُ مُسْتَنْبَطَةٌ مُخْتَلَفٌ فِيهَا. وَهُوَ أَرْبَعَةٌ: فِي الْوَصْفِ، وَفِي الْأَصْلِ، وَفِي الْحُكْمِ، وَفِي الْفَرْعِ.»`,
           tr: `Di antaranya ialah 'Adam at-Ta'tsir, yakni penolakan keserasian sifat, khusus pada qiyas ma'na berillat istinbath yang diperselisihkan. Terbagi empat: pada sifat, asal, hukum, dan cabang.`,
-          uraian: dialog([
-            ['Mustadill', 'd-m', 'tm', `Jual beli barang gaib batal karena <strong>tidak terlihat</strong> seperti burung di udara.`],
-            ['Mu\'taridh (\'Adam at-Ta\'tsir fil-Ashl)', 'd-c', 'tc', `Di asal, <strong>ketidakmampuan menyerahkan</strong> sudah cukup membatalkan jual beli burung di udara!`]
+          uraian: vList([
+            `<strong>Ruang Lingkup:</strong> Khusus menyasar <em>qiyas ma'na</em> dengan illat <em>mustanbathah</em> yang diperselisihkan, tidak berlaku pada illat nash/ijma' maupun <em>qiyas syabah</em>.`,
+            `<strong>Empat Cabang:</strong> Pada sifat (<em>fil-washf</em>), asal (<em>fil-ashl</em>), hukum (<em>fil-hukm</em>), dan cabang (<em>fil-far'</em>).`
           ]),
-          jawab: vList([
-            `<strong>Menjawab Fil-Washf:</strong> Buktikan <em>munasabah</em> ibadah wudhu (butuh niat pembeda dari adat), atau tegaskan jalur dalil memakai <em>syabah</em>/nash ${gw(129)}.`,
-            `<strong>Menjawab Fil-Ashl:</strong> Berpegang pada bolehnya <em>ta'addud al-'ilal</em> pada jual beli barang gaib vs burung di udara, atau ganti <em>ashl</em> ke barang tertutup dalam karung ${gw(129)}.`,
-            `<strong>Menjawab Fil-Hukm:</strong> Faedah <em>dharuriyyah</em> tolak <em>naqdh</em> (3 batu <em>istijmar</em> “tak didahului maksiat” menolak <em>naqdh</em> rajam); faedah <em>ghair dharuriyyah</em> mendekatkan <em>far'</em> (kata “fardhu” mendekatkan salat Jumat ke Zhuhur) ${gw(130)}.`,
-            `<strong>Menjawab Fil-Far':</strong> Kebolehan <em>al-fardh</em> pada sebagian kasus sengketa (nikah tak sekufu' &amp; pembebasan budak penggadai miskin) lalu menarik sisa kasus lewat <em>la qa'ila bil-farq</em> ${bm(287)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Bayan al-Munasabah aw Jalur Syabah (Menjawab Fil-Washf)`,
+              `Membuktikan keserasian hakiki sifat yang diajukan, atau menegaskan bahwa dalil memakai jalur <em>qiyas syabah</em>.`,
+              `Wudhu adalah <strong>thaharah</strong>, maka wajib niat seperti tayammum.`,
+              `Sifat <em>thaharah</em> semata tidak memiliki pengaruh/keserasian (<em>'adam at-ta'tsir fil-washf</em>) terhadap kewajiban niat!`,
+              `Yang dimaksud adalah <em>thaharah hukmiyyah</em> (ibadah pengangkat hadats) yang serasi dengan niat pembeda dari rutinitas adat, atau sah ditempuh melalui <em>qiyas syabah</em>.`,
+              [gw(129)]
+            ),
+            methodBlock(
+              `Ta'addud al-'Ilal aw Tabdil al-Ashl (Menjawab Fil-Ashl)`,
+              `Berpegang pada bolehnya dua illat di satu asal, atau memindahkan <em>ashl</em> ke kasus yang murni illatnya.`,
+              `Jual beli barang gaib <strong>tidak terlihat (<em>ghair mar'i</em>)</strong>, maka batal seperti menjual burung di udara.`,
+              `Di asal, burung di udara batal karena <strong>tidak mampu diserahkan (<em>'ajz 'anit-taslim</em>)</strong> meski terlihat jelas!`,
+              `Menurut <em>al-ashahh</em>, satu hukum asal boleh memiliki dua illat sekaligus (<em>ta'addud al-'ilal</em>); atau aku ganti <em>ashl</em> ke barang tertutup dalam karung yang mampu diserahkan namun tetap batal karena tidak terlihat.`,
+              [gw(129), bm(285)]
+            ),
+            methodBlock(
+              `Bayan al-Fa'idah adh-Dharuriyyah (Menjawab Fil-Hukm — Penolak Naqdh)`,
+              `Menjelaskan bahwa batasan (<em>qayd</em>) tersebut wajib disebut sebagai faedah darurat agar illat tidak terkena <em>naqdh</em>.`,
+              `<em>Istijmar</em> adalah ibadah terkait batu yang <strong>tidak didahului maksiat</strong>, maka butuh 3 batu seperti melempar jamrah.`,
+              `Qayd “tidak didahului maksiat” tidak punya pengaruh apa pun pada hitungan batu!`,
+              `Qayd tersebut wajib disebut sebagai <strong>faedah darurat</strong> untuk menolak <em>naqdh</em> oleh hukum rajam (yang juga ibadah terkait batu namun didahului maksiat).`,
+              [gw(129)]
+            ),
+            methodBlock(
+              `Bayan al-Fa'idah li-Taqrib al-Far' (Menjawab Fil-Hukm — Pendekatan)`,
+              `Menjelaskan bahwa sifat disebut demi faedah non-darurat untuk mempererat kemiripan cabang dengan asal.`,
+              `Salat Jumat adalah <strong>salat fardhu</strong>, maka sah tanpa izin Imam seperti salat Zhuhur.`,
+              `Qayd “fardhu” tidak berpengaruh, sebab salat sunnah pun sah tanpa izin Imam!`,
+              `Kata “fardhu” disebut demi <strong>faedah <em>taqrib</em></strong> agar kemiripan antara cabang (Jumat) dan asal (Zhuhur) semakin erat sebagai sesama salat fardhu.`,
+              [gw(130)]
+            ),
+            methodBlock(
+              `Al-Fardh / Takhshish Ba'dh Shuwar an-Niza' (Menjawab Fil-Far')`,
+              `Memfokuskan argumen pada sebagian kasus sengketa (<em>al-fardh</em>, boleh mutlak menurut <em>al-ashahh</em>), lalu menarik sisa kasus kepadanya.`,
+              `Wanita yang menikahkan dirinya dengan pria <strong>tidak sekufu'</strong> batal nikahnya sebagaimana jika dinikahkan walinya ke non-sekufu'.`,
+              `Qayd “tidak sekufu'” terlalu sempit (<em>'adam at-ta'tsir fil-far'</em>), karena kau juga membatalkan nikah tanpa wali yang sekufu'!`,
+              `Memfokuskan dalil pada sebagian kasus sengketa (<strong>al-fardh</strong>) hukumnya boleh mutlak menurut <em>al-ashahh</em>, lalu kasus sekufu' ditarik kepadanya melalui kaidah <em>la qa'ila bil-farq</em> (tak ada ulama yang membedakannya).`,
+              [gw(130), bm(287)]
+            )
+          ]
         },
         {
-          id: 'q5', title: `Al-Qalb`, chips: [gw(130), gw(131), bm(289), bm(294), bm(297)],
+          id: 'q5', short: `Al-Qalb`, title: `Al-Qalb (Membalik Dalil Mustadill)`, chips: [gw(130), gw(131), bm(294), bm(295), bm(297)],
           ar: `«وَمِنْهَا الْقَلْبُ، وَهُوَ فِي الْأَصَحِّ دَعْوَى أَنَّ مَا اسْتَدَلَّ بِهِ وَصَحَّ عَلَيْهِ فِي الْمَسْأَلَةِ، فَيُمْكِنُ مَعَهُ تَسْلِيمُ صِحَّتِهِ. فَهُوَ مَقْبُولٌ فِي الْأَصَحِّ: مُعَارَضَةٌ عِنْدَ التَّسْلِيمِ، قَادِحٌ عِنْدَ عَدَمِهِ.»`,
-          tr: `Di antaranya ialah Al-Qalb, yakni klaim lawan bahwa dalil sahih pendebat justru menjadi hujjah atasnya sendiri. Ia menjadi mu'aradhah bila dalil diakui, dan menjadi qadih bila tidak diakui.`,
+          tr: `Di antaranya ialah Al-Qalb, yakni klaim lawan bahwa dalil sahih pendebat justru menjadi hujjah atasnya sendiri. Ia diterima menurut al-ashahh: berstatus mu'aradhah saat dalil diakui, dan qadih saat tidak diakui.`,
           uraian: vList([
-            `<strong>Empat Pola Qalb:</strong> <em>Tash-hih sharihan</em> (<em>bai' fudhuli</em>); <em>tash-hih dhimnan</em> (i'tikaf vs Arafah); <em>ibthal sharihan</em> (usap kepala 1/4); <em>ibthal iltizaman</em> (jual beli barang gaib vs nikah gaib). Ditambah <strong>Qalb al-Musawah</strong> (wudhu vs najis; talak <em>mukrah</em>), <strong>Qalb dalam Nash</strong> (waris <em>khal</em>), dan <strong>Qalb ad-Daur</strong> (zhihar dzimmi).`
-          ]) + dialog([
-            ['Mustadill (Hanafi)', 'd-m', 'tm', `Wudhu ialah bersuci dengan <strong>benda cair</strong>, maka tak wajib niat seperti najis.`],
-            ['Mu\'taridh (Qalb al-Musawah)', 'd-c', 'tc', `Samakan benda padat (tayammum) &amp; cair (wudhu) seperti najis! Karena tayammum wajib niat, wudhu juga wajib niat!`]
+            `<strong>Empat Pola Qalb:</strong> Membenarkan mazhab lawan secara eksplisit (<em>tash-hih sharihan</em>) atau tersirat (<em>dhimnan</em>); membatalkan mazhab pendebat secara eksplisit (<em>ibthal sharihan</em>) atau kelaziman (<em>iltizaman</em>).`,
+            `<strong>Varian Khusus:</strong> <em>Qalb al-Musawah</em> (penyamaan dua hal), <em>Qalb dalam Nash</em> (waris <em>khal</em>), dan <em>Qalb ad-Daur</em> (membalik hukum menjadi illat).`
           ]),
-          jawab: vList([
-            `<strong>At-Tarjih (Bila Status Mu'aradhah):</strong> Mengunggulkan dalil dengan <em>murajjih</em> eksternal pada kasus i'tikaf vs Arafah ${gw(130)}.`,
-            `<strong>Serang Balik dengan 'Adam at-Ta'tsir &amp; Fasad al-Wadh':</strong> Pada <em>bai' fudhuli</em>, ketiadaan kewenangan tak mungkin jadi sebab sahnya akad ${bm(294)}.`,
-            `<strong>Man', Naqdh, atau Farq di Ashl:</strong> Pembelian <em>fudhuli</em> tetap batal bagi yang disebut namanya, beda dari penjualan barang orang lain ${gw(130)}.`,
-            `<strong>Tolak Qalb al-Musawah (Ibnu Kajj):</strong> Qiyas menetapkan hukum syar'i yang sama bukan “penyamaan abstrak” ${bm(295)}.`,
-            `<strong>Jawab Qalb ad-Daur dengan Hakikat Amarah:</strong> Pada zhihar dzimmi, illat syar'i hanyalah tanda pengenal sehingga dua hukum boleh saling menjadi tanda ${bm(297)}.`
-          ])
+          methods: [
+            methodBlock(
+              `At-Tarjih (Mengunggulkan Dalil saat Qalb Berstatus Mu'aradhah)`,
+              `Jika lawan mengakui kesahihan dalil sehingga <em>qalb</em> berstatus <em>mu'aradhah</em>, pendebat mengunggulkan dalilnya dengan <em>murajjih</em> eksternal.`,
+              `(Hanafi) I'tikaf hanyalah berdiam diri (<em>lubts</em>), maka tidak menjadi ibadah mandiri tanpa puasa seperti wuquf di Arafah.`,
+              `(Syafi'i — <em>Qalb Dhimnan</em>) Justru karena <em>lubts</em> seperti wuquf di Arafah, maka tidak disyaratkan puasa!`,
+              `Karena <em>qalb</em> ini berstatus <em>mu'aradhah</em>, aku mengunggulkan dalilku lewat <em>tarjih</em> eksternal seperti riwayat hadis yang mengaitkan i'tikaf dengan puasa serta prinsip kehati-hatian ibadah.`,
+              [gw(130), bm(294)]
+            ),
+            methodBlock(
+              `Qadh fil-Qalb bi-'Adam at-Ta'tsir aw Fasad al-Wadh' (Menyerang Balik Qalb)`,
+              `Membuktikan bahwa pembalikan yang dilakukan lawan justru merusak keserasian hukum atau menyalahi fakta di asal.`,
+              `(Syafi'i) Penjualan <em>fudhuli</em> adalah akad tanpa kewenangan/izin, maka batal seperti pembelian <em>fudhuli</em> atas nama orang lain.`,
+              `(Hanafi — <em>Qalb Sharihan</em>) Justru karena akad tanpa kewenangan, maka sah seperti pembelian <em>fudhuli</em> yang sah bagi diri pelaku!`,
+              `<em>Qalb</em>-mu terkena <em>'adam at-ta'tsir</em> dan <em>fasad al-wadh'</em> karena ketiadaan izin menuntut batal bukan sah; lagipula pembelian <em>fudhuli</em> tetap batal bagi pemilik yang disebut namanya.`,
+              [gw(130), bm(294)]
+            ),
+            methodBlock(
+              `Man' Qalb al-Musawah (Menolak Prinsip Qalb Penyamaan)`,
+              `Menolak <em>qalb</em> yang menyamakan dua benda tanpa hukum syar'i yang sama (sesuai khilaf Ibnu Kajj &amp; al-Baqillani).`,
+              `(Hanafi) Wudhu adalah bersuci dengan benda cair, maka tidak wajib niat seperti menghilangkan najis.`,
+              `(Syafi'i — <em>Qalb al-Musawah</em>) Maka benda padat (tayammum) dan benda cair (wudhu) harus sama hukum niatnya seperti najis; karena tayammum wajib niat, wudhu pun wajib!`,
+              `Menurut Ibnu Kajj dan al-Baqillani, <em>qalb al-musawah</em> tertolak karena “kesamaan abstrak” bukan hukum syar'i; pada najis hukumnya peniadaan (<em>nafy</em>), sedangkan di cabang kau menarik penetapan (<em>itsbat</em>).`,
+              [gw(131), bm(295)]
+            ),
+            methodBlock(
+              `Bayan Kaunil-'Illah Amarah (Menjawab Qalb ad-Daur)`,
+              `Menjelaskan bahwa illat syar'i hanyalah tanda pengenal (<em>amarah</em>), bukan sebab hakiki, sehingga tidak memicu lingkaran setan (<em>daur</em>).`,
+              `(Syafi'i) Zhihar kafir dzimmi sah karena talaknya sah, seperti Muslim.`,
+              `(Hanafi — <em>Qalb ad-Daur</em>) Pada Muslim bukan zhiharnya sah karena talak, justru talaknya sah karena zhiharnya sah!`,
+              `Illat syar'i hanyalah <strong>tanda pengenal (<em>amarah</em>)</strong>; tidak ada halangan dua hukum saling menjadi tanda bagi satu sama lain (jawaban al-Baji &amp; Qadhi Abu ath-Thayyib).`,
+              [bm(297)]
+            )
+          ]
         },
         {
-          id: 'q6', title: `Al-Qaul bil-Mujab`, chips: [gw(131), gw(132), bm(301), bm(302)],
+          id: 'q6', short: `Qaul bil-Mujab`, title: `Al-Qaul bil-Mujab`, chips: [gw(131), gw(132), bm(301), bm(302)],
           ar: `«وَمِنْهَا الْقَوْلُ بِالْمُوجَبِ، وَهُوَ تَسْلِيمُ الدَّلِيلِ مَعَ بَقَاءِ النِّزَاعِ... وَرُبَّمَا سَكَتَ الْمُسْتَدِلُّ عَنْ مُقَدِّمَةٍ غَيْرِ مَشْهُورَةٍ مَخَافَةَ الْمَنْعِ فَيَرِدُ الْقَوْلُ بِالْمُوجَبِ.»`,
-          tr: `Di antaranya ialah Al-Qaul bil-Mujab, yakni mengakui konsekuensi dalil sambil mempertahankan titik sengketa. Kadang pendebat diam dari premis minor tak masyhur sehingga terkena sanggahan ini.`,
+          tr: `Di antaranya ialah Al-Qaul bil-Mujab, yakni mengakui konsekuensi dalil sambil mempertahankan titik sengketa. Kadang pendebat diam dari premis minor tak masyhur karena khawatir ditolak sehingga terkena sanggahan ini.`,
           uraian: vList([
-            `<strong>Tiga Pola:</strong> Membatalkan sangkaan pijakan lawan (qishash <em>mutsaqqal</em>); redaksi umum (zakat kuda lomba); dan mendiamkan premis minor (wudhu/ghusl <em>qurbah</em>).`
-          ]) + dialog([
-            ['Mustadill', 'd-m', 'tm', `Pembunuhan <em>mutsaqqal</em> tak menafikan qishash seperti membakar.`],
-            ['Mu\'taridh (Qaul bil-Mujab)', 'd-c', 'tc', `Kami terima tak menafikan, tapi belum tentu <strong>mewajibkan</strong> qishash!`]
+            `<strong>Hakikat:</strong> Lawan menerima mentah-mentah kesimpulan dalil pendebat, lalu berkata: “Benar, tetapi sengketa kita tetap belum selesai!”`,
+            `<strong>Tiga Pemicu Utama:</strong> Membatalkan sangkaan pijakan lawan, redaksi terlalu umum, dan mendiamkan premis minor (<em>ash-shughra</em>).`
           ]),
-          jawab: vList([
-            `<strong>Bayan Luzum Mahall an-Niza':</strong> Gugurnya penghalang alat otomatis melazimkan qishash karena faktor penuntutnya (<em>muqtadhi</em>: pembunuhan sengaja aniaya) sudah tegak ${bm(302)}.`,
-            `<strong>Bayan anna an-Niza' fima Abthalahu:</strong> Membuktikan sengketa jual beli barang gaib memang pada sahnya akad, dan illat kuda menuntut zakat <em>'ain</em> (bukan perdagangan) ${bm(301)}.`,
-            `<strong>Menegaskan &amp; Membuktikan Premis Minor:</strong> Menegaskan bahwa wudhu dan mandi wajib adalah <em>qurbah</em>, sehingga wajib niat ${gw(132)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Bayan Luzum Mahall an-Niza' (Konsekuensi Dalil Melazimkan Sengketa)`,
+              `Membuktikan bahwa gugurnya penghalang secara otomatis melazimkan tegaknya hukum yang diperselisihkan.`,
+              `(Syafi'i) Perbedaan alat bunuh (<em>mutsaqqal</em>) tidak menghalangi qishash, seperti perbedaan cara membunuh.`,
+              `(Hanafi) Kami terima tidak menghalangi qishash, tetapi tidak menghalangi belum tentu <strong>mewajibkan</strong> qishash!`,
+              `Pembahasan gugurnya penghalang (<em>mani'</em>) hanya tegak ketika faktor penuntutnya (<em>muqtadhi</em>: pembunuhan sengaja aniaya) telah ada; maka gugurnya penghalang otomatis melazimkan qishash.`,
+              [gw(131), bm(302)]
+            ),
+            methodBlock(
+              `Bayan anna an-Niza' fima Abthalahu (Membuktikan Fokus Sengketa)`,
+              `Membuktikan melalui objek qiyas atau kesepakatan awal bahwa titik itulah persis objek sengketa.`,
+              `(Hanafi) Kuda dipakai untuk lomba, maka wajib zakat seperti unta.`,
+              `(Syafi'i) Kami terima wajib zakatnya dalam <strong>zakat perdagangan</strong>, bukan zakat <em>'ain</em>!`,
+              `Qiyas ke unta (yang merupakan zakat <em>'ain</em>) beserta kesepakatan awal sengketa membuktikan bahwa hukum yang ditetapkan khusus zakat <em>'ain</em>, bukan perdagangan.`,
+              [bm(301)]
+            ),
+            methodBlock(
+              `At-Tashrih bil-Muqaddimah ash-Shughra (Menegaskan Premis Minor)`,
+              `Langsung menyebutkan dan membuktikan premis minor yang sebelumnya didiamkan agar celah sanggahan tertutup.`,
+              `(Syafi'i) Setiap ibadah <em>qurbah</em> wajib niat seperti salat.`,
+              `(Hanafi) Benar setiap <em>qurbah</em> wajib niat, tetapi belum tentu wudhu wajib niat!`,
+              `Aku tegaskan dan buktikan premis minornya: <strong>wudhu dan mandi wajib adalah <em>qurbah</em></strong> (ibadah berpahala yang tak murni dinalar), maka keduanya wajib niat.`,
+              [gw(132)]
+            )
+          ]
         },
         {
-          id: 'q7', title: `Celaan Munasabah, Ifdha', Indhibath, & Zhuhur`, chips: [gw(132)],
+          id: 'q7', short: `Celaan Munasib`, title: `Celaan Munasabah, Ifdha', Indhibath, & Zhuhur`, chips: [gw(132)],
           ar: `«وَمِنْهَا الْقَدْحُ فِي الْمُنَاسَبَةِ، وَفِي صَلَاحِيَةِ إِفْضَاءِ الْحُكْمِ إِلَى الْمَقْصُودِ، وَفِي الِانْضِبَاطِ، وَفِي الظُّهُورِ؛ وَجَوَابُهُ بِالْبَيَانِ.»`,
           tr: `Di antaranya ialah celaan pada keserasian, daya antar hukum ke tujuan, keterukuran, dan kejelasan sifat; seluruhnya dijawab dengan al-bayan (pembuktian).`,
-          uraian: dialog([
-            ['Mu\'taridh (Empat Celaan)', 'd-c', 'tc', `Menyendiri ibadah meluputkan maslahat nikah; haram permanen mertua memicu syahwat; <em>masyaqqah</em> tak terukur; ridha akad bersifat batin.`]
+          uraian: vList([
+            `<strong>Objek Sanggahan:</strong> Menyerang salah satu dari empat syarat inti sifat <em>munasib</em>: keserasian maslahat, kelayakan mengantar ke tujuan, keterukuran, dan kejelasan lahiriah.`
           ]),
-          jawab: vList([
-            `<strong>Bayan Rujhan al-Mashlahah (Munasabah):</strong> <em>Takhalli lil-'ibadah</em> menjaga agama (<em>hifzh ad-din</em>), yang lebih unggul dari <em>hifzh an-nasl</em> dalam nikah ${gw(132)}.`,
-            `<strong>Bayan al-Ifdha' (Daya Antar):</strong> Pengharaman permanen mahram <em>mushaharah</em> menutup total pintu harapan (<em>sadd bab ath-thama'</em>) sebagaimana ibu kandung ${gw(132)}.`,
-            `<strong>Ar-Rabth bidh-Dhabith (Indhibath):</strong> Mengikat <em>masyaqqah</em> yang relatif dengan patokan terukur syar'i, yaitu <strong>safar</strong> ${gw(132)}.`,
-            `<strong>Bayan azh-Zhuhur (Kejelasan):</strong> Menampakkan kerelaan batin (<em>ridha</em>) melalui indikator lahiriah, yaitu <strong>shighah</strong> ijab-qabul ${gw(132)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Bayan Rujhan al-Mashlahah (Menjawab Celaan Al-Munasabah)`,
+              `Membuktikan bahwa maslahat yang diraih lebih unggul daripada mafsadah atau maslahat lain yang terluput.`,
+              `Menyendiri untuk beribadah (<em>at-takhalli lil-'ibadah</em>) lebih utama daripada menikah demi penyucian jiwa.`,
+              `Mencela <em>munasabah</em>-nya: hal itu justru meluputkan maslahat besar seperti keturunan, menundukkan pandangan, dan meredam syahwat!`,
+              `Maslahat penyucian jiwa termasuk <strong>hifzh ad-din (menjaga agama)</strong>, yang secara hirarki maqashid lebih unggul daripada <em>hifzh an-nasl</em> (menjaga keturunan).`,
+              [gw(132)]
+            ),
+            methodBlock(
+              `Bayan al-Ifdha' ilal-Maqshud (Menjawab Celaan Shalahiyyat al-Ifdha')`,
+              `Menjelaskan mekanisme logis dan psikologis bagaimana hukum benar-benar mengantar pada tujuan syariat.`,
+              `Pengharaman permanen mahram perkawinan (<em>mushaharah</em>) disyariatkan untuk mencegah perzinaan.`,
+              `Mencela daya antarnya: larangan justru sering memicu rasa penasaran nafsu terhadap hal terlarang!`,
+              `Pengharaman permanen menutup total pintu harapan menikah (<em>sadd bab ath-thama'</em>), sehingga syahwat padam dengan sendirinya sebagaimana terhadap ibu kandung.`,
+              [gw(132)]
+            ),
+            methodBlock(
+              `Bayan al-Indhibath aw al-Ihalah iladh-Dhabith (Menjawab Celaan Al-Indhibath)`,
+              `Mengikat hikmah yang relatif dan berubah-ubah pada patokan lahiriah yang terukur secara syar'i (<em>mazhinnah</em>).`,
+              `Musafir mendapat rukhshah qashar salat karena adanya <em>masyaqqah</em> (kesulitan).`,
+              `Mencela keterukurannya: <em>masyaqqah</em> itu relatif dan berbeda-beda antara orang kuat dan lemah!`,
+              `Syariat mengikat <em>masyaqqah</em> tersebut pada patokan terukur yang jelas (<em>dhabith / mazhinnah</em>), yaitu <strong>jarak perjalanan safar qashar</strong>.`,
+              [gw(132)]
+            ),
+            methodBlock(
+              `Bayan azh-Zhuhur bi-Shifah Zhahirah (Menjawab Celaan Azh-Zhuhur)`,
+              `Menunjuk indikator lahiriah yang tampak jelas sebagai wakil dari sifat batin yang samar.`,
+              `Jual beli sah karena adanya <strong>kerelaan (<em>ridha</em>)</strong> kedua pihak.`,
+              `Mencela kejelasannya: <em>ridha</em> adalah urusan hati yang batin dan samar (<em>khafi</em>)!`,
+              `Kerelaan batin ditampakkan melalui indikator lahiriah yang jelas dan terukur, yaitu <strong>shighah ijab-qabul</strong>.`,
+              [gw(132)]
+            )
+          ]
         },
         {
-          id: 'q8', title: `Al-Farq (Pembedaan Asal & Cabang)`, chips: [gw(132), bm(316), bm(317), bm(339)],
+          id: 'q8', short: `Al-Farq`, title: `Al-Farq (Pembedaan Asal & Cabang)`, chips: [gw(132), gw(118), bm(316), bm(317), bm(339)],
           ar: `«وَمِنْهَا الْفَرْقُ، وَالْأَصَحُّ أَنَّهُ مُعَارَضَةٌ بِإِبْدَاءِ قَيْدٍ فِي عِلِّيَّةِ الْأَصْلِ، أَوْ مَانِعٍ فِي الْفَرْعِ، أَوْ بِهِمَا؛ وَأَنَّهُ قَادِحٌ وَجَوَابُهُ بِالْمَنْعِ.»`,
           tr: `Di antaranya ialah Al-Farq, yakni mu'aradhah dengan memunculkan batasan pada illat asal, penghalang pada cabang, atau keduanya sekaligus. Ia mencederai dan dijawab dengan al-man'.`,
-          uraian: dialog([
-            ['Mu\'taridh (Al-Farq)', 'd-c', 'tc', `Illat tayammum ialah bersuci <strong>dengan debu</strong> (qayd asal); dan pada qishash dzimmi, <strong>keislaman</strong> ialah <em>mani'</em> cabang!`]
+          uraian: vList([
+            `<strong>Hakikat:</strong> Lawan memutus persamaan asal dan cabang dengan menyebut <em>qayd</em> tambahan di asal, <em>mani'</em> di cabang, atau keduanya sekaligus.`,
+            `<strong>Ta'addud al-Ushul:</strong> Jika pendebat mengajukan banyak asal lalu lawan membedakan semuanya, menurut <em>al-aujah</em> pendebat wajib membela seluruh asal tersebut.`
           ]),
-          jawab: vList([
-            `<strong>Al-Man' atas Qayd Asal / Mani' Far':</strong> Menolak “debu” sebagai bagian illat tayammum &amp; menolak “keislaman” sebagai penghalang qishash ${gw(132)}.`,
-            `<strong>Man' Wujud al-Fariq:</strong> Menolak keberadaan sifat <em>makil</em> pada kacang <em>jauz</em> ${gw(118)}.`,
-            `<strong>Ilgha' al-Fariq via Ima' Nash atau Ashl Ketiga:</strong> Menggugurkan kelaki-lakian pada wanita murtad lewat <span class="ar-in">«مَنْ بَدَّلَ دِينَهُ فَاقْتُلُوهُ»</span>, atau ganti <em>ashl</em> ketiga pada semangka ${bm(339)}.`,
-            `<strong>Mencacat Furuq Fasidah:</strong> Membedakan budak Habasyi vs Turki dengan warna kulit, Ma'iz, atau alasan asal disepakati vs cabang diperselisihkan ${bm(316)}.`,
-            `<strong>At-Tarjih Maslak Jami':</strong> Mengunggulkan <em>jami'</em> dengan <em>maslak</em> lebih kuat ${bm(317)}.`,
-            `<strong>Hukum Ta'addud al-Ushul:</strong> Jika lawan membedakan semua <em>ashl</em>, pendebat wajib membela seluruh <em>ashl</em> (<em>al-aujah</em>) ${gw(132)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Al-Man' li-I'tibar al-Fariq (Menolak Pembeda sebagai Bagian Illat/Mani')`,
+              `Jawaban pokok <em>Lubb al-Ushul</em>: menolak status sifat pembeda yang diajukan lawan sebagai bagian illat asal atau penghalang cabang.`,
+              `(Syafi'i) Wudhu adalah bersuci dari hadats, maka wajib niat seperti tayammum.`,
+              `(Hanafi) Di tayammum illatnya adalah bersuci <strong>dengan debu</strong>, berbeda dari wudhu!`,
+              `Aku menolak “debu” sebagai bagian illat kewajiban niat; illatnya murni ibadah pengangkat hadats.`,
+              [gw(132)]
+            ),
+            methodBlock(
+              `Man' Wujud al-Fariq (Menolak Keberadaan Sifat Pembeda)`,
+              `Membuktikan bahwa sifat pembeda yang diklaim lawan sebenarnya tidak terwujud pada objek yang dibahas.`,
+              `(Syafi'i) Kacang <em>jauz</em> ribawi seperti gandum karena sama-sama <em>thu'm</em>.`,
+              `(Hanafi) Gandum ditakar (<em>makil</em>), berbeda dari kacang <em>jauz</em>!`,
+              `Aku menolak sifat <em>makil</em> sebagai pembeda yang tetap berlaku pada komoditas tersebut (karena adat zaman Nabi ﷺ menimbang atau menghitungnya).`,
+              [gw(118)]
+            ),
+            methodBlock(
+              `Ilgha' al-Fariq bi-Ima' an-Nashsh aw Tabdil al-Ashl (Menggugurkan Pembeda)`,
+              `Menggugurkan sifat pembeda lewat indikasi nash umum atau dengan menunjuk asal ketiga.`,
+              `(Syafi'i) Wanita murtad dihukum mati seperti pria murtad.`,
+              `(Hanafi) Di pria ada sifat <strong>kelaki-lakian (<em>rujuliyyah</em>)</strong> yang berpotensi memerangi kaum muslimin!`,
+              `Sifat <em>rujuliyyah</em> gugur oleh <em>ima'</em> hadis umum <span class="ar-in">«مَنْ بَدَّلَ دِينَهُ فَاقْتُلُوهُ»</span> yang mengaitkan hukum semata pada sifat murtad.`,
+              [bm(339)]
+            ),
+            methodBlock(
+              `Ibthal al-Furuq al-Fasidah (Membatalkan Pembeda Batil/Thardi)`,
+              `Menunjukkan bahwa pembeda lawan termasuk jenis <em>furuq fasidah</em> yang tidak memiliki pengaruh hukum.`,
+              `(Syafi'i) Harta anak kecil wajib dizakati seperti harta orang baligh demi kebutuhan fakir miskin.`,
+              `(Hanafi) Baligh disepakati ijma', sedangkan anak kecil diperselisihkan!`,
+              `Membedakan semata karena “asal disepakati sedangkan cabang diperselisihkan” adalah <strong>farq fasid</strong>—jika dibenarkan, seluruh qiyas di dunia akan batal.`,
+              [bm(316)]
+            ),
+            methodBlock(
+              `At-Tarjih & Pembelaan Ta'addud al-Ushul (Mengunggulkan Jami')`,
+              `Jika sifat pembeda lawan sama-sama layak, pendebat mengunggulkan <em>jami'</em>-nya lewat <em>tarjih</em> (dan membela semua asal jika berbilang).`,
+              `(Hanafi) Muslim membunuh kafir dzimmi wajib diqishash karena membunuh jiwa <em>ma'shum</em> seperti sesama Muslim.`,
+              `(Syafi'i) <strong>Keislaman pelaku</strong> di cabang adalah <em>mani'</em> qishash!`,
+              `Selain menolak keislaman sebagai <em>mani'</em>, aku mengunggulkan <em>jami'</em> penjagaan nyawa (<em>hifzh an-nafs</em>) lewat <em>tarjih</em>. (Jika memakai banyak asal, seluruhnya wajib dibela menurut <em>al-aujah</em>).`,
+              [gw(132), bm(317)]
+            )
+          ]
         },
         {
-          id: 'q9', title: `Fasad al-Wadh'`, chips: [gw(133), bm(321)],
+          id: 'q9', short: `Fasad al-Wadh'`, title: `Fasad al-Wadh' (Kerusakan Struktur Dalil)`, chips: [gw(133)],
           ar: `«وَمِنْهَا فَسَادُ الْوَضْعِ، بِأَنْ لَا يَكُونَ الدَّلِيلُ صَالِحًا لِتَرْتِيبِ الْحُكْمِ، كَتَلَقِّي التَّخْفِيفِ مِنَ التَّغْلِيظِ، وَالتَّوْسِيعِ مِنَ التَّضْيِيقِ، وَالْإِثْبَاتِ مِنَ النَّفْيِ، وَثُبُوتِ اعْتِبَارِ الْجَامِعِ بِنَصٍّ أَوْ إِجْمَاعٍ فِي نَقِيضِ الْحُكْمِ؛ وَجَوَابُهُ بِتَقْرِيرِ نَفْيِهِ.»`,
           tr: `Di antaranya ialah Fasad al-Wadh', yakni tidak layaknya dalil menyangga hukum klaim (keringanan dari pemberatan, kelonggaran dari penyempitan, penetapan dari peniadaan, dan pengakuan nash/ijma' pada kebalikan hukum); dijawab dengan menetapkan penafiannya.`,
-          uraian: dialog([
-            ['Mu\'taridh (Fasad al-Wadh\')', 'd-c', 'tc', `Pembunuhan sengaja itu kejahatan berat, tak cocok diringankan tanpa kafarat! Dan usap khuf disepakati tak diulang 3x!`]
+          uraian: vList([
+            `<strong>Hakikat:</strong> Struktur pendalilan terbalik dari arah keserasian syariat atau bertentangan dengan pengakuan nash/ijma' atas sifat <em>jami'</em> di hukum kebalikannya.`
           ]),
-          jawab: vList([
-            `<strong>Bayan al-Jihatain:</strong> Pada penundaan zakat, dalil mengandung sisi keringanan (<em>irtifaq</em>) yang selaras dengan kelonggaran ${gw(133)}.`,
-            `<strong>Kifayat at-Taghlizh bil-Qishash:</strong> Pembunuhan sengaja sudah diberatkan secara maksimal dengan qishash ${gw(133)}.`,
-            `<strong>Bayan Mahall at-Tartib:</strong> Pada <em>mu'athah</em>, sahnya disandarkan pada adanya <strong>ridha</strong>; batalnya disandarkan pada <strong>ketiadaan shighah</strong> ${gw(133)}.`,
-            `<strong>Membuktikan Istijmar &amp; Mani' Khuf:</strong> Usap kepala 3x diakui seperti <em>istijmar</em>; khuf tak diulang karena <em>mani'</em> rusaknya kulit ${gw(133)}.`,
-            `<strong>Dalil Khusus &amp; Arah Nash:</strong> Membuktikan dalil khusus pengaruh illat dan meninjau arah makna nash lawan ${bm(321)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Bayan al-Jihatain (Menjelaskan Dua Sisi Tinjauan Dalil)`,
+              `Membuktikan bahwa dalil memiliki dua sisi tinjauan, dan pendebat mengambil sisi yang memang selaras dengan hukumnya.`,
+              `(Hanafi) Zakat wajib demi tolong-menolong menutup kebutuhan, maka boleh ditunda (<em>tarakhi</em>) seperti diyat atas <em>'aqilah</em>.`,
+              `(Syafi'i) Kebutuhan mendesak justru menuntut kesegeraan (<em>faur</em>), bukan kelonggaran (<em>tarakhi</em>)!`,
+              `Dalil mengandung dua sisi: <em>daf' al-hajah</em> (menutup kebutuhan) dan <em>irtifaq</em> (keringanan bagi pembayar); kami meninjau sisi <em>irtifaq</em> yang memang selaras dengan kelonggaran.`,
+              [gw(133)]
+            ),
+            methodBlock(
+              `Kifayat at-Taghlizh bi-Hukm Akhar (Pemberatan Sudah Penuh di Sanksi Lain)`,
+              `Menjelaskan bahwa pemberatan yang dituntut oleh beratnya kejahatan sudah dipenuhi secara maksimal oleh sanksi lain.`,
+              `(Hanafi) Pembunuhan sengaja adalah kejahatan besar, maka tidak wajib kafarat seperti murtad.`,
+              `(Syafi'i) Kejahatan besar menuntut pemberatan, bukan keringanan bebas kafarat!`,
+              `Pembunuhan sengaja sudah diberatkan secara maksimal dengan <strong>hukuman qishash</strong>, sehingga tidak diberatkan lagi dengan kafarat.`,
+              [gw(133)]
+            ),
+            methodBlock(
+              `Bayan Mahall at-Tartib (Meluruskan Sandaran Itsbat vs Nafy)`,
+              `Meluruskan bahwa hukum penetapan (<em>itsbat</em>) disandarkan pada sifat wujud, bukan pada sifat ketiadaan.`,
+              `(Hanafi/Maliki) Jual beli <em>mu'athah</em> barang besar sah tanpa <em>shighah</em> disertai kerelaan (<em>ridha</em>).`,
+              `(Syafi'i) Memetik penetapan (sah) dari peniadaan (tanpa <em>shighah</em>) itu terbalik!`,
+              `Sahnya akad disandarkan pada <strong>adanya kerelaan (<em>ridha</em>)</strong>, bukan pada ketiadaan <em>shighah</em>. (Demikian pula batalnya <em>mu'athah</em> disandarkan pada ketiadaan <em>shighah</em>).`,
+              [gw(133)]
+            ),
+            methodBlock(
+              `Bayan I'tibar al-Jami' wa Wujud al-Mani' (Pengakuan Jami' & Mani' di Asal Lawan)`,
+              `Membuktikan pengakuan <em>jami'</em> pada hukum klaim sekaligus menjelaskan adanya penghalang di asal lawan.`,
+              `(Syafi'i) Mengusap kepala adalah <em>mash</em> (usapan), maka disunnahkan 3 kali seperti <em>istijmar</em>.`,
+              `(Hanafi) Bertentangan dengan ijma' bahwa <em>mash</em> pada khuf tidak diulang 3 kali!`,
+              `Sifat <em>mash</em> diakui untuk pengulangan pada <em>istijmar</em>; adapun tidak diulangnya usapan khuf disebabkan oleh <strong>mani'</strong>, yakni air merusak kulit khuf.`,
+              [gw(133)]
+            )
+          ]
         },
         {
-          id: 'q10', title: `Fasad al-I'tibar`, chips: [gw(133), bm(319)],
+          id: 'q10', short: `Fasad al-I'tibar`, title: `Fasad al-I'tibar (Menyelisihi Nash / Ijma')`, chips: [gw(133), bm(319)],
           ar: `«وَمِنْهَا فَسَادُ الِاعْتِبَارِ، بِأَنْ يُخَالِفَ نَصًّا أَوْ إِجْمَاعًا؛ وَلَهُ تَقْدِيمُهُ عَلَى الْمُنُوعِ وَتَأْخِيرُهُ عَنْهَا؛ وَجَوَابُهُ كَالطَّعْنِ فِي سَنَدِهِ، وَالْمُعَارَضَةِ، وَمَنْعِ الظُّهُورِ، وَالتَّأْوِيلِ.»`,
-          tr: `Di antaranya ialah Fasad al-I'tibar, yakni dalil menyelisihi nash atau ijma'. Dijawab dengan mencela sanad, mu'aradhah nash, menolak zhuhur, dan ta'wil.`,
-          uraian: dialog([
-            ['Mu\'taridh (Fasad al-I\'tibar)', 'd-c', 'tc', `Qiyas larangan pinjam hewan menabrak hadis Abu Rafi' bahwa Nabi ﷺ meminjam unta muda (<em>bakr</em>)!`]
+          tr: `Di antaranya ialah Fasad al-I'tibar, yakni dalil menyelisihi nash atau ijma'. Dijawab dengan mencela sanad, mu'aradhah nash, menolak zhuhur, ta'wil, dan al-qaul bil-mujab.`,
+          uraian: vList([
+            `<strong>Hakikat:</strong> Dalil qiyas bertabrakan langsung dengan teks Al-Qur'an, Sunnah, atau ijma' yang sah. Boleh diajukan sebelum maupun sesudah <em>munu'</em>.`
           ]),
-          jawab: vList([
-            `<strong>Ath-Tha'n fis-Sanad / Tolak Klaim Ijma':</strong> Menunjukkan hadis <em>mursal/dha'if</em> atau khilaf pada klaim ijma' Ali RA memandikan Fatimah RA ${gw(133)}.`,
-            `<strong>Mu'aradhah bi-Nashsh Akhar:</strong> Melawan QS. al-Ahzab: 35 dengan hadis <span class="ar-in">«لَا صِيَامَ لِمَنْ لَمْ يُبَيِّتِ الصِّيَامَ»</span> ${gw(133)}.`,
-            `<strong>Man' azh-Zhuhur:</strong> Menolak kejelasan dalalah nash lawan (QS. al-Ahzab: 35 hanya pujian global) ${gw(133)}.`,
-            `<strong>At-Ta'wil bi-Dalil:</strong> Hanafiyyah men-<em>ta'wil</em> hadis unta muda Abu Rafi' sebagai jual beli/kompensasi nilai ${gw(133)}.`,
-            `<strong>Al-Qaul bil-Mujab:</strong> Menerima kesahihan nash namun membuktikan ia tak menyentuh titik sengketa ${bm(319)}.`,
-            `<strong>Tarjih Qiyas 'alan-Nashsh (Sebagian Mazhab):</strong> Sebagian Hanafiyyah/Malikiyyah mengunggulkan qiyas kaidah atas <em>khabar wahid</em> (meski <em>al-ashahh</em> Syafi'iyyah mendahulukan <em>khabar wahid</em> sahih) ${bm(319)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Ath-Tha'n fis-Sanad aw fi Tsubut al-Ijma' (Mencela Sanad / Klaim Ijma')`,
+              `Menunjukkan kelemahan sanad hadis lawan atau membuktikan klaim ijma' tidak sah karena ada ulama yang berselisih.`,
+              `(Hanafi) Suami tidak boleh memandikan jenazah istrinya sebab ikatan nikah putus oleh kematian seperti wanita asing.`,
+              `(Syafi'i) Qiyasmu menabrak ijma' sukuti ketika Ali RA memandikan Fatimah RA!`,
+              `Aku mencela keabsahan klaim ijma' tersebut, karena sebagian sahabat dan tabi'in tetap melarang suami memandikan istrinya.`,
+              [gw(133)]
+            ),
+            methodBlock(
+              `Al-Mu'aradhah bi-Nashsh Akhar (Melawan dengan Nash Lain)`,
+              `Melawan atau mengkhususkan nash yang dibawa lawan dengan nash sahih lain yang lebih tegas.`,
+              `(Syafi'i) Puasa Ramadhan wajib niat malam (<em>tabyit</em>) seperti wajibnya niat di awal salat.`,
+              `(Hanafi) Qiyasmu menabrak keumuman QS. al-Ahzab: 35 <span class="ar-in">«وَالصَّائِمِينَ وَالصَّائِمَاتِ»</span>!`,
+              `Aku melawannya dan mengkhususkan ayat itu dengan hadis sahih <span class="ar-in">«لَا صِيَامَ لِمَنْ لَمْ يُبَيِّتِ الصِّيَامَ مِنَ اللَّيْلِ»</span>.`,
+              [gw(133)]
+            ),
+            methodBlock(
+              `Man' azh-Zhuhur (Menolak Kejelasan Penunjukan Nash)`,
+              `Membuktikan bahwa nash yang dibawa lawan tidak secara zahir menunjuk pada hukum yang diperselisihkan.`,
+              `(Syafi'i) Puasa Ramadhan tidak sah tanpa <em>tabyit</em> niat di malam hari.`,
+              `(Hanafi) Bertentangan dengan keumuman QS. al-Ahzab: 35!`,
+              `Aku menolak <em>zhuhur</em> ayat tersebut, karena konteksnya hanya memuji pahala orang berpuasa secara global, bukan merinci syarat sah niat puasa.`,
+              [gw(133)]
+            ),
+            methodBlock(
+              `At-Ta'wil bi-Dalil (Menakwilkan Nash Lawan)`,
+              `Memalingkan makna zahir nash lawan kepada makna lain yang dimungkinkan dengan dukungan dalil.`,
+              `(Hanafi) Utang hewan (<em>qardh al-hayawan</em>) tidak sah karena sifat hewan berbeda-beda.`,
+              `(Syafi'i) Menabrak hadis Muslim dari Abu Rafi' bahwa Nabi ﷺ meminjam unta muda (<em>bakr</em>) dan mengembalikan unta umur 7 tahun (<em>raba'i</em>)!`,
+              `Kami menakwilkan hadis itu bahwa transaksi tersebut bukan akad <em>qardh</em> biasa, melainkan jual beli/kompensasi nilai atau kekhususan kebijakan Nabi ﷺ.`,
+              [gw(133)]
+            ),
+            methodBlock(
+              `Al-Qaul bil-Mujab & Tarjih al-Qiyas (Khilaf)`,
+              `Menerima nash lawan namun membuktikan ia di luar sengketa, atau (menurut sebagian mazhab) mengunggulkan qiyas kaidah umum atas <em>khabar wahid</em>.`,
+              `(Hanafi) Ganti rugi susu hewan <em>musharrah</em> diukur berdasar harga sesuai qiyas ganti rugi harta.`,
+              `(Syafi'i) Menabrak hadis sahih yang mewajibkan ganti 1 <em>sha'</em> kurma!`,
+              `Sebagian Hanafiyyah mengunggulkan qiyas kaidah umum atas <em>khabar wahid</em> (atau menjawab <em>qaul bil-mujab</em> bila di luar cakupan nash); namun menurut <em>al-ashahh</em> Syafi'iyyah, hadis sahih tetap didahulukan atas qiyas.`,
+              [bm(319)]
+            )
+          ]
         },
         {
-          id: 'q11', title: `Al-Man' & Tujuh Munu' Murattabah`, chips: [gw(134), bm(329), bm(330)],
+          id: 'q11', short: `Al-Man'`, title: `Al-Man' & Tujuh Munu' Murattabah`, chips: [gw(134), bm(329), bm(330)],
           ar: `«وَمِنْهَا مَنْعُ عِلِّيَّةِ الْوَصْفِ، وَتُسَمَّى الْمُطَالَبَةَ... وَمِنَ الْمَنْعِ: مَنْعُ وَصْفِ الْعِلَّةِ... وَمَنْعُ حُكْمِ الْأَصْلِ، وَالْأَصَحُّ أَنَّهُ مَسْمُوعٌ، وَأَنَّ الْمُسْتَدِلَّ لَا يَنْقَطِعُ بِهِ.»`,
-          tr: `Di antaranya ialah penolakan ke-illat-an sifat (al-Muthalabah), penolakan sifat illat, dan penolakan hukum asal (didengar dan tidak langsung membungkam pendebat).`,
-          uraian: dialog([
-            ['Mustadill (Hanafi)', 'd-m', 'tm', `Ijarah ialah akad atas manfaat maka <strong>batal</strong> sebab kematian seperti nikah.`],
-            ['Mu\'taridh (Man\' Hukm al-Ashl)', 'd-c', 'tc', `Nikah tidak batal sebab kematian, melainkan <strong>berakhir (yantahi)</strong>!`]
+          tr: `Di antaranya ialah penolakan ke-illat-an sifat (al-Muthalabah), penolakan sifat illat, dan penolakan hukum asal (didengar dan tidak langsung membungkam pendebat menurut pendapat paling sahih).`,
+          uraian: vList([
+            `<strong>Cakupan:</strong> Meliputi penolakan atas ke-illat-an sifat, batasan sifat illat, hukum asal, hingga 7 penolakan berjenjang (<em>al-munu' as-sab'ah al-murattabah</em>).`
           ]),
-          jawab: vList([
-            `<strong>Man' 'Illiyyah (Al-Muthalabah):</strong> Membuktikan ke-illat-an lewat salah satu dari 10 <em>masalik</em> ${gw(134)}.`,
-            `<strong>Man' Washf al-'Illah:</strong> Membuktikan pengakuan syara' atas kekhususan sifat (jima' Arab Badui) ${gw(134)}.`,
-            `<strong>Man' Hukm al-Ashl (Tiga Cara Ibnu Burhan):</strong> <strong>Tafsir kalam</strong> (“batal” bermakna berakhir pada <em>ijarah</em> vs nikah) ${bm(329)}; <strong>titik sepakat</strong> (tertib rukuk-sujud di salat); dan <strong>naql al-kalam</strong> (membuktikan hadis 7 basuhan &amp; tanah pada anjing sebelum babi) ${bm(330)}.`,
-            `<strong>Tujuh Munu' Murattabah:</strong> Menangkis ketujuhnya berurutan, atau cukup menangkis penolakan terakhir karena enam sebelumnya sudah diberi <em>taslim taqdiri</em> ${gw(134)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Itsbat al-'Illah bi-Maslak (Menjawab Al-Muthalabah)`,
+              `Membuktikan bahwa sifat yang ditolak lawan benar-benar illat melalui salah satu dari 10 <em>masalik al-'illah</em>.`,
+              `(Syafi'i) Apel ribawi seperti gandum karena sama-sama <em>ath-thu'm</em>.`,
+              `(Hanafi) Aku menolak <em>thu'm</em> sebagai illat riba gandum—mana buktinya?`,
+              `Aku buktikan lewat <em>ima'</em> hadis <span class="ar-in">«الطَّعَامُ بِالطَّعَامِ»</span> serta <em>sabr wa taqsim</em> yang menggugurkan <em>kail</em> dan <em>qut</em>.`,
+              [gw(134)]
+            ),
+            methodBlock(
+              `Bayan I'tibar al-Khushushiyyah (Menjawab Man' Washf al-'Illah)`,
+              `Membuktikan pengakuan syariat atas kekhususan batasan sifat yang ditolak lawan.`,
+              `(Syafi'i) Makan/minum sengaja di siang Ramadhan tidak wajib kafarat berat karena illat kafarat khusus <strong>jima'</strong>.`,
+              `(Hanafi) Aku menolak <em>qayd</em> jima'; illatnya adalah mutlak membatalkan puasa (<em>ifthar</em>)!`,
+              `Kekhususan jima' diakui syara' melalui <em>ima'</em> hadis Arab Badui yang mengaitkan perintah memerdekakan budak tepat pada laporan <span class="ar-in">«وَاقَعْتُ أَهْلِي»</span>.`,
+              [gw(134)]
+            ),
+            methodBlock(
+              `Tafsir al-Kalam (Menjawab Man' Hukm al-Ashl Cara 1 — Ibnu Burhan)`,
+              `Menafsirkan redaksi hukum asal sesuai makna yang diakui bersama oleh lawan.`,
+              `(Hanafi) Akad <em>ijarah</em> <strong>batal (<em>yabthul</em>)</strong> sebab kematian seperti akad nikah.`,
+              `(Syafi'i) Aku menolak hukum asal: nikah tidak batal sebab kematian, melainkan <strong>berakhir (<em>yantahi</em>)</strong>!`,
+              `Maksudku dengan “batal” adalah <strong>berakhir kelanjutannya (<em>yartafi' wa la yabqa</em>)</strong>, dan makna itu kau akui berlaku pada nikah.`,
+              [bm(329)]
+            ),
+            methodBlock(
+              `Bayan Mawdhi' Muttafaq 'Alaih (Menjawab Man' Hukm al-Ashl Cara 2 — Ibnu Burhan)`,
+              `Menunjuk bagian tertentu di dalam kasus asal yang hukumnya disepakati bersama.`,
+              `(Syafi'i) Wudhu wajib tertib seperti salat.`,
+              `(Hanafi) Aku menolak tertib di salat, karena 4 sujud yang terlupa boleh diqadha sekaligus di akhir!`,
+              `Aku menunjuk titik yang kita sepakati wajib tertibnya di dalam salat—yakni sujud tidak boleh mendahului rukuk—dan ke situlah wudhu kuqiyaskan.`,
+              [bm(329)]
+            ),
+            methodBlock(
+              `Naql al-Kalam li-Itsbat Hukm al-Ashl (Menjawab Man' Hukm al-Ashl Cara 3)`,
+              `Beralih membuktikan hukum asal lebih dulu dengan nash/ijma', baru menariknya ke cabang.`,
+              `(Syafi'i) Jilatan babi wajib 7 basuhan &amp; tanah seperti jilatan anjing.`,
+              `(Hanafi) Aku menolak hukum asal, karena anjing tidak wajib 7 basuhan!`,
+              `Aku buktikan lebih dulu hukum asal anjing dengan hadis sahih Muslim <span class="ar-in">«فَاغْسِلُوهُ سَبْعًا أُولَاهُنَّ بِالتُّرَابِ»</span>, baru menarik hukumnya ke babi.`,
+              [gw(134), bm(330)]
+            ),
+            methodBlock(
+              `Daf' al-Munu' as-Sab'ah al-Murattabah (Menjawab 7 Penolakan Berurutan)`,
+              `Cukup menangkis penolakan terakhir (karena 6 sebelumnya sudah diberi <em>taslim taqdiri</em>) atau menangkis ketujuhnya berurutan.`,
+              `Mengqiyaskan cabang kepada asal melalui satu sifat illat tertentu.`,
+              `Mengajukan 7 penolakan berjenjang: tolak hukum asal → andaipun tetap, bukan ranah qiyas → ... → andaipun <em>muta'addiyah</em>, ia tidak wujud di cabang!`,
+              `Cukup menangkis penolakan ketujuh (membuktikan wujud illat di cabang) karena enam poin sebelumnya sudah diakui secara andaian (<em>taslim taqdiri</em>), atau menangkis ketujuhnya berurutan.`,
+              [gw(134)]
+            )
+          ]
         },
         {
-          id: 'q12', title: `Ikhtilaf Dhabithai al-Ashl wal-Far'`, chips: [gw(135)],
+          id: 'q12', short: `Ikhtilaf Dhabithain`, title: `Ikhtilaf Dhabithai al-Ashl wal-Far'`, chips: [gw(135)],
           ar: `«وَمِنْهَا اخْتِلَافُ ضَابِطَيِ الْأَصْلِ وَالْفَرْعِ؛ وَجَوَابُهُ بِأَنَّهُ الْقَدْرُ الْمُشْتَرَكُ، أَوْ بِأَنَّ الْإِفْضَاءَ سَوَاءٌ، لَا بِإِلْغَاءِ التَّفَاوُتِ.»`,
           tr: `Di antaranya ialah perbedaan patokan asal dan cabang; dijawab dengan unsur bersama atau kesetaraan daya antar, bukan sekadar mengabaikan perbedaan.`,
-          uraian: dialog([
-            ['Mustadill', 'd-m', 'tm', `Saksi palsu pembunuhan (<em>syuhud az-zur</em>) wajib diqishash seperti pemaksa (<em>mukrih</em>).`],
-            ['Mu\'taridh', 'd-c', 'tc', `Patokan asal adalah <strong>paksaan</strong> sedangkan cabang adalah <strong>kesaksian</strong>—berbeda!`]
+          uraian: vList([
+            `<strong>Catatan Penting:</strong> Jawaban sekadar mengklaim “perbedaan antara keduanya diabaikan (<em>ilgha' at-tafawut</em>)” <strong>tidak sah</strong>, sebab perbedaan terkadang diabaikan (alim-jahil di qishash) namun terkadang diperhitungkan (merdeka-budak).`
           ]),
-          jawab: vList([
-            `<strong>Bayan al-Qadr al-Musytarak:</strong> <em>Jami'</em>-nya ialah unsur bersama terukur secara <em>'urf</em>, yakni <strong>menjadi sebab pembunuhan (at-tasabbub fil-qatl)</strong> ${gw(135)}.`,
-            `<strong>Musawat / Rujhan al-Ifdha':</strong> Daya antar kesaksian palsu terhadap hilangnya nyawa setara—bahkan lebih kuat—dibanding paksaan ${gw(135)}.`,
-            `<strong>Jawaban yang Tidak Sah:</strong> Sekadar mengklaim <em>ilgha' at-tafawut</em> (beda alim-jahil diabaikan, tapi merdeka-budak diperhitungkan).`
-          ])
+          methods: [
+            methodBlock(
+              `Bayan al-Qadr al-Musytarak (Menunjukkan Unsur Bersama)`,
+              `Membuktikan bahwa <em>jami'</em>-nya adalah unsur bersama yang terukur secara adat dan mencakup kedua patokan.`,
+              `(Syafi'i) Saksi palsu dalam vonis hukuman mati (<em>syuhud az-zur</em>) wajib diqishash seperti pemaksa pembunuhan (<em>mukrih</em>).`,
+              `(Hanafi) Patokan (<em>dhabith</em>) di asal adalah <strong>paksaan (<em>ikrah</em>)</strong>, sedangkan di cabang adalah <strong>kesaksian (<em>syahadah</em>)</strong>—keduanya berbeda!`,
+              `<em>Jami'</em>-nya adalah unsur bersama yang terukur secara <em>'urf</em>, yaitu <strong>menjadi sebab hilangnya nyawa (<em>at-tasabbub fil-qatl</em>)</strong>.`,
+              [gw(135)]
+            ),
+            methodBlock(
+              `Bayan Musawat al-Ifdha' aw Rujhanih (Kesetaraan / Keunggulan Daya Antar)`,
+              `Membuktikan bahwa daya antar patokan cabang menuju tujuan syariat setara atau bahkan lebih kuat daripada asal.`,
+              `(Syafi'i) Saksi palsu vonis mati wajib diqishash demi hikmah <em>hifzh an-nafs</em> seperti pemaksa (<em>mukrih</em>).`,
+              `(Hanafi) Paksaan fisik dan ucapan kesaksian berbeda wujud dan sifatnya!`,
+              `Daya antar kesaksian palsu terhadap hilangnya nyawa setara—bahkan lebih kuat karena hakim wajib memutus berdasar kesaksian—dibanding paksaan.`,
+              [gw(135)]
+            )
+          ]
         },
         {
-          id: 'q13', title: `At-Taqsim`, chips: [gw(135), ha(585)],
-          ar: `«وَمِنْهَا التَّقْسِيمُ، وَهُوَ تَرْدِيدُ اللَّفْظِ بَيْنَ أَمْرَيْنِ أَحَدُهُمَا مَمْنُوعٌ، وَالْمُخْتَارُ قَبُولُهُ؛ وَجَوَابُهُ أَنَّ اللَّفْظَ مَوْضُوعٌ وَلَوْ عُرْفًا أَوْ ظَاهِرٌ فِي الْمُرَادِ.»`,
-          tr: `Di antaranya ialah At-Taqsim, yakni memaparkan lafaz di antara dua makna yang salah satunya ditolak; dijawab dengan penetapan makna (bahasa/adat) atau kejelasan zahirnya.`,
-          uraian: dialog([
-            ['Mu\'taridh (At-Taqsim 2 & 3 Makna)', 'd-c', 'tc', `Wudhu bermakna <strong>kebersihan</strong> (ditolak) atau <strong>perbuatan khusus</strong>? Dan wanita <em>'aqilah</em> bermakna berpengalaman, matang, atau akal bawaan?`]
+          id: 'q13', short: `At-Taqsim`, title: `At-Taqsim (Membagi Makna Lafaz Dalil)`, chips: [gw(135), ha(585)],
+          ar: `«وَمِنْهَا التَّقْسِيمُ، وَهُوَ تَرْدِيدُ اللَّفْظِ بَيْنَ أَمْرَيْنِ مَثَلًا عَلَى السَّوَاءِ أَحَدُهُمَا مَمْنُوعٌ، وَالْمُخْتَارُ قَبُولُهُ؛ وَجَوَابُهُ أَنَّ اللَّفْظَ مَوْضُوعٌ وَلَوْ عُرْفًا أَوْ ظَاهِرٌ فِي الْمُرَادِ.»`,
+          tr: `Di antaranya ialah At-Taqsim, yakni memaparkan lafaz di antara dua makna yang setara lalu salah satunya ditolak; dijawab dengan penetapan makna (bahasa/adat) atau kejelasan zahirnya.`,
+          uraian: vList([
+            `<strong>Hakikat:</strong> Lawan memecah satu kata dalam dalil pendebat menjadi dua atau tiga kemungkinan makna, lalu menolak sebagiannya dan menggugurkan sisanya.`
           ]),
-          jawab: vList([
-            `<strong>Al-Wadh' (Bahasa / 'Urf):</strong> Secara <em>'urf syar'i</em>, “wudhu” ditetapkan khusus untuk perbuatan bersuci yang disyariatkan ${gw(135)}.`,
-            `<strong>Azh-Zhuhur (Dengan/Tanpa Qarinah):</strong> Dengan qarinah konteks <em>taklif</em> akad, <em>'aqilah</em> bermakna akal matang mukallaf ${ha(585)}.`,
-            `<strong>Membuktikan Makna yang Ditolak Lawan:</strong> Pada <em>khiyar syarat</em>, membuktikan sebab hakiki kepemilikan ialah “jual beli mutlak” ${ha(585)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Bayan al-Wadh' Lughatan aw 'Urfan (Penetapan Makna Bahasa / 'Urf)`,
+              `Membuktikan bahwa lafaz tersebut sudah ditetapkan secara baku dalam bahasa atau adat syar'i untuk satu makna tertentu.`,
+              `(Syafi'i) Wudhu adalah ibadah <em>qurbah</em>, maka wajib niat seperti salat.`,
+              `(Hanafi) Wudhu bermakna <strong>kebersihan fisik</strong> (kutolak <em>qurbah</em>-nya) atau <strong>perbuatan khusus</strong> (tak melazimkan niat)!`,
+              `Secara <strong>'urf syar'i</strong>, lafaz <em>wudhu</em> telah ditetapkan (<em>maudhu'</em>) khusus untuk perbuatan bersuci yang disyariatkan, bukan sekadar kebersihan fisik.`,
+              [gw(135), ha(585)]
+            ),
+            methodBlock(
+              `Bayan azh-Zhuhur bi-Qarinah (Kejelasan Makna lewat Qarinah)`,
+              `Menunjukkan bahwa konteks atau qarinah kalimat menjadikan satu makna lebih zahir daripada kemungkinan lainnya.`,
+              `(Hanafi) Wanita dewasa itu <strong>berakal (<em>'aqilah</em>)</strong>, maka sah menikahkan dirinya sendiri seperti pria.`,
+              `(Syafi'i) <em>'Aqilah</em> terbagi tiga: berpengalaman, matang pertimbangan, atau akal bawaan (<em>gharizi</em>); dua awal ditolak, ketiga tak cukup sebab anak kecil juga punya!`,
+              `Dengan qarinah konteks <em>taklif</em> akad nikah, makna yang <strong>zhahir</strong> adalah akal matang mukallaf, bukan sekadar akal bawaan anak kecil.`,
+              [gw(135), ha(585)]
+            ),
+            methodBlock(
+              `Itsbat al-Qism al-Mamnu' bi-Dalil (Membuktikan Bagian yang Ditolak Lawan)`,
+              `Jika yang dimaksud pendebat memang bagian yang ditolak lawan, pendebat membuktikannya dengan dalil syara'.`,
+              `Pembeli sudah memiliki barang pada masa <em>khiyar syarat</em> karena sebabnya yakni <strong>jual beli</strong> sudah terjadi.`,
+              `Sebab milik adalah <strong>jual beli mutlak</strong> (kutolak) atau <strong>jual beli tanpa syarat khiyar</strong> (tidak ada di kasus ini)!`,
+              `Yang kumaksud memang <strong>jual beli mutlak</strong>, dan aku buktikan dengan dalil syara' bahwa akad jual beli memindahkan kepemilikan sejak ijab-qabul.`,
+              [ha(585)]
+            )
+          ]
         },
         {
-          id: 'q14', title: `Penutup: Istifsar, Ghashb, Munaqadhah, & Mu'aradhah`, chips: [gw(135), gw(136), ha(582), ha(587), bm(318), bm(337)],
+          id: 'q14', short: `Penutup Qawadih`, title: `Penutup: Istifsar, Ghashb, & Mu'aradhah`, chips: [gw(135), gw(136), ha(582), ha(587), bm(318), bm(337)],
           ar: `«وَالِاعْتِرَاضَاتُ رَاجِعَةٌ إِلَى الْمَنْعِ. وَمُقَدَّمُهَا الِاسْتِفْسَارُ، وَهُوَ طَلَبُ ذِكْرِ مَعْنَى اللَّفْظِ لِغَرَابَةٍ أَوْ إِجْمَالٍ... ثُمَّ الْمَنْعُ لَا يَأْتِي فِي الْحِكَايَةِ بَلْ فِي الدَّلِيلِ قَبْلَ تَمَامِهِ أَوْ بَعْدَهُ... وَهَكَذَا إِلَى إِفْحَامِهِ أَوْ إِلْزَامِ الْمَانِعِ.»`,
           tr: `Seluruh sanggahan bermuara pada al-man'. Garda depannya ialah Al-Istifsar (meminta penjelasan kata asing atau ambigu). Al-Man' masuk pada dalil sebelum/sesudah sempurna, terus berlanjut hingga ifham pendebat atau ilzam penolak.`,
           uraian: vList([
-            `<strong>Al-Istifsar:</strong> Contoh <em>gharabah</em> <span class="ar-in">«لَا يَحِلُّ السِّيدُ»</span> &amp; <em>ijmal</em> <span class="ar-in">«الْأَقْرَاءُ»</span>. Tarjih Zakariyya menolak klaim <em>zhuhur</em> tanpa <em>naql</em>/qarinah ${gw(135)} ${ha(582)}.`,
-            `<strong>Al-Ghashb &amp; Al-Munaqadhah:</strong> Beda <em>man' mujarrad</em> vs <em>ma'as-sanad</em>; <em>ghashb</em> (berdalil meniadakan premis sebelum dalil selesai) ditolak <em>muhaqqiqun</em>; <em>naqdh tafshili</em> vs <em>ijmali</em> (contoh <em>al-bursim</em>) &amp; <em>mukabarah</em> ${ha(587)}.`
+            `<strong>Alur Besar Debat:</strong> Dimulai dari <em>Al-Istifsar</em> → <em>Al-Man' / Al-Munaqadhah</em> (menolak <em>al-ghashb</em>) → <em>An-Naqdh al-Ijmali</em> → <em>Al-Mu'aradhah</em> hingga tercapai <em>Ifham</em> atau <em>Ilzam</em>.`
           ]),
-          jawab: vList([
-            `<strong>Empat Cara Menjawab Al-Istifsar:</strong> <em>Bayan 'adamihima</em> via <em>'urf syar'i</em>; <em>tafsir bi-muhtamal</em> (<em>as-sid</em> = serigala, <em>al-aqra'</em> = suci); menolak bila lawan gagal membuktikan; dan <em>jawab mujmal</em> bagi <em>muta'annit</em> seperti <span class="ar-in">«قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي»</span> ${gw(135)} ${bm(318)}.`,
-            `<strong>Menjawab Al-Ghashb:</strong> Ditolak langsung tanpa perlu dijawab ${gw(136)}.`,
-            `<strong>Enam Cara Menjawab Al-Mu'aradhah:</strong> <em>Man' wujud al-washf</em> (tolak <em>makil</em> pada <em>jauz</em>); <em>man' munasabah/syabah</em>; mencacat <em>khafa'/indhibath/'adamiyyah</em>; <em>al-ilgha'</em> lewat <em>ima'</em> atau ganti <em>ashl</em>; <em>at-tarjih</em>; dan <em>ad-daf' bi-dalil</em> hingga <em>ifham</em> atau <em>ilzam</em> pada premis <em>dharuri/yaqini masyhur</em> ${gw(136)} ${bm(337)}.`
-          ])
+          methods: [
+            methodBlock(
+              `Bayan 'Adam al-Gharabah wal-Ijmal (Menjawab Istifsar via Naql / 'Urf)`,
+              `Membuktikan tiadanya keasingan/keambiguan lewat <em>naql</em> atau <em>'urf</em> (tarjih Zakariyya menolak klaim <em>zhuhur</em> tanpa bukti).`,
+              `Wudhu adalah ibadah yang wajib disertai niat.`,
+              `Kata <em>wudhu</em> ambigu antara kebersihan bahasa dan perbuatan khusus—jelaskan!`,
+              `Aku buktikan lewat <strong>'urf syar'i</strong> yang jelas bahwa wudhu khusus bermakna perbuatan bersuci syar'i tanpa keambiguan.`,
+              [gw(135)]
+            ),
+            methodBlock(
+              `Tafsir al-Lafzh bi-Muhtamal (Menafsirkan Kata Asing / Ambigu)`,
+              `Langsung menjelaskan makna yang dimaksud dari kata asing (<em>gharib</em>) atau ambigu (<em>mujmal</em>).`,
+              `<span class="ar-in">«لَا يَحِلُّ السِّيدُ»</span> / Wanita yang ditalak beriddah tiga <em>quru'</em> (<span class="ar-in">«الْأَقْرَاءُ»</span>).`,
+              `Kata <em>as-sid</em> asing (<em>gharib</em>) dan kata <em>al-aqra'</em> ambigu (<em>mujmal</em>)—apa maksudmu?`,
+              `Yang kumaksud dengan <em>as-sid</em> adalah <strong>serigala (<em>adz-dzi'b</em>)</strong>, dan yang kumaksud dengan <em>al-aqra'</em> adalah <strong>masa suci (<em>al-ath-har</em>)</strong>.`,
+              [ha(582)]
+            ),
+            methodBlock(
+              `Al-Jawab al-Mujmal 'indat-Ta'annut (Jawaban Global untuk Jebakan)`,
+              `Memberikan jawaban global ketika lawan jelas berniat menjebak dengan istilah multi-makna.`,
+              `Membahas istilah multi-makna di hadapan penanya yang berniat menjebak (<em>muta'annit</em>).`,
+              `Seperti kaum Yahudi menanyakan hakikat <em>ar-ruh</em> demi menyalahkan jawaban apa pun yang dipilih!`,
+              `Cukup memberikan jawaban global seperti firman Allah <span class="ar-in">«قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي»</span>.`,
+              [bm(318)]
+            ),
+            methodBlock(
+              `Radd al-Ghashb Bila Jawab (Menolak Perampasan Peran Mustadill)`,
+              `Menolak langsung sanggahan lawan yang melanggar etika debat dengan berdalil sebelum dalil pendebat selesai.`,
+              `Sedang memaparkan premis pertama qiyas sebelum dalilnya tuntas.`,
+              `Menolak premis tersebut sekaligus langsung mengajukan dalil panjang untuk meniadakan premis itu!`,
+              `Ditolak langsung tanpa perlu ditanggapi, karena tindakan itu adalah <strong>al-ghashb</strong> yang merampas peran pendebat dan merusak alur debat menurut para <em>muhaqqiqun</em>.`,
+              [gw(136)]
+            ),
+            methodBlock(
+              `Daf' an-Naqdh al-Ijmali (Menjawab Sanggahan Menyeluruh atas Dalil)`,
+              `Menyempurnakan batasan premis mayor saat lawan men-<em>naqdh</em> kesimpulan dalil secara menyeluruh.`,
+              `(Hanafi) Gandum ditakar (<em>makil</em>), dan setiap yang ditakar itu ribawi.`,
+              `Dalilmu batal keseluruhan karena rumput pakan ternak (<strong>al-bursim</strong>) juga ditakar tetapi tidak ribawi!`,
+              `Aku membatasi premis mayor pada barang takaran jenis pangan/komoditas ribawi, bukan rumput pakan ternak.`,
+              [ha(587)]
+            ),
+            methodBlock(
+              `Daf' al-Mu'aradhah bi-Dalil & Tarjih hingga Ilzam al-Mani'`,
+              `Saat lawan membawa dalil tandingan, posisi bertukar; pendebat menolak/mengunggulkan lewat <em>tarjih</em> dan dalil baru sampai bermuara pada premis <em>dharuri/masyhur</em>.`,
+              `(Syafi'i) Mengusap kepala adalah rukun wudhu, maka disunnahkan 3 kali seperti membasuh wajah.`,
+              `(Hanafi) Sekalipun rukun, aku punya sifat tandingan yakni ia adalah <em>mash</em> (usapan), sehingga cukup sekali seperti khuf!`,
+              `Kini posisi bertukar: aku mengunggulkan lewat <em>tarjih</em> bahwa rukun wudhu asal lebih kuat daripada rukhshah khuf, serta mendatangkan dalil baru sampai bermuara pada premis <em>dharuri/yaqini masyhur</em> yang membungkam lawan (<em>ilzam</em>).`,
+              [gw(136), bm(337)]
+            )
+          ]
         }
       ];
 
@@ -1149,6 +1616,10 @@
         function renderCurrent() {
           let html = '';
           let crumb = 'Beranda & Peta Konsep';
+          const qjump = (sec, list, activeId) => `<div class="qjump-bar no-print">${list.map((x) =>
+            `<button type="button" class="qjump-chip ${x.id === activeId ? 'active' : ''}" data-nav="${sec}" data-item="${x.id}">${x.short || x.title}</button>`
+          ).join('')}</div>`;
+
           if (state.sec === 'home') html = renderHome();
           else if (state.sec === 'pendahuluan') { html = renderPendahuluan(); crumb = 'Pendahuluan & Dalil Qiyas'; }
           else if (state.sec === 'khatimah') { html = renderKhatimah(); crumb = 'Khatimah & Kaitan Mantiq'; }
@@ -1161,7 +1632,7 @@
             crumb = `Empat Rukun › ${it.title}`;
             const prev = idx > 0 ? { sec: 'rukun', item: RUKUN[idx - 1].id, label: RUKUN[idx - 1].title } : { sec: 'pendahuluan', label: 'Pendahuluan & Dalil' };
             const next = idx < RUKUN.length - 1 ? { sec: 'rukun', item: RUKUN[idx + 1].id, label: RUKUN[idx + 1].title } : { sec: 'masalik', item: 'm1', label: `Masalik: ${MASALIK[0].title}` };
-            html = `<article class="card space-y-4">
+            html = `${qjump('rukun', RUKUN, it.id)}<article class="card space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
                 <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
@@ -1175,7 +1646,7 @@
             crumb = `Masalik al-'Illah › ${it.title}`;
             const prev = idx > 0 ? { sec: 'masalik', item: MASALIK[idx - 1].id, label: MASALIK[idx - 1].title } : { sec: 'rukun', item: 'rk-illah', label: `Empat Rukun: Rasio Hukum` };
             const next = idx < MASALIK.length - 1 ? { sec: 'masalik', item: MASALIK[idx + 1].id, label: MASALIK[idx + 1].title } : { sec: 'qawadih', item: 'q1', label: `Al-Qawadih: ${QAWADIH[0].title}` };
-            html = `<article class="card space-y-4">
+            html = `${qjump('masalik', MASALIK, it.id)}<article class="card space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
                 <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
@@ -1193,15 +1664,15 @@
             crumb = `Al-Qawadih › ${it.title}`;
             const prev = idx > 0 ? { sec: 'qawadih', item: QAWADIH[idx - 1].id, label: QAWADIH[idx - 1].title } : { sec: 'masalik', item: 'm11', label: `Khatimah Masalik` };
             const next = idx < QAWADIH.length - 1 ? { sec: 'qawadih', item: QAWADIH[idx + 1].id, label: QAWADIH[idx + 1].title } : { sec: 'khatimah', label: 'Khatimah & Kaitan Mantiq' };
-            html = `<article class="card space-y-4">
+            html = `${qjump('qawadih', QAWADIH, it.id)}<article class="card space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
                 <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
               </div>
               <h3 class="sec-h" style="margin-top:4px;">Ibarat Arab &amp; Terjemahan</h3>${arBox(`ar-${it.id}`, it.ar, it.tr)}
-              <h3 class="sec-h">Uraian, Khilaf, &amp; Dialog Debat</h3>${it.uraian}
-              <h3 class="sec-h">Seluruh Cara Menjawab (Thuruq al-Jawab) &amp; Contohnya</h3>
-              <div class="murajaah-box d-row d-j">${it.jawab}</div>
+              <h3 class="sec-h">Uraian, Definisi, &amp; Khilaf</h3>${it.uraian}
+              <h3 class="sec-h">Metode Menjawab (Thuruq al-Jawab) &amp; Simulasi Debat</h3>
+              <div class="method-list">${it.methods.join('')}</div>
             </article>${pager(prev, next)}`;
           }
 
@@ -1241,7 +1712,7 @@
           SEARCH_DOCS.push({ sec: 'pendahuluan', item: '', title: 'Pendahuluan & Empat Pilar Dalil Qiyas', text: strip(renderPendahuluan()) });
           RUKUN.forEach((r) => SEARCH_DOCS.push({ sec: 'rukun', item: r.id, title: `Empat Rukun — ${r.title}`, text: strip(r.body()) }));
           MASALIK.forEach((m) => SEARCH_DOCS.push({ sec: 'masalik', item: m.id, title: `Masalik — ${m.title}`, text: strip(`${m.ar} ${m.tr} ${m.uraian} ${m.hujjah} ${m.langkah} ${m.extra}`) }));
-          QAWADIH.forEach((q) => SEARCH_DOCS.push({ sec: 'qawadih', item: q.id, title: `Al-Qawadih — ${q.title}`, text: strip(`${q.ar} ${q.tr} ${q.uraian} ${q.jawab}`) }));
+          QAWADIH.forEach((q) => SEARCH_DOCS.push({ sec: 'qawadih', item: q.id, title: `Al-Qawadih — ${q.title}`, text: strip(`${q.ar} ${q.tr} ${q.uraian} ${q.methods.join(' ')}`) }));
           SEARCH_DOCS.push({ sec: 'khatimah', item: '', title: 'Khatimah Qiyas & Kaitan Mantiq', text: strip(renderKhatimah()) });
           SEARCH_DOCS.push({ sec: 'tarjih', item: '', title: 'Tarjih al-Aqyisah & Beda Tarjih Lubb', text: strip(renderTarjih()) });
           SEARCH_DOCS.push({ sec: 'pustaka', item: '', title: 'Glosarium & Daftar Pustaka', text: strip(renderPustaka()) });
@@ -1425,3 +1896,4 @@
   </script>
 </body>
 </html>
+```
