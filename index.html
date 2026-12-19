@@ -10,19 +10,19 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg: #F5F7F6;
+      --bg: #F7F6F2;
       --surface: #FFFFFF;
-      --soft: #F0F4F2;
-      --ar-bg: #FCFBF5;
-      --accent: #0F6E56;
-      --accent-soft: #E6F4EF;
-      --extra: #2E4A8F;
-      --extra-soft: #EEF2FF;
-      --text: #1B2420;
-      --body: #33413B;
-      --muted: #64746E;
-      --shadow: 0 2px 12px rgba(15, 35, 28, 0.055);
-      --shadow-lg: 0 10px 30px rgba(15, 35, 28, 0.14);
+      --soft: #EFECE6;
+      --ar-bg: #FBF9F4;
+      --accent: #4A665A;
+      --accent-soft: #E8EFEA;
+      --extra: #4E5D73;
+      --extra-soft: #ECEFF4;
+      --text: #232624;
+      --body: #3D423E;
+      --muted: #6E7470;
+      --shadow: 0 2px 12px rgba(35, 38, 36, 0.045);
+      --shadow-lg: 0 10px 30px rgba(35, 38, 36, 0.10);
       --scale: 1;
       --sb-w: 296px;
     }
@@ -40,7 +40,7 @@
     /* BACKDROP & SIDEBAR DRAWER */
     #sidebarBackdrop {
       display: none; pointer-events: none; position: fixed; inset: 0; z-index: 990;
-      background: rgba(15, 28, 24, 0.42);
+      background: rgba(35, 38, 36, 0.34);
     }
     #sidebarBackdrop.open { display: block; pointer-events: auto; }
     #sidebarDrawer {
@@ -55,7 +55,7 @@
     @media (min-width: 1024px) {
       body.desktop-pinned #sidebarDrawer {
         transform: translateX(0); pointer-events: auto; visibility: visible;
-        box-shadow: 2px 0 16px rgba(15, 35, 28, 0.05);
+        box-shadow: 2px 0 16px rgba(35, 38, 36, 0.045);
       }
       body.desktop-pinned #sidebarBackdrop { display: none !important; pointer-events: none !important; }
       body.desktop-pinned #mainWrap { margin-left: var(--sb-w); }
@@ -66,13 +66,13 @@
     #sideEdgeTrigger {
       position: fixed; left: 0; top: 62%; z-index: 950;
       width: 26px; padding: 12px 0; border-radius: 0 12px 12px 0;
-      background: rgba(15, 110, 86, 0.86); color: #FFFFFF;
-      box-shadow: 2px 4px 14px rgba(15, 35, 28, 0.16);
+      background: rgba(74, 102, 90, 0.88); color: #FFFFFF;
+      box-shadow: 2px 4px 14px rgba(35, 38, 36, 0.12);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       transition: transform 0.24s ease, opacity 0.24s ease, background 0.2s ease;
       backdrop-filter: blur(4px);
     }
-    #sideEdgeTrigger:hover { background: #0F6E56; opacity: 1 !important; transform: translateX(0) !important; }
+    #sideEdgeTrigger:hover { background: #4A665A; opacity: 1 !important; transform: translateX(0) !important; }
     #sideEdgeTrigger.faded { opacity: 0.35; transform: translateX(-14px); }
     #sideEdgeTrigger.hidden-trigger { opacity: 0; pointer-events: none; transform: translateX(-100%); }
     .edge-label {
@@ -95,12 +95,12 @@
     .sub-list { display: none; flex-direction: column; gap: 2px; padding: 3px 0 6px 10px; }
     .sub-list.open { display: flex; }
     .sub-btn {
-      width: 100%; text-align: left; background: transparent; color: #475550;
+      width: 100%; text-align: left; background: transparent; color: #525854;
       font-weight: 600; font-size: 12.6px; padding: 7px 10px; border-radius: 10px;
       line-height: 1.4; display: flex; align-items: center; gap: 8px;
     }
     .sub-btn:hover { background: var(--soft); color: var(--text); }
-    .sub-btn.active { background: #E0F2FE; color: #0369A1; font-weight: 700; }
+    .sub-btn.active { background: #E8EFEA; color: #3A5247; font-weight: 700; }
 
     /* AREA BACA LEGA (MOBILE 8px, SATU LAPIS KARTU) */
     .content-wrap { max-width: 900px; margin: 0 auto; padding: 10px 8px 72px; }
@@ -126,7 +126,7 @@
     .cmap-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     @media (min-width: 640px) { .cmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .cmap-node {
-      width: 100%; text-align: left; border-radius: 14px; padding: 13px 14px; background: #EFFAF6;
+      width: 100%; text-align: left; border-radius: 14px; padding: 13px 14px; background: #EEF3F0;
       transition: transform 0.15s;
     }
     .cmap-node:hover { transform: translateY(-1px); }
@@ -147,7 +147,7 @@
     }
     .copy-btn {
       background: #FFFFFF; color: var(--accent); font-size: 12px; font-weight: 700;
-      padding: 5px 11px; border-radius: 8px; box-shadow: 0 1px 4px rgba(15, 35, 28, 0.08);
+      padding: 5px 11px; border-radius: 8px; box-shadow: 0 1px 4px rgba(35, 38, 36, 0.07);
     }
     .copy-btn.copied { background: var(--accent); color: #FFFFFF; }
 
@@ -156,18 +156,18 @@
     .vlist > li { position: relative; padding-left: 14px; color: var(--body); }
     .vlist > li::before {
       content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px;
-      border-radius: 999px; background: #14B8A6;
+      border-radius: 999px; background: #7A9488;
     }
     .vsub { list-style: none; margin: 7px 0 2px; padding: 0 0 0 10px; display: flex; flex-direction: column; gap: 6px; }
-    .vsub > li { position: relative; padding-left: 12px; color: #475550; }
+    .vsub > li { position: relative; padding-left: 12px; color: #525854; }
     .vsub > li::before {
       content: ""; position: absolute; left: 0; top: 0.68em; width: 5px; height: 5px;
-      border-radius: 2px; background: #94A39D;
+      border-radius: 2px; background: #A3ABA6;
     }
 
     /* CHIP RUJUKAN */
     .chip-main {
-      display: inline-flex; align-items: center; gap: 4px; background: var(--accent-soft); color: #0B5542;
+      display: inline-flex; align-items: center; gap: 4px; background: var(--accent-soft); color: #3A5247;
       font-size: 11.8px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
     }
     .chip-extra {
@@ -178,45 +178,45 @@
     /* DIALOG DEBAT */
     .d-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
     .d-row { border-radius: 12px; padding: 11px 13px; }
-    .d-m { background: #EFFAF6; }
-    .d-c { background: #FFF1F2; }
-    .d-j { background: #F0FDF4; }
+    .d-m { background: #F1F5F3; }
+    .d-c { background: #F7F1F0; }
+    .d-j { background: #F2F4EF; }
     .d-tag {
       display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
       letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
     }
-    .tm { background: #CCFBF1; color: #0F6E56; }
-    .tc { background: #FFE4E6; color: #BE123C; }
-    .tj { background: #DCFCE7; color: #166534; }
+    .tm { background: #DFEAE4; color: #3B554A; }
+    .tc { background: #ECDDD9; color: #7C4A46; }
+    .tj { background: #E2E8DC; color: #46593E; }
 
     /* BLOK METODE MENJAWAB QAWADIH & CHIP LOMPAT CEPAT */
     .method-list { display: flex; flex-direction: column; gap: 14px; }
-    .method-card { background: #F7FAF8; border-radius: 14px; padding: 13px; }
-    .method-title { font-size: 0.98em; font-weight: 800; color: #1B2420; margin: 0 0 4px; }
-    .method-desc { font-size: 0.9em; color: #475550; margin: 0 0 8px; }
+    .method-card { background: #F8F7F3; border-radius: 14px; padding: 13px; }
+    .method-title { font-size: 0.98em; font-weight: 800; color: #232624; margin: 0 0 4px; }
+    .method-desc { font-size: 0.9em; color: #525854; margin: 0 0 8px; }
     .qjump-bar {
       display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px;
       -webkit-overflow-scrolling: touch; scrollbar-width: none;
     }
     .qjump-bar::-webkit-scrollbar { display: none; }
     .qjump-chip {
-      shrink: 0; white-space: nowrap; background: var(--surface); color: #475550;
+      shrink: 0; white-space: nowrap; background: var(--surface); color: #525854;
       font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
-      box-shadow: 0 1px 5px rgba(15, 35, 28, 0.06);
+      box-shadow: 0 1px 5px rgba(35, 38, 36, 0.05);
     }
     .qjump-chip.active { background: var(--accent); color: #FFFFFF; }
 
     /* MODE MURAJA'AH */
     .murajaah-box { position: relative; border-radius: 12px; }
     body.murajaah-on .murajaah-box:not(.revealed) {
-      cursor: pointer; user-select: none; background: #E2E8E5 !important; overflow: hidden;
+      cursor: pointer; user-select: none; background: #E5E2DB !important; overflow: hidden;
     }
     body.murajaah-on .murajaah-box:not(.revealed) > * { opacity: 0.05; filter: blur(5px); pointer-events: none; }
     body.murajaah-on .murajaah-box:not(.revealed)::after {
       content: "Ketuk untuk membuka jawaban"; position: absolute; inset: 0;
       display: flex; align-items: center; justify-content: center; text-align: center;
-      padding: 8px; font-size: 13px; font-weight: 700; color: #33413B;
-      background: rgba(240, 244, 242, 0.88); border-radius: 12px;
+      padding: 8px; font-size: 13px; font-weight: 700; color: #3D423E;
+      background: rgba(239, 236, 230, 0.90); border-radius: 12px;
     }
     body.murajaah-on .murajaah-box.revealed { cursor: pointer; }
 
@@ -238,9 +238,9 @@
     /* TOAST */
     #appToast {
       position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(18px);
-      z-index: 1200; background: rgba(27, 36, 32, 0.94); color: #FFFFFF;
+      z-index: 1200; background: rgba(35, 38, 36, 0.92); color: #FFFFFF;
       font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(15, 28, 24, 0.25); opacity: 0; pointer-events: none;
+      box-shadow: 0 8px 24px rgba(35, 38, 36, 0.20); opacity: 0; pointer-events: none;
       transition: opacity 0.2s, transform 0.2s; max-width: 90vw; text-align: center;
     }
     #appToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -266,26 +266,26 @@
   <!-- BACKDROP & BILAH SAMPING (LANGSUNG DI BAWAH BODY) -->
   <div id="sidebarBackdrop" aria-hidden="true"></div>
   <aside id="sidebarDrawer" aria-label="Menu Navigasi Kitab al-Qiyas">
-    <div class="flex items-center justify-between px-4 py-3 bg-[#F0F4F2]">
-      <span class="font-extrabold text-[#1B2420] text-base">Navigasi Kitab</span>
+    <div class="flex items-center justify-between px-4 py-3 bg-[#EFECE6]">
+      <span class="font-extrabold text-[#232624] text-base">Navigasi Kitab</span>
       <button type="button" id="btnCloseSidebar" aria-label="Tutup Menu"
-        class="w-8 h-8 rounded-lg bg-white text-[#1B2420] font-bold shadow-sm flex items-center justify-center">✕</button>
+        class="w-8 h-8 rounded-lg bg-white text-[#232624] font-bold shadow-sm flex items-center justify-center">✕</button>
     </div>
     <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1"></nav>
-    <div class="p-3 bg-[#F0F4F2] space-y-2 text-xs">
+    <div class="p-3 bg-[#EFECE6] space-y-2 text-xs">
       <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3 py-2 shadow-sm">
-        <span class="font-bold text-[#33413B]">Ukuran Huruf</span>
+        <span class="font-bold text-[#3D423E]">Ukuran Huruf</span>
         <div class="flex items-center gap-1.5">
-          <button type="button" id="btnFontDec" class="px-2 py-1 rounded-lg bg-[#F0F4F2] font-bold text-[#1B2420]">A-</button>
-          <span id="fontLabel" class="font-bold text-[#0F6E56] min-w-[38px] text-center">100%</span>
-          <button type="button" id="btnFontInc" class="px-2 py-1 rounded-lg bg-[#F0F4F2] font-bold text-[#1B2420]">A+</button>
+          <button type="button" id="btnFontDec" class="px-2 py-1 rounded-lg bg-[#EFECE6] font-bold text-[#232624]">A-</button>
+          <span id="fontLabel" class="font-bold text-[#4A665A] min-w-[38px] text-center">100%</span>
+          <button type="button" id="btnFontInc" class="px-2 py-1 rounded-lg bg-[#EFECE6] font-bold text-[#232624]">A+</button>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" id="btnMurajaah" class="px-2 py-2 rounded-xl bg-white shadow-sm font-bold text-[#33413B]">Muraja'ah: OFF</button>
-        <button type="button" id="btnAutoHide" class="px-2 py-2 rounded-xl shadow-sm font-bold" style="background:#0F6E56;color:#FFFFFF;">Auto-Hide: ON</button>
+        <button type="button" id="btnMurajaah" class="px-2 py-2 rounded-xl bg-white shadow-sm font-bold text-[#3D423E]">Muraja'ah: OFF</button>
+        <button type="button" id="btnAutoHide" class="px-2 py-2 rounded-xl shadow-sm font-bold" style="background:#4A665A;color:#FFFFFF;">Auto-Hide: ON</button>
       </div>
-      <button type="button" id="btnPrint" class="w-full py-2 rounded-xl bg-[#0F6E56] text-white font-bold shadow-sm">Cetak / PDF</button>
+      <button type="button" id="btnPrint" class="w-full py-2 rounded-xl bg-[#4A665A] text-white font-bold shadow-sm">Cetak / PDF</button>
     </div>
   </aside>
 
@@ -296,12 +296,12 @@
     <header id="topHeader" class="sticky top-0 bg-white/95 backdrop-blur shadow-sm" style="z-index: 400;">
       <div class="max-w-[900px] mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
         <button type="button" id="btnMenu"
-          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F6E56] text-white font-bold text-sm shadow-sm">
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#4A665A] text-white font-bold text-sm shadow-sm">
           <span>☰</span><span>Menu</span>
         </button>
-        <h1 class="text-base sm:text-xl font-extrabold text-[#1B2420] m-0 whitespace-nowrap">Kitab al-Qiyas</h1>
+        <h1 class="text-base sm:text-xl font-extrabold text-[#232624] m-0 whitespace-nowrap">Kitab al-Qiyas</h1>
         <button type="button" id="btnSearchToggle" aria-label="Cari Materi"
-          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F0F4F2] text-[#1B2420] font-bold text-sm">
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFECE6] text-[#232624] font-bold text-sm">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <span>Cari</span>
         </button>
@@ -310,31 +310,31 @@
         <div class="max-w-[900px] mx-auto relative flex items-center">
           <input type="text" id="searchInput" autocomplete="off"
             placeholder="Cari istilah, matn Arab (tanpa harakat), syarat, atau contoh..."
-            class="w-full bg-[#F0F4F2] text-[#1B2420] placeholder-[#64746E] text-sm rounded-xl pl-3.5 pr-9 py-2 border-0 outline-none focus:bg-white focus:ring-2 focus:ring-[#0F6E56]">
+            class="w-full bg-[#EFECE6] text-[#232624] placeholder-[#6E7470] text-sm rounded-xl pl-3.5 pr-9 py-2 border-0 outline-none focus:bg-white focus:ring-2 focus:ring-[#4A665A]">
           <button type="button" id="btnSearchClear" aria-label="Hapus"
-            class="hidden absolute right-2 w-6 h-6 rounded-full bg-slate-300 text-[#1B2420] text-xs font-bold flex items-center justify-center">✕</button>
+            class="hidden absolute right-2 w-6 h-6 rounded-full bg-slate-300 text-[#232624] text-xs font-bold flex items-center justify-center">✕</button>
         </div>
       </div>
     </header>
 
-    <div id="crumbBar" class="bg-[#E6ECE9]">
-      <div class="max-w-[900px] mx-auto px-3 py-1.5 text-xs font-semibold text-[#33413B] flex items-center justify-between gap-2">
+    <div id="crumbBar" class="bg-[#EAE6DF]">
+      <div class="max-w-[900px] mx-auto px-3 py-1.5 text-xs font-semibold text-[#3D423E] flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <button type="button" id="btnBack" data-back="1"
-            class="hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-[#0F6E56] font-bold shadow-sm">
+            class="hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-[#4A665A] font-bold shadow-sm">
             <span>←</span><span>Kembali</span>
           </button>
-          <span id="crumbText" class="truncate text-[#475550]">Beranda &amp; Peta Konsep</span>
+          <span id="crumbText" class="truncate text-[#525854]">Beranda &amp; Peta Konsep</span>
         </div>
-        <span id="murajaahBadge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-[#0F6E56] text-white text-[11px] font-bold">Mode Muraja'ah Aktif</span>
+        <span id="murajaahBadge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-[#4A665A] text-white text-[11px] font-bold">Mode Muraja'ah Aktif</span>
       </div>
     </div>
 
     <main class="content-wrap space-y-4">
       <section id="searchPanel" class="hidden card space-y-3" aria-live="polite">
         <div class="flex items-center justify-between gap-2">
-          <div id="searchSummary" class="font-extrabold text-[#1B2420] text-sm">Hasil Pencarian</div>
-          <button type="button" id="btnCloseSearch" class="text-xs font-bold text-[#0F6E56] bg-[#E6F4EF] px-2.5 py-1 rounded-lg">Tutup</button>
+          <div id="searchSummary" class="font-extrabold text-[#232624] text-sm">Hasil Pencarian</div>
+          <button type="button" id="btnCloseSearch" class="text-xs font-bold text-[#4A665A] bg-[#E8EFEA] px-2.5 py-1 rounded-lg">Tutup</button>
         </div>
         <div id="searchList" class="space-y-2"></div>
       </section>
@@ -375,7 +375,7 @@
       const vSub = (items) => `<ul class="vsub">${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 
       const dialog = (rows) => `<div class="d-stack">${rows.map(([role, cls, tagCls, txt]) =>
-        `<div class="d-row ${cls}"><span class="d-tag ${tagCls}">${role}</span><p class="m-0 text-sm text-[#33413B]">${txt}</p></div>`
+        `<div class="d-row ${cls}"><span class="d-tag ${tagCls}">${role}</span><p class="m-0 text-sm text-[#3D423E]">${txt}</p></div>`
       ).join('')}</div>`;
 
       const methodBlock = (name, desc, mustadill, mutaridh, jawab, chips = []) => `
@@ -385,15 +385,15 @@
           <div class="d-stack">
             <div class="d-row d-m">
               <span class="d-tag tm">Mustadill</span>
-              <p class="m-0 text-sm text-[#33413B]">${mustadill}</p>
+              <p class="m-0 text-sm text-[#3D423E]">${mustadill}</p>
             </div>
             <div class="d-row d-c">
               <span class="d-tag tc">Mu'taridh</span>
-              <p class="m-0 text-sm text-[#33413B]">${mutaridh}</p>
+              <p class="m-0 text-sm text-[#3D423E]">${mutaridh}</p>
             </div>
             <div class="murajaah-box d-row d-j">
               <span class="d-tag tj">Jawab Mustadill</span>
-              <p class="m-0 text-sm text-[#33413B]">${jawab}</p>
+              <p class="m-0 text-sm text-[#3D423E]">${jawab}</p>
               ${chips.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${chips.join('')}</div>` : ''}
             </div>
           </div>
@@ -426,8 +426,8 @@
               `<strong>Dua Hal yang Tidak Disyaratkan (Al-Ashahh):</strong> Tidak disyaratkan adanya dalil khusus yang mengizinkan qiyas pada jenisnya (<em>bi-nau'ihi</em>, seperti bab jual beli) maupun individunya (<em>bi-syakhshihi</em>, seperti hadis lima hewan fasik), dan tidak disyaratkan kesepakatan ulama atas keberadaan illat di asal ${bm(169)}.`
             ])}
             <div class="murajaah-box d-row d-j mt-3">
-              <strong class="text-sm text-[#166534]">Illat Penolakan Kedua Syarat:</strong>
-              <p class="m-0 text-sm text-[#33413B]">Tidak ada dalil syar'i yang mewajibkan kedua syarat tersebut (<span class="ar-in">لِأَنَّهُ لَا دَلِيلَ عَلَيْهِ</span>), dan dalil kehujjahan qiyas bersifat umum.</p>
+              <strong class="text-sm text-[#46593E]">Illat Penolakan Kedua Syarat:</strong>
+              <p class="m-0 text-sm text-[#3D423E]">Tidak ada dalil syar'i yang mewajibkan kedua syarat tersebut (<span class="ar-in">لِأَنَّهُ لَا دَلِيلَ عَلَيْهِ</span>), dan dalil kehujjahan qiyas bersifat umum.</p>
             </div>`
         },
         {
@@ -1430,13 +1430,13 @@
 
       /* ==================== RENDER HALAMAN ==================== */
       const HOME_TILES = [
-        ['pendahuluan', '', 'Pendahuluan & Dalil', 'Ta\'rif, 4 pilar dalil, & naskh', '#E6F4EF', '#0F6E56', IC.book],
-        ['rukun', 'rk-ashl', 'Empat Rukun Qiyas', 'Asal, Hukum Asal & Murakkab, Far\', Illat', '#FEF3C7', '#B45309', IC.grid],
-        ['masalik', 'm1', 'Masalik al-\'Illah', 'Sepuluh jalan penetapan illat & penutup', '#E0F2FE', '#0369A1', IC.compass],
-        ['qawadih', 'q1', 'Al-Qawadih', 'Tiga belas perusak dalil & seluruh jawabnya', '#FFE4E6', '#BE123C', IC.shield],
-        ['khatimah', '', 'Khatimah & Mantiq', 'Qiyas Jali/Khafi, \'Aks, & Burhan', '#EEF2FF', '#2E4A8F', IC.scale],
-        ['tarjih', '', 'Tarjih & Beda Lubb', '18 kaidah tarjih & 12 beda Jam\'ul Jawami\'', '#F3E8FF', '#6B21A8', IC.cols],
-        ['pustaka', '', 'Glosarium & Pustaka', 'Kamus istilah & 8 kitab induk Aljam3', '#FFEDD5', '#C2410C', IC.lib]
+        ['pendahuluan', '', 'Pendahuluan & Dalil', 'Ta\'rif, 4 pilar dalil, & naskh', '#E8EFEA', '#4A665A', IC.book],
+        ['rukun', 'rk-ashl', 'Empat Rukun Qiyas', 'Asal, Hukum Asal & Murakkab, Far\', Illat', '#F2EDE4', '#7A6345', IC.grid],
+        ['masalik', 'm1', 'Masalik al-\'Illah', 'Sepuluh jalan penetapan illat & penutup', '#ECEFF4', '#4E5D73', IC.compass],
+        ['qawadih', 'q1', 'Al-Qawadih', 'Tiga belas perusak dalil & seluruh jawabnya', '#F3EAE8', '#7C4A46', IC.shield],
+        ['khatimah', '', 'Khatimah & Mantiq', 'Qiyas Jali/Khafi, \'Aks, & Burhan', '#EEECEB', '#5C5566', IC.scale],
+        ['tarjih', '', 'Tarjih & Beda Tarjih Lubb', '18 kaidah tarjih & 12 beda Jam\'ul Jawami\'', '#EDF0EC', '#4F5E52', IC.cols],
+        ['pustaka', '', 'Glosarium & Pustaka', 'Kamus istilah & 8 kitab induk Aljam3', '#F1ECE7', '#6E5A4B', IC.lib]
       ];
 
       function renderHome() {
@@ -1444,8 +1444,8 @@
           <article class="card space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">Beranda &amp; Peta Konsep</h2>
-                <p class="text-sm text-[#475550] m-0 mt-1">Referensi belajar &amp; <em>bahtsul masail</em> untuk <strong>Kitab al-Qiyas</strong> dari <em>Lubb al-Ushul</em> &amp; <em>Ghayat al-Wushul</em> beserta pengayaan tujuh kitab induk Aljam3.</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#232624] m-0">Beranda &amp; Peta Konsep</h2>
+                <p class="text-sm text-[#525854] m-0 mt-1">Referensi belajar &amp; <em>bahtsul masail</em> untuk <strong>Kitab al-Qiyas</strong> dari <em>Lubb al-Ushul</em> &amp; <em>Ghayat al-Wushul</em> beserta pengayaan tujuh kitab induk Aljam3.</p>
               </div>
               ${gw(110)}
             </div>
@@ -1453,31 +1453,31 @@
               ${HOME_TILES.map(([sec, it, t, s, bg, fg, ic], idx) => `
                 <button type="button" class="menu-tile ${idx === 6 ? 'col-span-2' : ''}" data-nav="${sec}" data-item="${it}">
                   <div class="tile-ic" style="background:${bg};color:${fg};">${ic}</div>
-                  <div class="font-extrabold text-[13.5px] text-[#1B2420] leading-snug">${t}</div>
-                  <div class="text-[11.8px] text-[#64746E] leading-snug">${s}</div>
+                  <div class="font-extrabold text-[13.5px] text-[#232624] leading-snug">${t}</div>
+                  <div class="text-[11.8px] text-[#6E7470] leading-snug">${s}</div>
                 </button>`).join('')}
             </div>
           </article>
 
           <article class="card space-y-3">
             <h3 class="sec-h" style="margin-top:0;">Peta Konsep: Alur Empat Rukun Qiyas</h3>
-            <p class="text-xs sm:text-sm text-[#64746E] m-0">Ketuk salah satu simpul untuk langsung membuka uraian lengkap rukun terkait.</p>
+            <p class="text-xs sm:text-sm text-[#6E7470] m-0">Ketuk salah satu simpul untuk langsung membuka uraian lengkap rukun terkait.</p>
             <div class="cmap-grid">
               <button type="button" class="cmap-node" data-nav="rukun" data-item="rk-ashl">
-                <div class="font-extrabold text-[#0F6E56] text-sm">Asal (Al-Ashl) →</div>
-                <p class="m-0 mt-1 text-xs text-[#33413B]">Objek pembanding tempat hukum; tanpa syarat dalil khusus jenis/individu maupun kesepakatan wujud illat.</p>
+                <div class="font-extrabold text-[#4A665A] text-sm">Asal (Al-Ashl) →</div>
+                <p class="m-0 mt-1 text-xs text-[#3D423E]">Objek pembanding tempat hukum; tanpa syarat dalil khusus jenis/individu maupun kesepakatan wujud illat.</p>
               </button>
-              <button type="button" class="cmap-node" style="background:#FEFCE8;" data-nav="rukun" data-item="rk-hukm">
-                <div class="font-extrabold text-[#854D0E] text-sm">Hukum Asal (Hukm al-Ashl) + Murakkab →</div>
-                <p class="m-0 mt-1 text-xs text-[#33413B]">Tetap tanpa qiyas (boleh ijma'), sejenis, tak menyimpang jalur qiyas, disepakati dua pihak, serta bedah Murakkab al-Ashl &amp; al-Washf.</p>
+              <button type="button" class="cmap-node" style="background:#F5F1E9;" data-nav="rukun" data-item="rk-hukm">
+                <div class="font-extrabold text-[#735D41] text-sm">Hukum Asal (Hukm al-Ashl) + Murakkab →</div>
+                <p class="m-0 mt-1 text-xs text-[#3D423E]">Tetap tanpa qiyas (boleh ijma'), sejenis, tak menyimpang jalur qiyas, disepakati dua pihak, serta bedah Murakkab al-Ashl &amp; al-Washf.</p>
               </button>
-              <button type="button" class="cmap-node" style="background:#EEF2FF;" data-nav="rukun" data-item="rk-illah">
-                <div class="font-extrabold text-[#2E4A8F] text-sm">Rasio Hukum (Al-'Illah) →</div>
-                <p class="m-0 mt-1 text-xs text-[#33413B]">Tanda pengenal (<em>al-mu'arrif</em>) yang jelas, terukur, boleh <em>ta'addud al-'ilal</em>, tak terlambat, dan tak membatalkan asal.</p>
+              <button type="button" class="cmap-node" style="background:#EEF0F4;" data-nav="rukun" data-item="rk-illah">
+                <div class="font-extrabold text-[#49586E] text-sm">Rasio Hukum (Al-'Illah) →</div>
+                <p class="m-0 mt-1 text-xs text-[#3D423E]">Tanda pengenal (<em>al-mu'arrif</em>) yang jelas, terukur, boleh <em>ta'addud al-'ilal</em>, tak terlambat, dan tak membatalkan asal.</p>
               </button>
-              <button type="button" class="cmap-node" style="background:#F0FDF4;" data-nav="rukun" data-item="rk-far">
-                <div class="font-extrabold text-[#166534] text-sm">Cabang (Al-Far') ✓</div>
-                <p class="m-0 mt-1 text-xs text-[#33413B]">Memuat wujud penuh illat, bebas <em>mu'aradhah</em> lebih kuat, tak menabrak <em>qath'i/khabar wahid</em>, dan hukumnya sama.</p>
+              <button type="button" class="cmap-node" style="background:#F0F2EC;" data-nav="rukun" data-item="rk-far">
+                <div class="font-extrabold text-[#46593E] text-sm">Cabang (Al-Far') ✓</div>
+                <p class="m-0 mt-1 text-xs text-[#3D423E]">Memuat wujud penuh illat, bebas <em>mu'aradhah</em> lebih kuat, tak menabrak <em>qath'i/khabar wahid</em>, dan hukumnya sama.</p>
               </button>
             </div>
           </article>`;
@@ -1487,7 +1487,7 @@
         return `
           <article class="card space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">Pendahuluan &amp; Empat Pilar Dalil Qiyas</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#232624] m-0">Pendahuluan &amp; Empat Pilar Dalil Qiyas</h2>
               <div class="flex flex-wrap gap-1.5">${gw(110)} ${gw(111)}</div>
             </div>
             ${arBox('ar-pend', `«الْقِيَاسُ حَمْلُ مَعْلُومٍ عَلَى مَعْلُومٍ لِمُسَاوَاتِهِ فِي عِلَّةِ حُكْمِهِ عِنْدَ الْحَامِلِ، وَإِنْ خُصَّ بِالصَّحِيحِ حُذِفَ الْأَخِيرُ. وَهُوَ حُجَّةٌ فِي الْأُمُورِ الدُّنْيَوِيَّةِ، وَكَذَا فِي غَيْرِهَا فِي الْأَصَحِّ؛ إِلَّا فِي الْعَادِيَّةِ وَالْخَلْقِيَّةِ، وَإِلَّا فِي كُلِّ الْأَحْكَامِ، وَإِلَّا الْقِيَاسَ عَلَى مَنْسُوخٍ فَيَمْتَنِعُ فِي الْأَصَحِّ. وَلَيْسَ النَّصُّ عَلَى الْعِلَّةِ أَمْرًا بِالْقِيَاسِ فِي الْأَصَحِّ.»`, `Qiyas adalah mengikutkan sesuatu yang diketahui kepada sesuatu yang diketahui lainnya karena kesamaannya dalam rasio hukumnya menurut mujtahid; bila khusus qiyas sahih, batasan terakhir dibuang. Ia hujjah dalam urusan duniawi dan syar'i (al-ashahh), kecuali perkara kebiasaan alam & tabiat fisik, tidak di seluruh hukum, dan terlarang berqiyas atas hukum mansukh. Penyebutan illat oleh nash bukan perintah qiyas (al-ashahh).`)}
@@ -1519,7 +1519,7 @@
         return `
           <article class="card space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">Khatimah Qiyas &amp; Kaitan Mantiq</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#232624] m-0">Khatimah Qiyas &amp; Kaitan Mantiq</h2>
               <div class="flex flex-wrap gap-1.5">${gw(136)} ${bm(46)} ${bm(49)}</div>
             </div>
             ${arBox('ar-kh', `«خَاتِمَةٌ: الْقِيَاسُ مِنَ الدِّينِ، وَالْأَصَحُّ أَنَّهُ مِنْ أُصُولِ الْفِقْهِ، وَيُسَمَّى حُكْمُ الْفَرْعِ دِينَ اللَّهِ لَا قَالَهُ اللَّهُ وَلَا نَبِيُّهُ؛ وَهُوَ فَرْضُ كِفَايَةٍ وَقَدْ يَتَعَيَّنُ. وَيَنْقَسِمُ إِلَى جَلِيٍّ وَخَفِيٍّ، وَإِلَى قِيَاسِ عِلَّةٍ وَدَلَالَةٍ وَفِي الْمَعْنَى.»`, `Penutup: Qiyas termasuk bagian agama dan ushul fikih; hukum cabang disebut agama Allah bukan “Allah atau Nabi-Nya berfirman demikian”; hukumnya fardhu kifayah dan kadang fardhu 'ain. Terbagi menjadi jali & khafi, serta qiyas 'illah, dalalah, dan fil-ma'na.`)}
@@ -1556,7 +1556,7 @@
         return `
           <article class="card space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">Tarjih al-Aqyisah &amp; Beda Tarjih Lubb</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#232624] m-0">Tarjih al-Aqyisah &amp; Beda Tarjih Lubb</h2>
               <div class="flex flex-wrap gap-1.5">${gw(145)} ${gw(146)} ${gw(147)} ${gw(4)}</div>
             </div>
             <h3 class="sec-h">Delapan Belas Kaidah Tarjih al-Aqyisah wal-'Ilal</h3>
@@ -1566,7 +1566,7 @@
               `<strong>Sisi Masalik &amp; Jenis Qiyas:</strong> Urutan 9 <em>maslak</em> (Ijma' qath'i → Nash qath'i → Ijma' zhanni → Nash zhanni → Ima' → Sabr → Munasabah → Syabah → Dawaran); <em>Qiyas Ma'na → Dalalah</em>; serta <em>Ghair Murakkab → Murakkab</em>.`
             ])}
             <h3 class="sec-h sec-h-extra">Dua Belas Beda Tarjih Lubb al-Ushul vs Jam'ul Jawami'</h3>
-            <p class="m-0 text-sm text-[#475550]">Dalam mukadimah <em>Ghayat al-Wushul</em>, Zakariyya menandai khilaf Mu'tazilah dengan <strong>'indana</strong> dan khilaf selain Mu'tazilah dengan <strong>fil-ashahh</strong>.</p>
+            <p class="m-0 text-sm text-[#525854]">Dalam mukadimah <em>Ghayat al-Wushul</em>, Zakariyya menandai khilaf Mu'tazilah dengan <strong>'indana</strong> dan khilaf selain Mu'tazilah dengan <strong>fil-ashahh</strong>.</p>
             <div class="cmp-wrap"><table class="cmp-table">
               <thead><tr><th>Masalah</th><th>Jam'ul Jawami'</th><th>Tarjih Lubb al-Ushul</th></tr></thead>
               <tbody>${beda.map(([m, j, l]) => `<tr><td>${m}</td><td>${j}</td><td>${l}</td></tr>`).join('')}</tbody>
@@ -1589,7 +1589,7 @@
         return `
           <article class="card space-y-5">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0 mb-2">Glosarium Istilah Kunci</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#232624] m-0 mb-2">Glosarium Istilah Kunci</h2>
               ${vList([
                 `<strong>Sifat (Al-Washf — <span class="ar-in">الوَصْفُ</span>):</strong> Karakteristik atau kondisi pada objek hukum yang diuji menjadi illat.`,
                 `<strong>Hukum (Al-Hukm — <span class="ar-in">الحُكْمُ</span>):</strong> Ketetapan syara' seperti wajib, haram, sah, batal, atau kepemilikan.`,
@@ -1605,7 +1605,7 @@
               ])}
             </div>
             <div>
-              <h2 class="text-xl font-extrabold text-[#1B2420] m-0 mb-3">Daftar Pustaka Delapan Kitab Induk Aljam3</h2>
+              <h2 class="text-xl font-extrabold text-[#232624] m-0 mb-3">Daftar Pustaka Delapan Kitab Induk Aljam3</h2>
               <ul class="vlist">${books.map(([t, a, u, m]) =>
                 `<li class="flex flex-wrap items-center justify-between gap-2"><span><strong>${t}</strong> — ${a}</span>${ch('Buka di Aljam3', u, m)}</li>`
               ).join('')}</ul>
@@ -1617,12 +1617,12 @@
       function pager(prev, next) {
         return `<div class="pager-bar no-print">
           <button type="button" class="pager-btn" ${prev ? `data-nav="${prev.sec}" data-item="${prev.item || ''}"` : 'disabled'}>
-            <span class="text-[11px] font-extrabold text-[#0F6E56] uppercase">← Sebelumnya</span>
-            <span class="text-[12.8px] font-bold text-[#1B2420]">${prev ? prev.label : 'Awal'}</span>
+            <span class="text-[11px] font-extrabold text-[#4A665A] uppercase">← Sebelumnya</span>
+            <span class="text-[12.8px] font-bold text-[#232624]">${prev ? prev.label : 'Awal'}</span>
           </button>
           <button type="button" class="pager-btn next" ${next ? `data-nav="${next.sec}" data-item="${next.item || ''}"` : 'disabled'}>
-            <span class="text-[11px] font-extrabold text-[#0F6E56] uppercase">Berikutnya →</span>
-            <span class="text-[12.8px] font-bold text-[#1B2420]">${next ? next.label : 'Akhir'}</span>
+            <span class="text-[11px] font-extrabold text-[#4A665A] uppercase">Berikutnya →</span>
+            <span class="text-[12.8px] font-bold text-[#232624]">${next ? next.label : 'Akhir'}</span>
           </button>
         </div>`;
       }
@@ -1742,7 +1742,7 @@
             const next = idx < RUKUN.length - 1 ? { sec: 'rukun', item: RUKUN[idx + 1].id, label: RUKUN[idx + 1].title } : { sec: 'masalik', item: 'm1', label: `Masalik: ${MASALIK[0].title}` };
             html = `${qjump('rukun', RUKUN, it.id)}<article class="card space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#232624] m-0">${it.title}</h2>
                 <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
               </div>
               ${it.body()}
@@ -1756,14 +1756,14 @@
             const next = idx < MASALIK.length - 1 ? { sec: 'masalik', item: MASALIK[idx + 1].id, label: MASALIK[idx + 1].title } : { sec: 'qawadih', item: 'q1', label: `Al-Qawadih: ${QAWADIH[0].title}` };
             html = `${qjump('masalik', MASALIK, it.id)}<article class="card space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#232624] m-0">${it.title}</h2>
                 <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
               </div>
               <h3 class="sec-h" style="margin-top:4px;">Ibarat Arab &amp; Terjemahan</h3>${arBox(`ar-${it.id}`, it.ar, it.tr)}
               <h3 class="sec-h">Definisi (Ta'rif), Klasifikasi, &amp; Uraian</h3>${it.uraian}
-              <h3 class="sec-h">Kedudukan Hujjah &amp; Ranah Penerapan</h3><p class="m-0 text-sm text-[#33413B]">${it.hujjah}</p>
-              <h3 class="sec-h">Langkah Istinbath &amp; Metode Penerapan</h3><p class="m-0 text-sm text-[#33413B]">${it.langkah}</p>
-              <h3 class="sec-h sec-h-extra">Pengayaan Kitab Ushul Lain</h3><p class="m-0 text-sm text-[#33413B]">${it.extra}</p>
+              <h3 class="sec-h">Kedudukan Hujjah &amp; Ranah Penerapan</h3><p class="m-0 text-sm text-[#3D423E]">${it.hujjah}</p>
+              <h3 class="sec-h">Langkah Istinbath &amp; Metode Penerapan</h3><p class="m-0 text-sm text-[#3D423E]">${it.langkah}</p>
+              <h3 class="sec-h sec-h-extra">Pengayaan Kitab Ushul Lain</h3><p class="m-0 text-sm text-[#3D423E]">${it.extra}</p>
             </article>${pager(prev, next)}`;
           } else if (state.sec === 'qawadih') {
             const idx = Math.max(0, QAWADIH.findIndex((x) => x.id === state.qId));
@@ -1774,7 +1774,7 @@
             const next = idx < QAWADIH.length - 1 ? { sec: 'qawadih', item: QAWADIH[idx + 1].id, label: QAWADIH[idx + 1].title } : { sec: 'khatimah', label: 'Khatimah & Kaitan Mantiq' };
             html = `${qjump('qawadih', QAWADIH, it.id)}<article class="card space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B2420] m-0">${it.title}</h2>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#232624] m-0">${it.title}</h2>
                 <div class="flex flex-wrap gap-1.5">${it.chips.join('')}</div>
               </div>
               <h3 class="sec-h" style="margin-top:4px;">Ibarat Arab &amp; Terjemahan</h3>${arBox(`ar-${it.id}`, it.ar, it.tr)}
@@ -1842,13 +1842,13 @@
           searchPanel.classList.remove('hidden');
           searchSummary.textContent = hits.length ? `Ditemukan ${hits.length} bagian cocok` : `Tidak ada hasil untuk "${q}"`;
           searchList.innerHTML = hits.length ? hits.slice(0, 18).map((h) => `
-            <div class="bg-[#F0F4F2] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="bg-[#EFECE6] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="font-bold text-sm text-[#1B2420]">${h.title}</div>
-                <div class="text-xs text-[#475550] mt-0.5">${h.snippet}</div>
+                <div class="font-bold text-sm text-[#232624]">${h.title}</div>
+                <div class="text-xs text-[#525854] mt-0.5">${h.snippet}</div>
               </div>
-              <button type="button" class="shrink-0 px-3 py-1.5 rounded-full bg-[#0F6E56] text-white text-xs font-bold" data-jump="${h.sec}" data-jitem="${h.item}">Buka →</button>
-            </div>`).join('') : `<p class="text-sm text-[#64746E] m-0">Coba kata kunci lain (Latin atau Arab tanpa harakat).</p>`;
+              <button type="button" class="shrink-0 px-3 py-1.5 rounded-full bg-[#4A665A] text-white text-xs font-bold" data-jump="${h.sec}" data-jitem="${h.item}">Buka →</button>
+            </div>`).join('') : `<p class="text-sm text-[#6E7470] m-0">Coba kata kunci lain (Latin atau Arab tanpa harakat).</p>`;
         }
 
         function closeSearch() {
@@ -1944,15 +1944,15 @@
             body.classList.toggle('murajaah-on', state.murajaah);
             murajaahBadge.classList.toggle('hidden', !state.murajaah);
             btnMurajaah.textContent = state.murajaah ? "Muraja'ah: ON" : "Muraja'ah: OFF";
-            btnMurajaah.style.background = state.murajaah ? '#0F6E56' : '#FFFFFF';
-            btnMurajaah.style.color = state.murajaah ? '#FFFFFF' : '#33413B';
+            btnMurajaah.style.background = state.murajaah ? '#4A665A' : '#FFFFFF';
+            btnMurajaah.style.color = state.murajaah ? '#FFFFFF' : '#3D423E';
             return;
           }
           if (id === 'btnAutoHide') {
             state.autoHide = !state.autoHide;
             btnAutoHide.textContent = state.autoHide ? 'Auto-Hide: ON' : 'Sematkan (Pin)';
-            btnAutoHide.style.background = state.autoHide ? '#0F6E56' : '#FFFFFF';
-            btnAutoHide.style.color = state.autoHide ? '#FFFFFF' : '#33413B';
+            btnAutoHide.style.background = state.autoHide ? '#4A665A' : '#FFFFFF';
+            btnAutoHide.style.color = state.autoHide ? '#FFFFFF' : '#3D423E';
             if (state.autoHide) state.drawerOpen = true; else state.desktopCollapsed = false;
             syncDrawer(); return;
           }
@@ -2045,3 +2045,4 @@
 </body>
 </html>
 ```
+
