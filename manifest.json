@@ -1,0 +1,49 @@
+{
+  "name": "Kitab al-Qiyas — Lubb al-Ushul & Ghayat al-Wushul",
+  "short_name": "Kitab al-Qiyas",
+  "description": "Panduan interaktif Kitab al-Qiyas berdasarkan Lubb al-Ushul dan Ghayat al-Wushul: Empat Rukun, Masalik al-'Illah, dan Al-Qawadih.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "lang": "id",
+  "dir": "ltr",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "categories": [
+    "education",
+    "books",
+    "reference"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
